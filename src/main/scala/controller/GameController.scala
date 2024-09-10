@@ -84,7 +84,6 @@ object GameController extends IGameController {
   def getPlayers: JsVal = {
     JsArr(player1, player2)
   }
-
   def getGamePanels: JsVal = {
     JsArr(panel1, panel2, panel3, panel4)
   }
