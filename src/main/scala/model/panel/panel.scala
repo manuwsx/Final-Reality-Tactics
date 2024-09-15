@@ -26,7 +26,7 @@ class panel (val panelId: String, val x: Int, val y: Int, var sidePanels: mutabl
 
   //revisa si un panel es adyacente
   def isNextTo(a: panel): Boolean={
-    if (sidePanels.contains(a)){ //si a esta en la lista de paneles adyacente return true, sino false
+    if (this.sidePanels.contains(a)){ //si a esta en la lista de paneles adyacente return true, sino false
       true
     }else{
       false
