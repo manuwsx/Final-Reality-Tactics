@@ -1,7 +1,8 @@
 package model.playableCharacter
 
-import api.GameObject
 
-trait IPlayableCharacter extends GameObject{
+import model.ICharacter
+
+trait IPlayableCharacter extends ICharacter{
   
 }

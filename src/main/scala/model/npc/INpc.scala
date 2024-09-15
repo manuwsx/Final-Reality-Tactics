@@ -1,8 +1,9 @@
 package model.npc
 
-import api.GameObject
 
-trait INpc extends GameObject{
+import model.ICharacter
+
+trait INpc extends ICharacter{
   
 
 }
