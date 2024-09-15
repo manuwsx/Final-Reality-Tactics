@@ -9,11 +9,11 @@ import util.SprayJson.{JsArr, JsObj}
 class playerTest extends FunSuite{
 
 
-  var jugador: IPlayer = _
+  var jugador: player = _
   var listaUnidades: JsArray = _
-  var character1 : IPlayableCharacter = _ 
+  var character1 : thief = _
   var playerStatus: Boolean = _
-  var armaLadron: IUtilizables = _
+  var armaLadron: dagger = _
 
 
   override def beforeEach(context: BeforeEach): Unit = {
@@ -29,7 +29,7 @@ class playerTest extends FunSuite{
   test("Un jugador debe saber si ha sido o no derrotado.") {
     assertEquals(jugador.isDefeated, false) //jugador no ha sido derrotado
     jugador.defeated= true //jugador ha sido derrotado
-    assertEquals(jugador.isDefeated, true)
+    assertEquals(jugador.isDefeated, true) //jugador ha sido derrotado
   }
   
   test("Un jugador debe tener una lista de unidades") {

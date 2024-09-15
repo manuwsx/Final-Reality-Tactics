@@ -4,8 +4,8 @@ package model.npc
 import munit.FunSuite
 
 
-class enemiesTest {
-  var enemigo: INpc = _
+class enemiesTest extends FunSuite {
+  var enemigo: enemies = _
 
 
   override def beforeEach(context: BeforeEach): Unit = {
