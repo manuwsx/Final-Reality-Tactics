@@ -1,27 +1,27 @@
 package model.player
 
 import munit.FunSuite
-import model.playableCharacter.{IPlayableCharacter, thief}
-import model.utilizables.{IUtilizables, dagger}
+import model.character.{IPlayableCharacter, Thief}
+import model.utilizables.{IUsables, Dagger}
 import spray.json.JsArray
 import util.SprayJson.{JsArr, JsObj}
 
 class playerTest extends FunSuite{
 
 
-  var jugador: player = _
+  var jugador: Player = _
   var listaUnidades: JsArray = _
-  var character1 : thief = _
+  var character1 : Thief = _
   var playerStatus: Boolean = _
-  var armaLadron: dagger = _
+  var armaLadron: Dagger = _
 
 
   override def beforeEach(context: BeforeEach): Unit = {
     playerStatus= false
-    armaLadron = new dagger("daga1", "dagaepica", 10, 2, character1)
-    character1= new thief("char1", "relm.gif", "relm", 100, 30, 50, armaLadron, Set(armaLadron))
+    armaLadron = new Dagger("daga1", "dagaepica", 10, 2, character1)
+    character1= new Thief("char1", "relm.gif", "relm", 100, 30, 50, armaLadron, Set(armaLadron))
     listaUnidades = JsArr(character1.toJson)
-    jugador = new player("player1", playerStatus, JsArr(character1.toJson))
+    jugador = new Player("player1", playerStatus, JsArr(character1.toJson))
 
   }
 

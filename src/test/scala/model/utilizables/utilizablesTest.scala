@@ -1,51 +1,51 @@
 package model.utilizables
 
 import munit.FunSuite
-import model.utilizables.{IUtilizables, sword, dagger, bow, staff, wand, healingPotion, strengthPotion,magicForcePotion,manaPotion}
-import model.playableCharacter.{IPlayableCharacter, blackMage, whiteMage, knight, thief, archer}
+import model.utilizables.{IUsables, Sword, Dagger, Bow, Staff, Wand, HealingPotion, StrengthPotion,MagicForcePotion,ManaPotion}
+import model.character.{IPlayableCharacter, BlackMage, WhiteMage, Knight, Thief, Archer}
 
 class utilizablesTest extends FunSuite {
 
   //personajes
-  var vivi: blackMage = _
-  var garnet: whiteMage = _
-  var steiner: knight = _
-  var zidane: thief = _
-  var serah: archer = _
+  var vivi: BlackMage = _
+  var garnet: WhiteMage = _
+  var steiner: Knight = _
+  var zidane: Thief = _
+  var serah: Archer = _
 
   //armas
-  var wandVivi: wand = _
-  var staffGarnet: staff = _
-  var ultimaWeapon: sword = _
-  var orichalcon: dagger = _
-  var moguri: bow = _
+  var wandVivi: Wand = _
+  var staffGarnet: Staff = _
+  var ultimaWeapon: Sword = _
+  var orichalcon: Dagger = _
+  var moguri: Bow = _
 
   //pociones
-  var elixir: healingPotion = _
-  var focusPotion: magicForcePotion=_
-  var endurecer: strengthPotion = _
-  var ether: manaPotion=_
+  var elixir: HealingPotion = _
+  var focusPotion: MagicForcePotion=_
+  var endurecer: StrengthPotion = _
+  var ether: ManaPotion=_
 
   override def beforeEach(context: BeforeEach): Unit = {
     //pociones
-    elixir = new healingPotion("elixir", "pot1")
-    focusPotion = new magicForcePotion("focus", "pot2")
-    endurecer = new strengthPotion("endurecer", "pot3")
-    ether = new manaPotion("ether", "pot4")
+    elixir = new HealingPotion("elixir", "pot1")
+    focusPotion = new MagicForcePotion("focus", "pot2")
+    endurecer = new StrengthPotion("endurecer", "pot3")
+    ether = new ManaPotion("ether", "pot4")
 
     //armas
-    wandVivi = new wand("wand", "wandEpico", 15, 20, 50, vivi)
-    staffGarnet = new staff("staff", "staffEpico", 10, 20, 30, garnet)
-    ultimaWeapon = new sword("sword", "UltimaWeapon", 100, 40, steiner)
-    orichalcon = new dagger("dagger", "orichalcon", 200, 20, zidane)
-    moguri = new bow("bow", "moguri", 30, 20, serah)
+    wandVivi = new Wand("wand", "wandEpico", 15, 20, 50, vivi)
+    staffGarnet = new Staff("staff", "staffEpico", 10, 20, 30, garnet)
+    ultimaWeapon = new Sword("sword", "UltimaWeapon", 100, 40, steiner)
+    orichalcon = new Dagger("dagger", "orichalcon", 200, 20, zidane)
+    moguri = new Bow("bow", "moguri", 30, 20, serah)
 
 
-    vivi = new blackMage("blackMage", "setzer.gif", "vivi", 200, 10, 20, 500, wandVivi, Set(wandVivi, ether))
-    garnet = new whiteMage("whiteMage", "terra.gif", "garnet", 150, 10, 20, 500, staffGarnet, Set(staffGarnet, focusPotion))
-    steiner = new knight("knight", "relm.gif", "steiner", 400, 70, 50, ultimaWeapon, Set(ultimaWeapon, elixir))
-    zidane = new thief("thief", "setzer.gif", "zidane", 200, 30, 50, orichalcon, Set(orichalcon))
-    serah = new archer("archer", "terra.gif", "serah", 300, 30, 50, moguri, Set(moguri))
+    vivi = new BlackMage("blackMage", "setzer.gif", "vivi", 200, 10, 20, 500, wandVivi, Set(wandVivi, ether))
+    garnet = new WhiteMage("whiteMage", "terra.gif", "garnet", 150, 10, 20, 500, staffGarnet, Set(staffGarnet, focusPotion))
+    steiner = new Knight("knight", "relm.gif", "steiner", 400, 70, 50, ultimaWeapon, Set(ultimaWeapon, elixir))
+    zidane = new Thief("thief", "setzer.gif", "zidane", 200, 30, 50, orichalcon, Set(orichalcon))
+    serah = new Archer("archer", "terra.gif", "serah", 300, 30, 50, moguri, Set(moguri))
 
   }
 

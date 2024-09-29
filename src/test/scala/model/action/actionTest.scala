@@ -1,42 +1,42 @@
 package model.action
 
-import model.actions.{attack, comet, consumePotion, equipWeapon, heal, move, purification, thunder}
-import model.playableCharacter.thief
-import model.utilizables.{dagger, healingPotion}
+import model.actions.{Attack, Comet, ConsumePotion, EquipWeapon, Heal, Move, Purification, Thunder}
+import model.character.Thief
+import model.utilizables.{Dagger, HealingPotion}
 import munit.FunSuite
 
 import scala.collection.mutable
 
 class actionTest extends FunSuite {
 
-  var atacar: attack=_
-  var moverse: move=_
-  var trueno: thunder=_
-  var cometa: comet=_
-  var curar: heal=_
-  var purificar: purification=_
-  var tomarPocion: consumePotion=_
-  var equiparArma: equipWeapon=_
+  var atacar: Attack=_
+  var moverse: Move=_
+  var trueno: Thunder=_
+  var cometa: Comet=_
+  var curar: Heal=_
+  var purificar: Purification=_
+  var tomarPocion: ConsumePotion=_
+  var equiparArma: EquipWeapon=_
 
-  var elixir: healingPotion=_
-  var zidane: thief=_
-  var orichalcon: dagger=_
+  var elixir: HealingPotion=_
+  var zidane: Thief=_
+  var orichalcon: Dagger=_
 
   override def beforeEach(context: BeforeEach): Unit = {
 
-    elixir = new healingPotion("elixir", "potion")
-    orichalcon = new dagger("dagger", "orichalcon", 200, 20, zidane)
-    zidane = new thief("thief", "setzer.gif", "zidane", 200, 30, 50, orichalcon, Set(orichalcon))
+    elixir = new HealingPotion("elixir", "potion")
+    orichalcon = new Dagger("dagger", "orichalcon", 200, 20, zidane)
+    zidane = new Thief("thief", "setzer.gif", "zidane", 200, 30, 50, orichalcon, Set(orichalcon))
 
 
-    atacar= new attack("atacar", "attack1")
-    moverse= new move("moverse", "move1")
-    trueno= new thunder("rayo", "thunder1")
-    cometa= new comet("meteorooooo", "comet1")
-    curar= new heal("curaa", "heal1")
-    purificar= new purification("purificar", "purification1")
-    tomarPocion= new consumePotion("tomarPocion", "consumePotion1", mutable.Set(elixir))
-    equiparArma= new equipWeapon("equiparArma", "equipWeapon1", mutable.Set(orichalcon))
+    atacar= new Attack("atacar", "attack1")
+    moverse= new Move("moverse", "move1")
+    trueno= new Thunder("rayo", "thunder1")
+    cometa= new Comet("meteorooooo", "comet1")
+    curar= new Heal("curaa", "heal1")
+    purificar= new Purification("purificar", "purification1")
+    tomarPocion= new ConsumePotion("tomarPocion", "consumePotion1", mutable.Set(elixir))
+    equiparArma= new EquipWeapon("equiparArma", "equipWeapon1", mutable.Set(orichalcon))
 
 
   }

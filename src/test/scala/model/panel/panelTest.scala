@@ -1,35 +1,35 @@
 package model.panel
 
-import model.playableCharacter.{archer, thief}
-import model.utilizables.{bow, dagger}
+import model.character.{Archer, Thief}
+import model.utilizables.{Bow, Dagger}
 import munit.FunSuite
 
 import scala.collection.mutable
 
 class panelTest extends FunSuite {
 
-  var panel1: panel =_
-  var panel2: panel =_
-  var panel3: panel =_
+  var panel1: Panel =_
+  var panel2: Panel =_
+  var panel3: Panel =_
 
   //para crear personajes
-  var zidane: thief = _
-  var orichalcon: dagger = _
-  var serah: archer = _
-  var moguri: bow = _
+  var zidane: Thief = _
+  var orichalcon: Dagger = _
+  var serah: Archer = _
+  var moguri: Bow = _
 
   override def beforeEach(context: BeforeEach): Unit = {
 
     //personaje que está en un panel
-    orichalcon = new dagger("dagger", "orichalcon", 200, 20, zidane)
-    zidane = new thief("thief", "setzer.gif", "zidane", 200, 30, 50, orichalcon, Set(orichalcon))
+    orichalcon = new Dagger("dagger", "orichalcon", 200, 20, zidane)
+    zidane = new Thief("thief", "setzer.gif", "zidane", 200, 30, 50, orichalcon, Set(orichalcon))
 
-    moguri = new bow("bow", "moguri", 30, 20, serah)
-    serah = new archer("archer", "terra.gif", "serah", 300, 30, 50, moguri, Set(moguri))
+    moguri = new Bow("bow", "moguri", 30, 20, serah)
+    serah = new Archer("archer", "terra.gif", "serah", 300, 30, 50, moguri, Set(moguri))
 
-    panel1= new panel("p1", 1,1, mutable.Set(panel2))
-    panel2= new panel("p2", 1,2, mutable.Set(panel1))
-    panel3= new panel("p3", 13,27, mutable.Set())
+    panel1= new Panel("p1", 1,1, mutable.Set(panel2))
+    panel2= new Panel("p2", 1,2, mutable.Set(panel1))
+    panel3= new Panel("p3", 13,27, mutable.Set())
 
   }
 
