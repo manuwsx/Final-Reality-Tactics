@@ -6,6 +6,8 @@ import model.character.{Archer, BlackMage, IPlayableCharacter, Knight, Thief, Wh
 import util.SprayJson.JsObj
 import util.SprayJson.given_Conversion_String_JsVal
 
+import scala.collection.mutable
+
 class UsablesTest extends FunSuite {
 
   //personajes
@@ -43,19 +45,19 @@ class UsablesTest extends FunSuite {
     moguri = new Bow("bow", "moguri", 30, 20, serah)
 
 
-    vivi = new BlackMage("blackMage", "vivi", 200, 10, 20, 500, wandVivi, Set(wandVivi, ether))
-    garnet = new WhiteMage("whiteMage", "garnet", 150, 10, 20, 500, staffGarnet, Set(staffGarnet, focusPotion))
-    steiner = new Knight("knight", "steiner", 400, 70, 50, ultimaWeapon, Set(ultimaWeapon, elixir))
-    zidane = new Thief("thief", "zidane", 200, 30, 50, orichalcon, Set(orichalcon))
-    serah = new Archer("archer", "serah", 300, 30, 50, moguri, Set(moguri))
+    vivi = new BlackMage("blackMage", "vivi", 200, 10, 20, 500, wandVivi, mutable.Set(wandVivi, ether))
+    garnet = new WhiteMage("whiteMage", "garnet", 150, 10, 20, 500, staffGarnet, mutable.Set(staffGarnet, focusPotion))
+    steiner = new Knight("knight", "steiner", 400, 70, 50, ultimaWeapon, mutable.Set(ultimaWeapon, elixir))
+    zidane = new Thief("thief", "zidane", 200, 30, 50, orichalcon, mutable.Set(orichalcon))
+    serah = new Archer("archer", "serah", 300, 30, 50, moguri, mutable.Set(moguri))
 
   }
 
-  test("una pocion debe tener un nombre"){
-    assertEquals(elixir.name, "elixir")
-    assertNotEquals(focusPotion.name, "panacea") //falso pq focuspotion se llama focus
-    assertEquals(endurecer.name, "endurecer")
-    assertNotEquals(ether.name, "hola") //falso pq ether se llama ether
+  test("una pocion debe tener un nombre (getName)"){
+    assertEquals(elixir.getName, "elixir")
+    assertNotEquals(focusPotion.getName, "panacea") //falso pq focuspotion se llama focus
+    assertEquals(endurecer.getName, "endurecer")
+    assertNotEquals(ether.getName, "hola") //falso pq ether se llama ether
 
   }
 
@@ -81,21 +83,27 @@ class UsablesTest extends FunSuite {
     assertNotEquals(wandVivi.owner, serah)
   }
 
-  test("un arma debe tener un nombre, puntos de ataque, peso y un dueno") {
+  test("un arma debe tener un nombre, puntos de ataque, peso y un dueno (getName, getAtk, getWeight, getOwner, setOwner)") {
     wandVivi.setOwner(vivi)
     ultimaWeapon.setOwner(steiner)
     //name
-    assertEquals(ultimaWeapon.name, "UltimaWeapon")
-    assertEquals(wandVivi.name, "wandEpico")
+    assertEquals(ultimaWeapon.getName, "UltimaWeapon")
+    assertEquals(wandVivi.getName, "wandEpico")
     //atk
-    assertNotEquals(orichalcon.atk, 999) //falso pq orichalcon tiene 200 de atk
-    assertEquals(staffGarnet.atk, 10)
+    assertNotEquals(orichalcon.getAtk, 999) //falso pq orichalcon tiene 200 de atk
+    assertEquals(staffGarnet.getAtk, 10)
     //peso
-    assertEquals(moguri.weight, 20)
-    assertEquals(wandVivi.weight, 20)
+    assertEquals(moguri.getWeight, 20)
+    assertEquals(wandVivi.getWeight, 20)
     //dueño
     assertEquals(wandVivi.getOwner, vivi)
     assertEquals(ultimaWeapon.getOwner, steiner)
+  }
+
+  test("un arma magica debe tener puntos de ataque magico (getMagicAtk)"){
+    assertEquals(wandVivi.getMagicAtk,50)
+    assertNotEquals(staffGarnet.getMagicAtk,999)
+
   }
 
   test("getter id de armas"){

@@ -5,20 +5,8 @@ import spray.json.JsObject
 import util.SprayJson.JsObj
 import util.SprayJson.given_Conversion_String_JsVal
 
-abstract class MagicWeapon(val weaponId: String, val name: String, val atk: Int, val weight: Int, val magicAtk: Int, var owner: IPlayableCharacter) extends IUsables with IWeapon {
+abstract class MagicWeapon(weaponId: String, name: String, atk: Int, weight: Int, val magicAtk: Int, owner: IPlayableCharacter) extends Weapon(weaponId, name, atk, weight, owner) {
 
-  override def id: String = weaponId
+  def getMagicAtk: Int= magicAtk
 
-  override def toJson: JsObject = {
-    JsObj(
-      "id" -> weaponId,
-      "name" -> name
-    )
-  }
-  
-  def getOwner: IPlayableCharacter= owner
-  
-  def setOwner(character: IPlayableCharacter): Unit= {
-    owner=character
-  }
 }

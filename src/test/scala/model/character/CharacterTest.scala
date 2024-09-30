@@ -6,6 +6,8 @@ import model.character.{Archer, BlackMage, IPlayableCharacter, Knight, Thief, Wh
 import util.SprayJson.{JsArr, JsObj}
 import util.SprayJson.given_Conversion_String_JsVal
 
+import scala.collection.mutable
+
 class CharacterTest extends FunSuite {
 
   //personajes
@@ -36,28 +38,33 @@ class CharacterTest extends FunSuite {
     orichalcon = new Dagger("dagger", "orichalcon", 200, 20, zidane)
     moguri = new Bow("bow", "moguri", 30, 20, serah)
 
-
-    vivi = new BlackMage("blackMage", "vivi", 200, 10, 20, 500, wandVivi, Set(wandVivi))
-    garnet = new WhiteMage("whiteMage", "garnet", 150, 10, 20, 500, staffGarnet, Set(staffGarnet))
-    steiner = new Knight("knight", "steiner", 400, 70, 50, ultimaWeapon, Set(ultimaWeapon, elixir))
-    zidane = new Thief("thief", "zidane", 200, 30, 50, orichalcon, Set(orichalcon))
-    serah = new Archer("archer",  "serah", 300, 30, 50, moguri, Set(moguri))
+    //personajes
+    vivi = new BlackMage("blackMage", "vivi", 200, 10, 20, 500, wandVivi, mutable.Set(wandVivi))
+    garnet = new WhiteMage("whiteMage", "garnet", 150, 10, 20, 500, staffGarnet, mutable.Set(staffGarnet))
+    steiner = new Knight("knight", "steiner", 400, 70, 50, ultimaWeapon, mutable.Set(ultimaWeapon, elixir))
+    zidane = new Thief("thief", "zidane", 200, 30, 50, orichalcon, mutable.Set(orichalcon))
+    serah = new Archer("archer",  "serah", 300, 30, 50, moguri, mutable.Set(moguri))
   }
 
-  test("Un personaje debe tener nombre, hp, defensa, peso") {
-    assertEquals(steiner.hp, 400) //steiner tiene 400 de hp
-    assertEquals(vivi.hp,200)
-    assertEquals(steiner.name, "steiner")
-    assertEquals(vivi.name, "vivi") //vivi se llama vivi
-    assertEquals(garnet.defense,10)
-    assertNotEquals(zidane.defense, 40) //deberia dar falso ya que zidane tiene 30 de defensa
-    assertNotEquals(serah.weight, 70) //deberia ser falso ya que serah pesa 50
-    assertEquals(garnet.weight,20)
+  test("Un personaje debe tener nombre, hp, defensa y peso (getHp, setHP, getName, getDefense, getWeight)") {
+
+    assertEquals(steiner.getHp, 400) //steiner tiene 400 de hp
+    steiner.setHp(150)
+    assertEquals(steiner.getHp, 150)
+    assertEquals(vivi.getHp,200)
+    assertEquals(steiner.getName, "steiner")
+    assertEquals(vivi.getName, "vivi") //vivi se llama vivi
+    assertEquals(garnet.getDefense,10)
+    assertNotEquals(zidane.getDefense, 40) //deberia dar falso ya que zidane tiene 30 de defensa
+    assertNotEquals(serah.getWeight, 70) //deberia ser falso ya que serah pesa 50
+    assertEquals(garnet.getWeight,20)
   }
 
-  test("un personaje magico debe tener puntos de mana") {
-    assertEquals(vivi.mp, 500) //vivi tiene 500 de mp
-    assertNotEquals(garnet.mp, 999) //falso pues garnet tiene 500 de mp
+  test("un personaje magico debe tener puntos de mana (getMp, setMp)") {
+    assertEquals(vivi.getMp, 500) //vivi tiene 500 de mp
+    assertNotEquals(garnet.getMp, 999) //falso pues garnet tiene 500 de mp
+    vivi.setMp(400)
+    assertEquals(vivi.getMp,400)
   }
 
   test("un personaje debe tener un slot de arma") {
@@ -71,7 +78,7 @@ class CharacterTest extends FunSuite {
     assertEquals(steiner.inventory contains elixir, true) //steiner tiene un elixir en su inventario
     assertEquals(steiner.inventory contains wandVivi, false) //steiner no tiene wandVivi en su inventario
     assertEquals(vivi.inventory contains wandVivi, true)
-    assertEquals(garnet.inventory, Set(staffGarnet))
+    assertEquals(garnet.inventory, mutable.Set(staffGarnet))
   }
 
   test("setWeapon de personajes"){
@@ -84,6 +91,16 @@ class CharacterTest extends FunSuite {
   test("getter de weapons de personajes") {
     assertEquals(zidane.getWeaponSlot, orichalcon)
     assertNotEquals(garnet.getWeaponSlot, ultimaWeapon)
+  }
+
+  test("test getTotalWeight de playable chars"){
+    assertEquals(steiner.getTotalWeight,50+40)
+    assertNotEquals(zidane.getTotalWeight,80)
+  }
+  
+  test("test getInventory"){
+    assertEquals(steiner.getInventory, mutable.Set(ultimaWeapon,elixir))
+    assertNotEquals(vivi.getInventory, mutable.Set(orichalcon))
   }
 
 

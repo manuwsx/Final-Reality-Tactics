@@ -1,9 +1,8 @@
-package model.npc
+package model.character
 
-
+import model.character.Enemy
 import munit.FunSuite
-import util.SprayJson.{JsArr, JsObj}
-import util.SprayJson.given_Conversion_String_JsVal
+import util.SprayJson.{JsArr, JsObj, given_Conversion_String_JsVal}
 
 
 class EnemyTest extends FunSuite {
@@ -14,13 +13,17 @@ class EnemyTest extends FunSuite {
     enemigo = new Enemy("enemy1", "ardyn", 100, 40, 50, 30)
   }
 
-  test("un enemigo tiene name, hp , atk , peso y defensa") {
-    assertEquals(enemigo.name,  "ardyn") //el nombre sea ardyn
-    assertEquals(enemigo.hp,  100) //que el hp sea 100
-    assertNotEquals(enemigo.atk, 35) //que sea falso pues enemigo tiene 40 de atk y lo comparo con 35 de atk
-    assertEquals(enemigo.defense, 50) //def= 50
-    assertNotEquals(enemigo.weight, 35) // que el peso del enemigo que es 30 sea distinto a 35
+  test("un enemigo tiene name, hp , atk , peso y defensa (getName, getHp, getAtk, getWeight, getDefense)") {
+    assertEquals(enemigo.getName,  "ardyn") //el nombre sea ardyn
+    assertEquals(enemigo.getHp,  100) //que el hp sea 100
+    assertNotEquals(enemigo.getAtk, 35) //que sea falso pues enemigo tiene 40 de atk y lo comparo con 35 de atk
+    assertEquals(enemigo.getDefense, 50) //def= 50
+    assertNotEquals(enemigo.getWeight, 35) // que el peso del enemigo que es 30 sea distinto a 35
     
+  }
+
+  test("test getTotalWeight"){
+    assertEquals(enemigo.getTotalWeight,30)
   }
 
   test("test getter id"){

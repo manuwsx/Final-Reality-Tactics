@@ -4,6 +4,6 @@ abstract class AbstractAction(val name: String, val actionId: String) extends IA
 
   override def id: String = actionId
   
-  def getName: String= name
+  override def getName: String= name
 
 }

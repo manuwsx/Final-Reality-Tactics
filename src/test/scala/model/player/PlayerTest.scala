@@ -22,7 +22,7 @@ class PlayerTest extends FunSuite{
   override def beforeEach(context: BeforeEach): Unit = {
     playerStatus= false
     armaLadron = new Dagger("daga1", "dagaepica", 10, 2, character1)
-    character1= new Thief("char1",  "relm", 100, 30, 50, armaLadron, Set(armaLadron))
+    character1= new Thief("char1",  "relm", 100, 30, 50, armaLadron, mutable.Set(armaLadron))
     listaUnidades = mutable.Set(character1)
     jugador = new Player("player1", playerStatus, mutable.Set(character1))
     jugador2= new Player("player2", unitList= mutable.Set())
@@ -30,7 +30,7 @@ class PlayerTest extends FunSuite{
   }
 
 
-  test("Un jugador debe saber si ha sido o no derrotado.") {
+  test("Un jugador debe saber si ha sido o no derrotado (tests setStatus y getStatus).") {
     assertEquals(jugador.getStatus, false) //jugador no ha sido derrotado
     jugador.setStatus(true) //jugador ha sido derrotado
     assertEquals(jugador.getStatus, true) //jugador ha sido derrotado

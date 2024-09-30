@@ -1,6 +1,6 @@
 package model.panel
 
-import model.ICharacter
+import model.character.ICharacter
 import spray.json.JsObject
 import util.SprayJson.{JsArr, JsObj}
 import util.SprayJson.given_Conversion_String_JsVal
@@ -55,4 +55,11 @@ class Panel(val panelId: String, val x: Int, val y: Int) extends IPanel {
     )
   )
 
+  override def getX: Int = x
+
+  override def getY: Int = y
+
+  override def getUnitList: mutable.Set[ICharacter] = unitList
+
+  override def getSidePanels: mutable.Set[IPanel] = sidePanels
 }

@@ -18,7 +18,7 @@ class Player(val playerId: String, var status: Boolean= false, val unitList: mut
     status
   }
   override def setStatus(state: Boolean): Unit = {
-    status= true
+    status= state
   }
   override def getUnitList: mutable.Set[IPlayableCharacter] = unitList
   

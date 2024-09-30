@@ -29,7 +29,7 @@ class ActionTest extends FunSuite {
     elixir = new HealingPotion("elixir", "potion")
     orichalcon = new Dagger("dagger", "orichalcon", 200, 20, zidane)
     ultimaWeapon= new Sword("sword", "ultimaWeapon", 200, 200, zidane)
-    zidane = new Thief("thief", "zidane", 200, 30, 50, orichalcon, Set(orichalcon))
+    zidane = new Thief("thief", "zidane", 200, 30, 50, orichalcon, mutable.Set(orichalcon))
     orichalcon.setOwner(zidane)
     ultimaWeapon.setOwner(zidane)
 

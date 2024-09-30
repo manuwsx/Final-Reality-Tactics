@@ -7,8 +7,6 @@ import spray.json.JsArray
 import scala.collection.mutable
 
 trait IPlayer extends GameObject{
-
-
   
   def getStatus: Boolean 
   

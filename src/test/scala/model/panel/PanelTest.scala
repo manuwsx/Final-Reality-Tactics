@@ -5,6 +5,7 @@ import model.usables.{Bow, Dagger}
 import munit.FunSuite
 import util.SprayJson.{JsArr, JsObj}
 import util.SprayJson.given_Conversion_String_JsVal
+import scala.collection.mutable
 
 
 class PanelTest extends FunSuite {
@@ -23,10 +24,10 @@ class PanelTest extends FunSuite {
 
     //personaje que está en un panel
     orichalcon = new Dagger("dagger", "orichalcon", 200, 20, zidane)
-    zidane = new Thief("thief", "zidane", 200, 30, 50, orichalcon, Set(orichalcon))
+    zidane = new Thief("thief", "zidane", 200, 30, 50, orichalcon, mutable.Set(orichalcon))
 
     moguri = new Bow("bow", "moguri", 30, 20, serah)
-    serah = new Archer("archer", "serah", 300, 30, 50, moguri, Set(moguri))
+    serah = new Archer("archer", "serah", 300, 30, 50, moguri, mutable.Set(moguri))
 
     panel1= new Panel("p1", 1,1)
     panel2= new Panel("p2", 1,2)
@@ -37,11 +38,13 @@ class PanelTest extends FunSuite {
 
 
 
-  test("un panel debe tener coordenadas x,y"){
-    assertEquals(panel1.x,1)
-    assertEquals(panel2.y,2)
-    assertNotEquals(panel1.y,panel2.y)
+  test("un panel debe tener coordenadas x,y ie tests de getX y getY"){
+    assertEquals(panel1.getX,1)
+    assertEquals(panel2.getY,2)
+    assertNotEquals(panel1.getX,panel2.getY)
   }
+
+
 
   test("test addUnit"){
     panel1.addUnit(serah)
@@ -63,6 +66,13 @@ class PanelTest extends FunSuite {
     assertEquals(panel2.unitList.contains(serah), true) //serah esta en en la lista de unidades del panel 2
   }
 
+  test("test getUnitList") {
+    assertEquals(panel1.getUnitList, mutable.Set())
+    panel3.addUnit(zidane)
+    assertEquals(panel3.getUnitList, mutable.Set(zidane))
+  }
+
+
   test("test addSidePanels"){
     panel1.addSidePanel(panel2)
     assertEquals(panel1.sidePanels.contains(panel2), true )
@@ -73,6 +83,13 @@ class PanelTest extends FunSuite {
     panel2.addSidePanel(panel1)
     assertEquals(panel2.isAdjacent(panel1), true) //panel2 es adyacente a panel1
     assertEquals(panel1.isAdjacent(panel3), false) //panel 3 no es adyacente a panel1
+  }
+
+  test("test getSidePanels"){
+    assertEquals(panel1.getSidePanels,mutable.Set())
+    panel1.addSidePanel(panel2)
+    assertEquals(panel1.getSidePanels, mutable.Set(panel2))
+    assertNotEquals(panel1.getSidePanels,mutable.Set(panel3))
   }
 
   test("test getter id"){

@@ -4,18 +4,15 @@ import model.usables.{IUsables, IWeapon}
 import spray.json.JsObject
 import util.SprayJson.{JsArr, JsObj}
 import util.SprayJson.given_Conversion_String_JsVal
+import scala.collection.mutable
 
-abstract class MagicPlayableChar(val charId: String, val name: String, var hp: Int, val defense: Int, val weight: Int, var mp: Int, var weaponSlot: IWeapon, val inventory:Set[IUsables]) extends IPlayableCharacter{
+abstract class MagicPlayableChar(charId: String, name: String, hp: Int, defense: Int, weight: Int, var mp: Int, weaponSlot: IWeapon, inventory: mutable.Set[IUsables]) extends AbstractPlayableChar(charId, name, hp, defense, weight, weaponSlot, inventory){
   
-
-  def getWeaponSlot: IWeapon = weaponSlot
-
-  def setWeaponSlot(weapon: IWeapon): Unit = {
-    weaponSlot = weapon
+  def getMp: Int= mp
+  
+  def setMp(newMP: Int): Unit={
+    mp=newMP
   }
-
-
-  override def id: String = charId
 
   override def toJson: JsObject = {
     JsObj(

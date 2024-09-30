@@ -1,11 +1,12 @@
-package model.npc
+package model.character
+
+import model.character.INpc
 import spray.json.JsObject
-import util.SprayJson.{JsArr, JsObj}
-import util. SprayJson. given_Conversion_String_JsVal
+import util.SprayJson.{JsArr, JsObj, given_Conversion_String_JsVal}
 
-class Enemy(val charId: String, val name: String, var hp: Int, val atk: Int, val defense: Int, val weight: Int) extends INpc{
+class Enemy(charId: String, name: String, hp: Int, val atk: Int, defense: Int, weight: Int) extends AbstractCharacter(charId, name, hp, defense, weight) with INpc{
 
-  override def id: String = charId
+  override def getAtk: Int= atk
 
   override def toJson: JsObject = {
     JsObj(
@@ -21,5 +22,6 @@ class Enemy(val charId: String, val name: String, var hp: Int, val atk: Int, val
     )
   }
 
+  override def getTotalWeight: Int = weight
 
 }

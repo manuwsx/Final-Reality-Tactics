@@ -1,5 +1,5 @@
 package model.usables
 
-class MagicForcePotion(name: String, potId: String) extends Potions(name, potId){
+class MagicForcePotion(name: String, potId: String) extends Potion(name, potId){
 
 }
