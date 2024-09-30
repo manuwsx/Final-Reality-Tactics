@@ -1,11 +1,19 @@
 package model.character
 
-import model.utilizables.IUsables
+import model.usables.{IUsables, IWeapon}
 import spray.json.JsObject
 import util.SprayJson.{JsArr, JsObj}
 import util.SprayJson.given_Conversion_String_JsVal
 
-abstract class MagicPlayableChar(val charId: String, val image: String, val name: String, var hp: Int, val defense: Int, val weight: Int, var mp: Int, var weaponSlot: IUsables, val inventory:Set[IUsables]) extends IPlayableCharacter{
+abstract class MagicPlayableChar(val charId: String, val name: String, var hp: Int, val defense: Int, val weight: Int, var mp: Int, var weaponSlot: IWeapon, val inventory:Set[IUsables]) extends IPlayableCharacter{
+  
+
+  def getWeaponSlot: IWeapon = weaponSlot
+
+  def setWeaponSlot(weapon: IWeapon): Unit = {
+    weaponSlot = weapon
+  }
+
 
   override def id: String = charId
 
@@ -19,7 +27,7 @@ abstract class MagicPlayableChar(val charId: String, val image: String, val name
         JsObj("name" -> "weight", "value" -> weight.toString),
         JsObj("name" -> "mp", "value" -> mp.toString)
       ),
-      "img" -> image
+      "img" -> (name+".gif")
     )
   }
 

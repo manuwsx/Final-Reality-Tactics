@@ -1,4 +1,4 @@
-package model.utilizables
+package model.usables
 
 import model.character.IPlayableCharacter
 

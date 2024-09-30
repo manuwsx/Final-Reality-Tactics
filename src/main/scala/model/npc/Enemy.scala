@@ -3,7 +3,7 @@ import spray.json.JsObject
 import util.SprayJson.{JsArr, JsObj}
 import util. SprayJson. given_Conversion_String_JsVal
 
-class Enemy(val charId: String, val image: String, val name: String, var hp: Int, val atk: Int, val defense: Int, val weight: Int) extends INpc{
+class Enemy(val charId: String, val name: String, var hp: Int, val atk: Int, val defense: Int, val weight: Int) extends INpc{
 
   override def id: String = charId
 
@@ -17,7 +17,7 @@ class Enemy(val charId: String, val image: String, val name: String, var hp: Int
         JsObj("name" -> "def", "value" -> defense.toString),
         JsObj("name" -> "weight", "value" -> weight.toString)
       ),
-      "img" -> image
+      "img" -> (name+".gif")
     )
   }
 

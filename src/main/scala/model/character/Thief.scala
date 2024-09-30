@@ -1,7 +1,7 @@
 package model.character
 
-import model.utilizables.IUsables
+import model.usables.{IUsables, IWeapon}
 
-class Thief(charId: String, image: String, name: String, hp: Int, defense: Int, weight: Int, weaponSlot: IUsables, inventory:Set[IUsables]) extends PhysPlayableChar (charId, image, name, hp, defense, weight, weaponSlot, inventory){
+class Thief(charId: String, name: String, hp: Int, defense: Int, weight: Int, weaponSlot: IWeapon,  inventory:Set[IUsables]) extends PhysPlayableChar (charId,  name, hp, defense, weight, weaponSlot, inventory){
 
 }

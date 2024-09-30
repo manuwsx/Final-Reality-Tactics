@@ -1,7 +1,7 @@
 package model.actions
 import spray.json.JsObject
 
-import model.utilizables.IUsables
+import model.usables.IUsables
 import spray.json.JsObject
 import util.SprayJson.{JsArr, JsObj, given_Conversion_String_JsVal}
 

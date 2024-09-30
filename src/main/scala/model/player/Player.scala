@@ -1,14 +1,12 @@
 package model.player
-
-import model.ICharacter
+import model.character.IPlayableCharacter
 import spray.json.{JsArray, JsObject}
 import util.SprayJson.{JsArr, JsObj}
 
 import scala.collection.mutable
 
-class Player(val playerId: String, var defeated: Boolean= false, val unitList: mutable.Set[ICharacter]) extends IPlayer {
-  //la idea es que unitList sea un JsArray donde cada elemento del arreglo es un characters.toJson
-  
+class Player(val playerId: String, var status: Boolean= false, val unitList: mutable.Set[IPlayableCharacter]) extends IPlayer {
+  //status es el estado del jugador, false es que no ha sido derrotado. True si ha sido derrotado
   override def id: String = playerId
 
   override def toJson: JsObject = {
@@ -16,9 +14,15 @@ class Player(val playerId: String, var defeated: Boolean= false, val unitList: m
       "characters" -> JsArr(unitList.map(_.toJson))
     )
   }
-  
-  override def isDefeated: Boolean = {
-    defeated
+  override def getStatus: Boolean = {
+    status
   }
+  override def setStatus(state: Boolean): Unit = {
+    status= true
+  }
+  override def getUnitList: mutable.Set[IPlayableCharacter] = unitList
+  
+  
+  
 
 }

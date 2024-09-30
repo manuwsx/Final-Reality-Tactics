@@ -2,12 +2,12 @@ package model.action
 
 import model.actions.{Attack, Comet, ConsumePotion, EquipWeapon, Heal, Move, Purification, Thunder}
 import model.character.Thief
-import model.utilizables.{Dagger, HealingPotion}
+import model.usables.{Dagger, HealingPotion}
 import munit.FunSuite
 
 import scala.collection.mutable
 
-class actionTest extends FunSuite {
+class ActionTest extends FunSuite {
 
   var atacar: Attack=_
   var moverse: Move=_
@@ -26,7 +26,7 @@ class actionTest extends FunSuite {
 
     elixir = new HealingPotion("elixir", "potion")
     orichalcon = new Dagger("dagger", "orichalcon", 200, 20, zidane)
-    zidane = new Thief("thief", "setzer.gif", "zidane", 200, 30, 50, orichalcon, Set(orichalcon))
+    zidane = new Thief("thief", "zidane", 200, 30, 50, orichalcon, Set(orichalcon))
 
 
     atacar= new Attack("atacar", "attack1")

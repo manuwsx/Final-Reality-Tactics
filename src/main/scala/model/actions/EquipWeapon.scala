@@ -1,6 +1,6 @@
 package model.actions
 
-import model.utilizables.IUsables
+import model.usables.IUsables
 
 import scala.collection.mutable
 

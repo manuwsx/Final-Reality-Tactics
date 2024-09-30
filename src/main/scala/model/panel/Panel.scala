@@ -11,21 +11,32 @@ import scala.collection.mutable
 
 
 
-class Panel(val panelId: String, val x: Int, val y: Int, var sidePanels: mutable.Set[Panel]) extends IPanel {
-
+class Panel(val panelId: String, val x: Int, val y: Int) extends IPanel {
+  //unitList es una lista que tiene a las unidades en el panel (es un set pq una unidad no puede repetirse en el mismo panel)
   //side panels es una lista que tiene a los paneles adyacentes (es un set pq un panel no puede ser 2 veces aledaño al mismo panel)
 
-  //unitList es una lista que tiene a las unidades en el panel (es un set pq una unidad no puede repetirse en el mismo panel)
-
   var unitList: mutable.Set[ICharacter]= mutable.Set[ICharacter]() //al principio está vacio
+  var sidePanels: mutable.Set[IPanel]= mutable.Set[IPanel]()  //al principio está vacio
 
   //añade personajes al panel
   def addUnit(personaje: ICharacter): Unit={
     unitList += personaje
   }
 
+  //saca unidades del panel, asi como si mueren que se vayan
+  def removeUnit(unit: ICharacter): Unit = {
+    unitList -= unit
+  }
+
+
+  //añade paneles adyacentes
+  def addSidePanel(panel: IPanel): Unit={
+    sidePanels += panel
+  }
+
+  
   //revisa si un panel es adyacente
-  def isNextTo(a: Panel): Boolean={
+  def isAdjacent(a: IPanel): Boolean={
     if (this.sidePanels.contains(a)){ //si a esta en la lista de paneles adyacente return true, sino false
       true
     }else{
