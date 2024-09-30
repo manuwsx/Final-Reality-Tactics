@@ -1,5 +1,5 @@
 package model.usables
 
-trait IWeapon {
+trait IWeapon extends IUsables {
 
 }

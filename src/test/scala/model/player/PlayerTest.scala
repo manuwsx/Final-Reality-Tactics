@@ -5,7 +5,7 @@ import model.character.{IPlayableCharacter, Thief}
 import model.usables.{Dagger, IUsables}
 import spray.json.JsArray
 import util.SprayJson.{JsArr, JsObj}
-
+import util.SprayJson.given_Conversion_String_JsVal
 import scala.collection.mutable
 
 class PlayerTest extends FunSuite{
@@ -16,6 +16,7 @@ class PlayerTest extends FunSuite{
   var character1 : Thief = _
   var playerStatus: Boolean = _
   var armaLadron: Dagger = _
+  var jugador2: Player=_
 
 
   override def beforeEach(context: BeforeEach): Unit = {
@@ -24,6 +25,7 @@ class PlayerTest extends FunSuite{
     character1= new Thief("char1",  "relm", 100, 30, 50, armaLadron, Set(armaLadron))
     listaUnidades = mutable.Set(character1)
     jugador = new Player("player1", playerStatus, mutable.Set(character1))
+    jugador2= new Player("player2", unitList= mutable.Set())
 
   }
 
@@ -32,6 +34,7 @@ class PlayerTest extends FunSuite{
     assertEquals(jugador.getStatus, false) //jugador no ha sido derrotado
     jugador.setStatus(true) //jugador ha sido derrotado
     assertEquals(jugador.getStatus, true) //jugador ha sido derrotado
+    assertEquals(jugador2.getStatus, false)
   }
   
   test("Un jugador debe tener una lista de unidades") {
@@ -40,10 +43,23 @@ class PlayerTest extends FunSuite{
   
   test("toJson de players"){
     assertEquals(jugador.toJson, JsObj(
-      "characters" -> JsArr(
-        character1.toJson
+      "characters" -> JsArr(JsObj(
+        "id" -> "char1",
+        "attributes" -> JsArr(
+          JsObj("name" -> "name", "value" -> "relm"),
+          JsObj("name" -> "hp", "value" -> "100"),
+          JsObj("name" -> "def", "value" -> "30"),
+          JsObj("name" -> "weight", "value" -> "50")
+        ),
+        "img" -> "relm.gif"
+      )
       )
     ))
+
+    assertEquals(jugador2.toJson, JsObj(
+      "characters" -> JsArr()
+
+      ))
     
     
   }

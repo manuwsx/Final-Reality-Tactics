@@ -2,9 +2,10 @@ package model.action
 
 import model.actions.{Attack, Comet, ConsumePotion, EquipWeapon, Heal, Move, Purification, Thunder}
 import model.character.Thief
-import model.usables.{Dagger, HealingPotion}
+import model.usables.{Dagger, HealingPotion, Sword}
 import munit.FunSuite
-
+import util.SprayJson.{JsArr, JsObj}
+import util.SprayJson.given_Conversion_String_JsVal
 import scala.collection.mutable
 
 class ActionTest extends FunSuite {
@@ -21,19 +22,23 @@ class ActionTest extends FunSuite {
   var elixir: HealingPotion=_
   var zidane: Thief=_
   var orichalcon: Dagger=_
+  var ultimaWeapon: Sword=_
 
   override def beforeEach(context: BeforeEach): Unit = {
 
     elixir = new HealingPotion("elixir", "potion")
     orichalcon = new Dagger("dagger", "orichalcon", 200, 20, zidane)
+    ultimaWeapon= new Sword("sword", "ultimaWeapon", 200, 200, zidane)
     zidane = new Thief("thief", "zidane", 200, 30, 50, orichalcon, Set(orichalcon))
+    orichalcon.setOwner(zidane)
+    ultimaWeapon.setOwner(zidane)
 
 
     atacar= new Attack("atacar", "attack1")
     moverse= new Move("moverse", "move1")
     trueno= new Thunder("rayo", "thunder1")
-    cometa= new Comet("meteorooooo", "comet1")
-    curar= new Heal("curaa", "heal1")
+    cometa= new Comet("meteoro", "comet1")
+    curar= new Heal("cura", "heal1")
     purificar= new Purification("purificar", "purification1")
     tomarPocion= new ConsumePotion("tomarPocion", "consumePotion1", mutable.Set(elixir))
     equiparArma= new EquipWeapon("equiparArma", "equipWeapon1", mutable.Set(orichalcon))
@@ -42,16 +47,52 @@ class ActionTest extends FunSuite {
   }
 
   test("una accion debe tener un nombre"){
-    assertEquals(atacar.name, "atacar")
-    assertEquals(trueno.name, "rayo")
-    assertNotEquals(tomarPocion.name, "holaaaa")
+    assertEquals(atacar.getName, "atacar")
+    assertEquals(trueno.getName, "rayo")
+    assertNotEquals(tomarPocion.getName, "holaaaa")
   }
 
   test("una accion que usa items debe tener una lista con los objetos que puede usar"){
-    assertEquals(tomarPocion.usables.contains(elixir), true) //tomar pocion puede usar elixir
-    assertEquals(equiparArma.usables.contains(orichalcon), true) //equipar arma  puede equipar orichalcon
-    assertEquals(equiparArma.usables.contains(elixir), false) //equipar arma no tiene a elixir como usable
+    assertEquals(tomarPocion.potions.contains(elixir), true) //tomar pocion puede usar elixir
+    assertEquals(equiparArma.weapons.contains(orichalcon), true) //equipar arma  puede equipar orichalcon
+    assertEquals(equiparArma.weapons.contains(ultimaWeapon), false) //equipar arma no tiene a elixir como usable
+  }
 
+  test("test getter id"){
+    assertEquals(cometa.id, "comet1")
+    assertEquals(trueno.id, "thunder1")
+  }
+
+  test("toJson de actions con utilizables"){
+    assertEquals(equiparArma.toJson, JsObj(
+      "id" -> "equipWeapon1",
+      "action" -> "category→EquipWeapon",
+      "targets" -> JsArr(JsObj(
+        "id" -> "dagger",
+        "name" -> "orichalcon"
+      ))
+    ) )
+    assertEquals(tomarPocion.toJson, JsObj(
+      "id" -> "consumePotion1",
+      "action" -> "category→DrinkPotion",
+      "targets" -> JsArr(JsObj(
+        "id" -> "potion",
+        "name" -> "elixir"
+      ))
+    ))
+
+  }
+
+  test("test toJson de acciones sin utilizable"){
+    assertEquals(purificar.toJson, JsObj(
+      "id" -> "purification1",
+      "action" -> "magic→purificar"
+    ))
+
+    assertEquals(moverse.toJson, JsObj(
+      "id" -> "move1",
+      "action" -> "Attack/Move→moverse"
+    ))
 
   }
 

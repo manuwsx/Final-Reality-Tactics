@@ -5,9 +5,8 @@ import model.usables.IUsables
 import spray.json.JsObject
 import util.SprayJson.{JsArr, JsObj, given_Conversion_String_JsVal}
 
-abstract class MagicAction(val name: String, val actionId: String) extends IActions {
-
-  override def id: String = actionId
+abstract class MagicAction(name: String, actionId: String) extends AbstractAction(name, actionId) {
+  
 
   override def toJson: JsObject = JsObj(
     "id" -> actionId,

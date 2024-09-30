@@ -1,5 +1,5 @@
 package model.usables
 
-trait IPotion {
+trait IPotion extends IUsables {
 
 }

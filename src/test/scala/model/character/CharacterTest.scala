@@ -64,12 +64,14 @@ class CharacterTest extends FunSuite {
     assertEquals(zidane.weaponSlot, orichalcon) //zidane tiene a orichalcon
     assertNotEquals(serah.weaponSlot, ultimaWeapon) //serah no tiene a ultima weapon
     assertEquals(vivi.weaponSlot, wandVivi)
+    assertEquals(steiner.weaponSlot, ultimaWeapon)
   }
 
   test("un personaje debe tener un inventario de utilizables"){
     assertEquals(steiner.inventory contains elixir, true) //steiner tiene un elixir en su inventario
     assertEquals(steiner.inventory contains wandVivi, false) //steiner no tiene wandVivi en su inventario
     assertEquals(vivi.inventory contains wandVivi, true)
+    assertEquals(garnet.inventory, Set(staffGarnet))
   }
 
   test("setWeapon de personajes"){
