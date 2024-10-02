@@ -102,20 +102,17 @@ class PanelTest extends FunSuite {
     panel1.addUnit(zidane)
     assertEquals(panel1.toJson, JsObj(
       "id" -> "p1",
-      "x" -> "1",
-      "y" -> "1",
-      "storage" -> JsArr(JsObj( //test para personaje fisico
-        "id" -> "thief",
-        "attributes" -> JsArr(
-          JsObj("name" -> "name", "value" -> "zidane"),
-          JsObj("name" -> "hp", "value" -> "200"),
-          JsObj("name" -> "atk", "value" -> "200"),
-          JsObj("name" -> "def", "value" -> "30")
+      "x" -> 1,
+      "y" -> 1,
+      "storage" -> JsArr("thief")
+    ))
 
-        ),
-        "img" -> "zidane.gif"
-      ))
-    )
-    )
+    panel1.addUnit(serah)
+    assertEquals(panel1.toJson,JsObj(
+      "id" -> "p1",
+      "x" -> 1,
+      "y" -> 1,
+      "storage" -> JsArr("thief","archer")
+    ))
   }
 }

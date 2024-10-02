@@ -14,5 +14,12 @@ trait IPanel extends GameObject{
   def getUnitList: mutable.Set[ICharacter]
   
   def getSidePanels: mutable.Set[IPanel]
+  
+  def isAdjacent(a: IPanel): Boolean
 
+  def addUnit(character: ICharacter): Unit
+
+  def removeUnit(unit: ICharacter): Unit
+
+  def addSidePanel(panel: IPanel): Unit
 }

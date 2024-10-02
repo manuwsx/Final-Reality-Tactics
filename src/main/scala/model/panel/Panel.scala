@@ -20,24 +20,24 @@ class Panel(val panelId: String, val x: Int, val y: Int) extends IPanel {
   var sidePanels: mutable.Set[IPanel]= mutable.Set[IPanel]()  //al principio está vacio
 
   //añade personajes al panel
-  def addUnit(personaje: ICharacter): Unit={
-    unitList += personaje
+  override def addUnit(character: ICharacter): Unit={
+    unitList += character
   }
 
   //saca unidades del panel, asi como si mueren que se vayan
-  def removeUnit(unit: ICharacter): Unit = {
+  override def removeUnit(unit: ICharacter): Unit = {
     unitList -= unit
   }
 
 
   //añade paneles adyacentes
-  def addSidePanel(panel: IPanel): Unit={
+  override def addSidePanel(panel: IPanel): Unit={
     sidePanels += panel
   }
 
   
   //revisa si un panel es adyacente
-  def isAdjacent(a: IPanel): Boolean={
+  override def isAdjacent(a: IPanel): Boolean={
     if (this.sidePanels.contains(a)){ //si a esta en la lista de paneles adyacente return true, sino false
       true
     }else{
@@ -47,14 +47,15 @@ class Panel(val panelId: String, val x: Int, val y: Int) extends IPanel {
 
   override def id: String = panelId
 
-  override def toJson: JsObject = JsObj(
-    "id" -> panelId,
-    "x" -> x.toString,
-    "y" -> y.toString,
-    "storage" -> JsArr(
-      unitList.map(_.toJson)
+  override def toJson: JsObject = {
+    val unitsId: List[String]= unitList.map(_.id).toList
+    JsObj(
+      "id" -> panelId,
+      "x" -> x,
+      "y" -> y,
+      "storage" -> JsArr(unitsId)
     )
-  )
+  }
 
   override def getX: Int = x
 

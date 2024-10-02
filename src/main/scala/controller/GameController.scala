@@ -1,100 +1,57 @@
 package controller
 
 import api.{GameApi, IGameController}
-import model.character.{BlackMage, IPlayableCharacter, Knight, WhiteMage}
-import model.usables.{IWeapon, Staff, Sword, Wand}
+import model.character.{BlackMage, IPlayableCharacter, Knight, Thief, WhiteMage}
+import model.panel.{IPanel, Panel}
+import model.player.{IPlayer, Player}
+import model.turn.{ITurnScheduler, TurnScheduler}
+import model.usables.{Dagger, IWeapon, Staff, Sword, Wand}
+import spray.json.JsValue
 import util.Json.{*, given}
 
 import scala.collection.mutable
 
+object GameController extends IGameController{
 
-object GameController extends IGameController {
   //creamos personajes
-  val character1: JsObj = JsObj(
-    "id" -> "c1",
-    "attributes" -> JsArr(
-      JsObj("name" -> "name", "value" -> "Relm"),
-      JsObj("name" -> "hp", "value" -> "100"),
-      JsObj("name" -> "atk", "value" -> "50")
-    ),
-    "img" -> "Relm.gif"
-  )
-  val character2: JsObj = JsObj(
-    "id" -> "c2",
-    "attributes" -> JsArr(
-      JsObj("name" -> "name", "value" -> "Setzer"),
-      JsObj("name" -> "hp", "value" -> "150"),
-      JsObj("name" -> "atk", "value" -> "40"),
-      JsObj("name" -> "def", "value" -> "10")
-    ),
-    "img" -> "Setzer.gif"
-  )
-  val character3: JsObj = JsObj(
-    "id" -> "c3",
-    "attributes" -> JsArr(
-      JsObj("name" -> "name", "value" -> "Terra"),
-      JsObj("name" -> "hp", "value" -> "200"),
-      JsObj("name" -> "atk", "value" -> "30"),
-      JsObj("name" -> "def", "value" -> "20"),
-      JsObj("name" -> "mp", "value" -> "20")
-    ),
-    "img" -> "Terra.gif"
-  )
+  var character1: IPlayableCharacter=_
+  var character2: IPlayableCharacter=_
+  var character3: IPlayableCharacter=_
 
-  //creamos paneles
-  val panel1: JsObj = JsObj(
-    "id" -> "p1",
-    "x" -> 1,
-    "y" -> 1,
-    "storage" -> JsArr(
-      "c1"
-    )
-  )
-  val panel2: JsObj = JsObj(
-    "id" -> "p2",
-    "x" -> 2,
-    "y" -> 1,
-    "storage" -> JsArr(
-      "c2"
-    )
-  )
-  val panel3: JsObj = JsObj(
-    "id" -> "p3",
-    "x" -> 2,
-    "y" -> 2,
-    "storage" -> JsArr()
-  )
-  val panel4: JsObj = JsObj(
-    "id" -> "p4",
-    "x" -> 1,
-    "y" -> 2,
-    "storage" -> JsArr(
-      "c3"
-    )
-  )
+  var daggerRelm: IWeapon= new Dagger("dagger1", "Relm dagger", 50, 10, character1)
+  var swordSetzer: IWeapon= new Sword("sword1", "Setzer sword", 40, 50, character2)
+  var wandTerra: IWeapon= new Wand("wand1", "Terra Wand", 30, 20,90, character3)
 
-  //creamos jugadores
-  val player1: JsObj = JsObj(
-    "characters" -> JsArr(
-      character1,
-      character2,
-      character3
-    )
-  )
-  val player2: JsObj = JsObj(
-    "characters" -> JsArr()
-  )
+  character1= new Thief("c1", "Relm", 100, 30, 20, daggerRelm, mutable.Set(daggerRelm))
+  character2= new Knight("c2", "Setzer", 150, 10, 30, swordSetzer, mutable.Set(swordSetzer))
+  character3= new BlackMage("c3", "Terra", 200, 20, 20,20, wandTerra, mutable.Set(wandTerra))
+  daggerRelm.setOwner(character1)
+  swordSetzer.setOwner(character2)
+  wandTerra.setOwner(character3)
+
+  var panel1: IPanel= new Panel("p1",1,1)
+  panel1.addUnit(character1)
+  var panel2: IPanel=new Panel("p2", 2,1)
+  panel2.addUnit(character2)
+  var panel3: IPanel= new Panel("p3", 2,2)
+  var panel4: IPanel= new Panel("p4", 1,2)
+  panel4.addUnit(character3)
+
+  val player1: IPlayer= new Player("player1",unitList= mutable.Set(character1, character2, character3))
+  val player2: IPlayer= new Player("player2", unitList = mutable.Set())
+
+  val atb: ITurnScheduler= new TurnScheduler
+  atb.addUnit(character1)
+  atb.addUnit(character2)
+  atb.addUnit(character3)
 
 
-  def getPlayers: JsVal = {
-    JsArr(player1, player2)
-  }
-  def getGamePanels: JsVal = {
-    JsArr(panel1, panel2, panel3, panel4)
-  }
+  override def getPlayers: JsValue = JsArr(player1.toJson, player2.toJson)
 
-  def getCurrentGameUnitId: String = {
-    "c1"
+  override def getGamePanels: JsValue = JsArr(panel1.toJson,panel2.toJson,panel3.toJson, panel4.toJson)
+
+  override def getCurrentGameUnitId: String = {
+    atb.nextUnit.id
   }
 
   def main(args: Array[String]): Unit = {
@@ -102,4 +59,5 @@ object GameController extends IGameController {
     GameApi.run(args)
 
   }
+
 }

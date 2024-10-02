@@ -35,7 +35,11 @@ class TurnScheduler extends ITurnScheduler {
   }
 
   override def resetActionBar(c: ICharacter): Unit={
-    actionBars(c)=0
+    if (actionBars(c)>=100){
+      actionBars(c)= actionBars(c)-100
+    }else{
+      actionBars(c)=0
+    }
   }
 
   override def increaseAll(n: Int): Unit={

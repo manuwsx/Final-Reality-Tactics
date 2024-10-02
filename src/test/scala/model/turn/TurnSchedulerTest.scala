@@ -71,10 +71,14 @@ class TurnSchedulerTest extends FunSuite {
     assertNotEquals(atb.maxActionBar, 30)
   }
 
-  test("El programador debe poder reiniciar la barra de acción de cada unidad" ){
+  test("El programador debe poder reiniciar la barra de acción de cada unidad (resetActionBar)" ){
     atb.addUnit(zidane) //deberia tener barra de accion 30
+    atb.addUnit(xemnas) //deberia tener barra de accion 70
+    atb.increaseAll(50)
     atb.resetActionBar(zidane)
+    atb.resetActionBar(xemnas)
     assertEquals(atb.getCharActionBar(zidane),0)
+    assertEquals(atb.getCharActionBar(xemnas),20)
   }
 
   test("el programador debe poder aumentar simultáneamente la barra de acción de todas las unidades en batalla en una cantidad arbitraria(increaseAll)"){
