@@ -1,7 +1,12 @@
 package controller
 
 import api.{GameApi, IGameController}
+import model.character.{BlackMage, IPlayableCharacter, Knight, WhiteMage}
+import model.usables.{IWeapon, Staff, Sword, Wand}
 import util.Json.{*, given}
+
+import scala.collection.mutable
+
 
 object GameController extends IGameController {
   //creamos personajes

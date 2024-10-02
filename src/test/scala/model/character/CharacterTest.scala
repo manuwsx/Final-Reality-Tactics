@@ -117,8 +117,9 @@ class CharacterTest extends FunSuite {
       "attributes" -> JsArr(
         JsObj("name" -> "name", "value" -> "serah"),
         JsObj("name" -> "hp", "value" -> "300"),
-        JsObj("name" -> "def", "value" -> "30"),
-        JsObj("name" -> "weight", "value" -> "50")
+        JsObj("name" -> "atk", "value" -> "30"),
+        JsObj("name" -> "def", "value" -> "30")
+        
       ),
       "img" -> "serah.gif"
     ))
@@ -128,8 +129,8 @@ class CharacterTest extends FunSuite {
       "attributes" -> JsArr(
         JsObj("name" -> "name", "value" -> "garnet"),
         JsObj("name" -> "hp", "value" -> "150" ),
+        JsObj("name" -> "atk", "value" -> "10"),
         JsObj("name" -> "def", "value" -> "10"),
-        JsObj("name" -> "weight", "value" -> "20"),
         JsObj("name" -> "mp", "value" -> "500")
       ),
       "img" -> "garnet.gif"

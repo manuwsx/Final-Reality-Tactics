@@ -20,8 +20,8 @@ abstract class MagicPlayableChar(charId: String, name: String, hp: Int, defense:
       "attributes" -> JsArr(
         JsObj("name" -> "name", "value" -> name),
         JsObj("name" -> "hp", "value" -> hp.toString),
+        JsObj("name" -> "atk", "value" -> weaponSlot.getAtk.toString),
         JsObj("name" -> "def", "value" -> defense.toString),
-        JsObj("name" -> "weight", "value" -> weight.toString),
         JsObj("name" -> "mp", "value" -> mp.toString)
       ),
       "img" -> (name+".gif")

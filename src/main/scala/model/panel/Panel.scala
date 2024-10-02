@@ -4,6 +4,7 @@ import model.character.ICharacter
 import spray.json.JsObject
 import util.SprayJson.{JsArr, JsObj}
 import util.SprayJson.given_Conversion_String_JsVal
+import util.SprayJson.given_Conversion_Int_JsVal
 
 import scala.collection.mutable
 

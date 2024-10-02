@@ -5,6 +5,7 @@ import model.usables.{Bow, Dagger}
 import munit.FunSuite
 import util.SprayJson.{JsArr, JsObj}
 import util.SprayJson.given_Conversion_String_JsVal
+import util.SprayJson.given_Conversion_Int_JsVal
 import scala.collection.mutable
 
 
@@ -103,19 +104,18 @@ class PanelTest extends FunSuite {
       "id" -> "p1",
       "x" -> "1",
       "y" -> "1",
-      "storage" -> JsArr(JsObj(
+      "storage" -> JsArr(JsObj( //test para personaje fisico
         "id" -> "thief",
         "attributes" -> JsArr(
           JsObj("name" -> "name", "value" -> "zidane"),
           JsObj("name" -> "hp", "value" -> "200"),
-          JsObj("name" -> "def", "value" -> "30"),
-          JsObj("name" -> "weight", "value" -> "50")
+          JsObj("name" -> "atk", "value" -> "200"),
+          JsObj("name" -> "def", "value" -> "30")
+
         ),
         "img" -> "zidane.gif"
-      )
-
-      )
-    ))
-
+      ))
+    )
+    )
   }
 }

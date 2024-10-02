@@ -48,8 +48,9 @@ class PlayerTest extends FunSuite{
         "attributes" -> JsArr(
           JsObj("name" -> "name", "value" -> "relm"),
           JsObj("name" -> "hp", "value" -> "100"),
+          JsObj("name" -> "atk", "value" -> "10"),
           JsObj("name" -> "def", "value" -> "30"),
-          JsObj("name" -> "weight", "value" -> "50")
+
         ),
         "img" -> "relm.gif"
       )
@@ -58,10 +59,7 @@ class PlayerTest extends FunSuite{
 
     assertEquals(jugador2.toJson, JsObj(
       "characters" -> JsArr()
-
       ))
-    
-    
   }
 
   test("test getter id de player"){
