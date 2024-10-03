@@ -1,0 +1,44 @@
+package model.character.playable.magic
+
+import model.character.playable.AbstractPlayableChar
+import model.items.IItems
+import model.items.weapon.IWeapon
+import spray.json.JsObject
+import util.SprayJson.{JsArr, JsObj, given_Conversion_String_JsVal}
+
+import scala.collection.mutable
+
+/**
+ * Represents a Magical Playable Character
+ * @param charId the id of the character
+ * @param name the name of the character
+ * @param hp the hp of the character
+ * @param defense the defense of the character
+ * @param weight the weight of the character
+ * @param mp the mp of the character
+ * @param weaponSlot The weapon the character has equipped
+ * @param inventory The inventory of the character
+ */
+abstract class MagicPlayableChar(charId: String, name: String, hp: Int, defense: Int, weight: Int,private var mp: Int, weaponSlot: IWeapon, inventory: mutable.Set[IItems]) extends AbstractPlayableChar(charId, name, hp, defense, weight, weaponSlot, inventory){
+  
+  def getMp: Int= mp
+  
+  def setMp(newMP: Int): Unit={
+    mp=newMP
+  }
+
+  override def toJson: JsObject = {
+    JsObj(
+      "id" -> charId,
+      "attributes" -> JsArr(
+        JsObj("name" -> "name", "value" -> name),
+        JsObj("name" -> "hp", "value" -> hp.toString),
+        JsObj("name" -> "atk", "value" -> weaponSlot.getAtk.toString),
+        JsObj("name" -> "def", "value" -> defense.toString),
+        JsObj("name" -> "mp", "value" -> mp.toString)
+      ),
+      "img" -> (name+".gif")
+    )
+  }
+
+}

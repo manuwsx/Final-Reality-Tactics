@@ -1,7 +1,7 @@
 package model.panel
 
-import model.character.{Archer, Thief}
-import model.usables.{Bow, Dagger}
+import model.character.playable.physical.{Archer, Thief}
+import model.items.weapon.{Bow, Dagger}
 import munit.FunSuite
 import util.SprayJson.{JsArr, JsObj}
 import util.SprayJson.given_Conversion_String_JsVal
@@ -49,22 +49,22 @@ class PanelTest extends FunSuite {
 
   test("test addUnit"){
     panel1.addUnit(serah)
-    assertEquals(panel1.unitList.contains(serah), true)
+    assertEquals(panel1.getUnitList.contains(serah), true)
   }
 
   test("test removeUnit"){
     panel1.addUnit(serah)
     panel1.addUnit(zidane)
     panel1.removeUnit(serah)
-    assertEquals(panel1.unitList.contains(serah), false)
+    assertEquals(panel1.getUnitList.contains(serah), false)
   }
 
   test("un panel debe tener una lista de unidades"){
     panel1.addUnit(zidane)
     panel2.addUnit(serah)
-    assertEquals(panel1.unitList.contains(zidane), true) //zidane esta en la lista de unidades del panel 1
-    assertNotEquals(panel1.unitList.contains(serah), true) //serah no esta en en la lista de unidades del panel1
-    assertEquals(panel2.unitList.contains(serah), true) //serah esta en en la lista de unidades del panel 2
+    assertEquals(panel1.getUnitList.contains(zidane), true) //zidane esta en la lista de unidades del panel 1
+    assertNotEquals(panel1.getUnitList.contains(serah), true) //serah no esta en en la lista de unidades del panel1
+    assertEquals(panel2.getUnitList.contains(serah), true) //serah esta en en la lista de unidades del panel 2
   }
 
   test("test getUnitList") {
@@ -76,7 +76,7 @@ class PanelTest extends FunSuite {
 
   test("test addSidePanels"){
     panel1.addSidePanel(panel2)
-    assertEquals(panel1.sidePanels.contains(panel2), true )
+    assertEquals(panel1.getSidePanels.contains(panel2), true )
   }
 
   test("un panel reconoce sus paneles adyacentes, ie test isAdjacent"){

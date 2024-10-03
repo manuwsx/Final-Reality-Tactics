@@ -1,11 +1,13 @@
 package controller
 
 import api.{GameApi, IGameController}
-import model.character.{BlackMage, IPlayableCharacter, Knight, Thief, WhiteMage}
+import model.character.playable.IPlayableCharacter
+import model.character.playable.magic.{BlackMage, WhiteMage}
+import model.character.playable.physical.{Knight, Thief}
+import model.items.weapon.{Dagger, IWeapon, Staff, Sword, Wand}
 import model.panel.{IPanel, Panel}
 import model.player.{IPlayer, Player}
 import model.turn.{ITurnScheduler, TurnScheduler}
-import model.usables.{Dagger, IWeapon, Staff, Sword, Wand}
 import spray.json.JsValue
 import util.Json.{*, given}
 

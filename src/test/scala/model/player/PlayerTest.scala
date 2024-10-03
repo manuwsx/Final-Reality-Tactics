@@ -1,8 +1,10 @@
 package model.player
 
 import munit.FunSuite
-import model.character.{IPlayableCharacter, Thief}
-import model.usables.{Dagger, IUsables}
+import model.character.playable.IPlayableCharacter
+import model.character.playable.physical.Thief
+import model.items.IItems
+import model.items.weapon.Dagger
 import spray.json.JsArray
 import util.SprayJson.{JsArr, JsObj}
 import util.SprayJson.given_Conversion_String_JsVal

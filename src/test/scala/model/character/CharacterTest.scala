@@ -1,8 +1,12 @@
 package model.character
 
+import model.character.playable.IPlayableCharacter
+import model.character.playable.magic.{BlackMage, WhiteMage}
+import model.character.playable.physical.{Archer, Knight, Thief}
 import munit.FunSuite
-import model.usables.{Bow, Dagger, HealingPotion, IUsables, Staff, Sword, Wand}
-import model.character.{Archer, BlackMage, IPlayableCharacter, Knight, Thief, WhiteMage}
+import model.items.IItems
+import model.items.potion.HealingPotion
+import model.items.weapon.{Bow, Dagger, Staff, Sword, Wand}
 import util.SprayJson.{JsArr, JsObj}
 import util.SprayJson.given_Conversion_String_JsVal
 
@@ -52,6 +56,8 @@ class CharacterTest extends FunSuite {
     steiner.setHp(150)
     assertEquals(steiner.getHp, 150)
     assertEquals(vivi.getHp,200)
+    vivi.setHp(-200)
+    assertEquals(vivi.getHp, 0)
     assertEquals(steiner.getName, "steiner")
     assertEquals(vivi.getName, "vivi") //vivi se llama vivi
     assertEquals(garnet.getDefense,10)
@@ -68,24 +74,24 @@ class CharacterTest extends FunSuite {
   }
 
   test("un personaje debe tener un slot de arma") {
-    assertEquals(zidane.weaponSlot, orichalcon) //zidane tiene a orichalcon
-    assertNotEquals(serah.weaponSlot, ultimaWeapon) //serah no tiene a ultima weapon
-    assertEquals(vivi.weaponSlot, wandVivi)
-    assertEquals(steiner.weaponSlot, ultimaWeapon)
+    assertEquals(zidane.getWeaponSlot, orichalcon) //zidane tiene a orichalcon
+    assertNotEquals(serah.getWeaponSlot, ultimaWeapon) //serah no tiene a ultima weapon
+    assertEquals(vivi.getWeaponSlot, wandVivi)
+    assertEquals(steiner.getWeaponSlot, ultimaWeapon)
   }
 
   test("un personaje debe tener un inventario de utilizables"){
-    assertEquals(steiner.inventory contains elixir, true) //steiner tiene un elixir en su inventario
-    assertEquals(steiner.inventory contains wandVivi, false) //steiner no tiene wandVivi en su inventario
-    assertEquals(vivi.inventory contains wandVivi, true)
-    assertEquals(garnet.inventory, mutable.Set(staffGarnet))
+    assertEquals(steiner.getInventory contains elixir, true) //steiner tiene un elixir en su inventario
+    assertEquals(steiner.getInventory contains wandVivi, false) //steiner no tiene wandVivi en su inventario
+    assertEquals(vivi.getInventory contains wandVivi, true)
+    assertEquals(garnet.getInventory, mutable.Set(staffGarnet))
   }
 
   test("setWeapon de personajes"){
     zidane.setWeaponSlot(ultimaWeapon)
-    assertEquals(zidane.weaponSlot, ultimaWeapon)
+    assertEquals(zidane.getWeaponSlot, ultimaWeapon)
     vivi.setWeaponSlot(staffGarnet)
-    assertEquals(vivi.weaponSlot, staffGarnet)
+    assertEquals(vivi.getWeaponSlot, staffGarnet)
   }
 
   test("getter de weapons de personajes") {

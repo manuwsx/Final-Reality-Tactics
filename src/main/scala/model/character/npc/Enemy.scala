@@ -1,0 +1,37 @@
+package model.character.npc
+
+import model.character.AbstractCharacter
+import model.character.npc.INpc
+import spray.json.JsObject
+import util.SprayJson.{JsArr, JsObj, given_Conversion_String_JsVal}
+
+/**
+ * Represents an Enemy
+ * @param charId the id of the enemy
+ * @param name the name of the enemy
+ * @param hp the hp of the enemy
+ * @param atk the atk of the enemy
+ * @param defense the defense of the enemy
+ * @param weight the weight of the enemy
+ */
+class Enemy(charId: String, name: String, hp: Int,private val atk: Int, defense: Int, weight: Int) extends AbstractCharacter(charId, name, hp, defense, weight) with INpc{
+
+  override def getAtk: Int= atk
+
+  override def toJson: JsObject = {
+    JsObj(
+      "id" -> charId,
+      "attributes" -> JsArr(
+        JsObj("name" -> "name", "value" -> name),
+        JsObj("name" -> "hp", "value" -> hp.toString),
+        JsObj("name" -> "atk", "value" -> atk.toString),
+        JsObj("name" -> "def", "value" -> defense.toString),
+        JsObj("name" -> "weight", "value" -> weight.toString)
+      ),
+      "img" -> (name+".gif")
+    )
+  }
+
+  override def getTotalWeight: Int = weight
+
+}

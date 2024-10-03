@@ -6,12 +6,12 @@ import scala.collection.immutable.ListMap
 import scala.collection.mutable
 import scala.collection.mutable.ArrayBuffer
 
-
+/**
+ * Represents a Turn Scheduler
+ */
 class TurnScheduler extends ITurnScheduler {
-  var actionBars: mutable.Map[ICharacter, Int]= mutable.Map()  //mapa con las barras de accion los personajes en el turn scheduler
-
-  // la idea es que las barras de accion sea un diccionario donde la llave es personaje
-  // y la clave sea un entero que tiene el valor de la barra de accion
+  /**  A map that where the keys are the characters in the Turn Scheduler and the values are their action bars*/
+  private val actionBars: mutable.Map[ICharacter, Int]= mutable.Map()
 
   override def getActionBars: mutable.Map[ICharacter, Int] = actionBars
 
@@ -68,7 +68,7 @@ class TurnScheduler extends ITurnScheduler {
   }
 
   override def nextUnit: ICharacter = {
-    actionBars.maxBy(_._2)._1 //se elije la unidad que tenga la mayor barra de accion
+    actionBars.maxBy(_._2)._1
   }
 
 

@@ -1,6 +1,6 @@
 package model.character
 
-import model.character.Enemy
+import model.character.npc.Enemy
 import munit.FunSuite
 import util.SprayJson.{JsArr, JsObj, given_Conversion_String_JsVal}
 

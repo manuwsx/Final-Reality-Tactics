@@ -1,7 +1,9 @@
 package model.turn
 
-import model.character.{Enemy, Knight, Thief}
-import model.usables.{Dagger, HealingPotion, Sword}
+import model.character.npc.Enemy
+import model.character.playable.physical.{Knight, Thief}
+import model.items.potion.HealingPotion
+import model.items.weapon.{Dagger, Sword}
 import munit.FunSuite
 
 import scala.collection.mutable
