@@ -57,13 +57,13 @@ class TurnScheduler extends ITurnScheduler {
   }
 
   override def allReadyUnits: ArrayBuffer[ICharacter]= {
-    val actionBarSurplus: mutable.Map[ICharacter, Double]=mutable.Map()
-    val readyUnits : ArrayBuffer[ICharacter]= ArrayBuffer()
+    val actionBarSurplus: mutable.Map[ICharacter, Double]=mutable.Map() //mapa donde la llave son personajes y las claves son el resultado de su action bar - max action bar
+    val readyUnits : ArrayBuffer[ICharacter]= ArrayBuffer() //array buffer a retornar que tiene a los personajes ordenados de mayor a menor prioridad
     for ((k,v) <- actionBars){
       actionBarSurplus += (k -> (v-maxActionBars(k)))
     }
-    val sortedActionBarSurplus = ListMap(actionBarSurplus.toSeq.sortWith(_._2 > _._2):_*)
-    for((k,v) <- sortedActionBarSurplus){
+    val sortedActionBarSurplus = ListMap(actionBarSurplus.toSeq.sortWith(_._2 > _._2):_*) //mismo mapa de arriba pero ordenado de mayor a menor segun action bar - max action bar
+    for((k,v) <- sortedActionBarSurplus){ //en este for se insertan aquellos personajes que pueden actuar
       if (v>=0.0){
         readyUnits += k
       }
