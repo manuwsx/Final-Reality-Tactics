@@ -16,6 +16,6 @@ import scala.collection.mutable
  * @param weaponSlot The weapon the Knight has equipped
  * @param inventory The inventory of the Knight
  */
-class Knight(charId: String, name: String, hp: Int, defense: Int, weight: Int, weaponSlot: IWeapon, inventory:mutable.Set[IItems]) extends PhysPlayableChar (charId, name, hp, defense, weight, weaponSlot, inventory){
+class Knight(charId: String, name: String, hp: Int, defense: Int, weight: Int, weaponSlot: Option[IWeapon], inventory:mutable.Set[IItems]) extends PhysPlayableChar (charId, name, hp, defense, weight, weaponSlot, inventory){
 
 }

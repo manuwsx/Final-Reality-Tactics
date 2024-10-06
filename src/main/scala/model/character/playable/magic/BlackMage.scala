@@ -17,6 +17,6 @@ import scala.collection.mutable
  * @param weaponSlot The weapon the Black Mage has equipped
  * @param inventory The inventory of the Black Mage
  */
-class BlackMage(charId: String, name: String, hp: Int, defense: Int, weight: Int, mp: Int, weaponSlot: IWeapon, inventory: mutable.Set[IItems]) extends MagicPlayableChar (charId, name, hp, defense, weight, mp, weaponSlot, inventory){
+class BlackMage(charId: String, name: String, hp: Int, defense: Int, weight: Int, mp: Int, weaponSlot: Option[IWeapon], inventory: mutable.Set[IItems]) extends MagicPlayableChar (charId, name, hp, defense, weight, mp, weaponSlot, inventory){
 
 }

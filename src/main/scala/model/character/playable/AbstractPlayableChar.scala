@@ -16,17 +16,19 @@ import scala.collection.mutable
  * @param weaponSlot The weapon the character has equipped
  * @param inventory The inventory of the character
  */
-abstract class AbstractPlayableChar(charId:String, name: String, hp: Int, defense: Int, weight: Int,private var weaponSlot: IWeapon, private val inventory: mutable.Set[IItems]) extends AbstractCharacter(charId, name, hp, defense, weight) with IPlayableCharacter {
+abstract class AbstractPlayableChar(charId:String, name: String, hp: Int, defense: Int, weight: Int,protected var weaponSlot: Option[IWeapon], protected val inventory: mutable.Set[IItems]) extends AbstractCharacter(charId, name, hp, defense, weight) with IPlayableCharacter {
 
-  override def getWeaponSlot: IWeapon = weaponSlot
-
-  override def setWeaponSlot(weapon: IWeapon): Unit = {
-    weaponSlot=weapon
-  }
+  override def getWeaponSlot: Option[IWeapon] = weaponSlot
+  
 
   override def getInventory: mutable.Set[IItems] = inventory
 
-  override def getTotalWeight: Int = this.getWeight + weaponSlot.getWeight
+  override def getTotalWeight: Double = 
+    if (weaponSlot.isDefined) {
+      this.getWeight + 0.5*weaponSlot.get.getWeight
+    }else{
+      this.getWeight
+    }
   
-  
+
 }

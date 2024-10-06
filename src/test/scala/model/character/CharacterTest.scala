@@ -6,7 +6,8 @@ import model.character.playable.physical.{Archer, Knight, Thief}
 import munit.FunSuite
 import model.items.IItems
 import model.items.potion.HealingPotion
-import model.items.weapon.{Bow, Dagger, Staff, Sword, Wand}
+import model.items.weapon.magic.{Staff, Wand}
+import model.items.weapon.physical.{Bow, Dagger, Sword}
 import util.SprayJson.{JsArr, JsObj}
 import util.SprayJson.given_Conversion_String_JsVal
 
@@ -20,6 +21,7 @@ class CharacterTest extends FunSuite {
   var steiner: Knight = _
   var zidane: Thief = _
   var serah: Archer = _
+  var riku: Knight=_
 
   //armas
   var wandVivi: Wand = _
@@ -27,6 +29,8 @@ class CharacterTest extends FunSuite {
   var ultimaWeapon: Sword = _
   var orichalcon: Dagger = _
   var moguri: Bow = _
+  var aqua: BlackMage=_
+
 
   //pociones
   var elixir: HealingPotion = _
@@ -42,22 +46,27 @@ class CharacterTest extends FunSuite {
     orichalcon = new Dagger("dagger", "orichalcon", 200, 20, zidane)
     moguri = new Bow("bow", "moguri", 30, 20, serah)
 
+
     //personajes
-    vivi = new BlackMage("blackMage", "vivi", 200, 10, 20, 500, wandVivi, mutable.Set(wandVivi))
-    garnet = new WhiteMage("whiteMage", "garnet", 150, 10, 20, 500, staffGarnet, mutable.Set(staffGarnet))
-    steiner = new Knight("knight", "steiner", 400, 70, 50, ultimaWeapon, mutable.Set(ultimaWeapon, elixir))
-    zidane = new Thief("thief", "zidane", 200, 30, 50, orichalcon, mutable.Set(orichalcon))
-    serah = new Archer("archer",  "serah", 300, 30, 50, moguri, mutable.Set(moguri))
+    vivi = new BlackMage("blackMage", "vivi", 200, 10, 20, 500, Some(wandVivi), mutable.Set(wandVivi))
+    garnet = new WhiteMage("whiteMage", "garnet", 150, 10, 20, 500, Some(staffGarnet), mutable.Set(staffGarnet))
+    steiner = new Knight("knight", "steiner", 400, 70, 50, Some(ultimaWeapon), mutable.Set(ultimaWeapon, elixir))
+    zidane = new Thief("thief", "zidane", 200, 30, 50, Some(orichalcon), mutable.Set(orichalcon))
+    serah = new Archer("archer",  "serah", 300, 30, 50, Some(moguri), mutable.Set(moguri))
+    riku= new Knight(charId = "knight2", name = "riku", hp = 800, defense = 40, weight = 70, weaponSlot = None, inventory = mutable.Set())
+    aqua=new BlackMage("aqua", "aqua", 150, 10, 20, 500, None, mutable.Set())
+
+
   }
 
   test("Un personaje debe tener nombre, hp, defensa y peso (getHp, setHP, getName, getDefense, getWeight)") {
 
     assertEquals(steiner.getHp, 400) //steiner tiene 400 de hp
     steiner.setHp(150)
-    assertEquals(steiner.getHp, 150)
-    assertEquals(vivi.getHp,200)
+    assertEquals(steiner.getHp, 150) //steiner tiene ahora 150 de hp
+    assertEquals(vivi.getHp,200) //vivi tiene 200 de hp
     vivi.setHp(-200)
-    assertEquals(vivi.getHp, 0)
+    assertEquals(vivi.getHp, 0) //vivi tiene ahora 0 de hp pq se le intenta settear a hp negativo
     assertEquals(steiner.getName, "steiner")
     assertEquals(vivi.getName, "vivi") //vivi se llama vivi
     assertEquals(garnet.getDefense,10)
@@ -70,14 +79,15 @@ class CharacterTest extends FunSuite {
     assertEquals(vivi.getMp, 500) //vivi tiene 500 de mp
     assertNotEquals(garnet.getMp, 999) //falso pues garnet tiene 500 de mp
     vivi.setMp(400)
-    assertEquals(vivi.getMp,400)
+    assertEquals(vivi.getMp,400) //vivi ahora tiene 400 de mp
   }
 
   test("un personaje debe tener un slot de arma") {
-    assertEquals(zidane.getWeaponSlot, orichalcon) //zidane tiene a orichalcon
-    assertNotEquals(serah.getWeaponSlot, ultimaWeapon) //serah no tiene a ultima weapon
-    assertEquals(vivi.getWeaponSlot, wandVivi)
-    assertEquals(steiner.getWeaponSlot, ultimaWeapon)
+    assertEquals(zidane.getWeaponSlot.get, orichalcon) //zidane tiene a orichalcon
+    assertNotEquals(serah.getWeaponSlot.get, ultimaWeapon) //serah no tiene a ultima weapon
+    assertEquals(vivi.getWeaponSlot.get, wandVivi)
+    assertEquals(steiner.getWeaponSlot.get, ultimaWeapon)
+    assertEquals(riku.getWeaponSlot, None)
   }
 
   test("un personaje debe tener un inventario de utilizables"){
@@ -87,21 +97,16 @@ class CharacterTest extends FunSuite {
     assertEquals(garnet.getInventory, mutable.Set(staffGarnet))
   }
 
-  test("setWeapon de personajes"){
-    zidane.setWeaponSlot(ultimaWeapon)
-    assertEquals(zidane.getWeaponSlot, ultimaWeapon)
-    vivi.setWeaponSlot(staffGarnet)
-    assertEquals(vivi.getWeaponSlot, staffGarnet)
-  }
 
   test("getter de weapons de personajes") {
-    assertEquals(zidane.getWeaponSlot, orichalcon)
-    assertNotEquals(garnet.getWeaponSlot, ultimaWeapon)
+    assertEquals(zidane.getWeaponSlot.get, orichalcon)
+    assertNotEquals(garnet.getWeaponSlot.get, ultimaWeapon)
   }
 
   test("test getTotalWeight de playable chars"){
-    assertEquals(steiner.getTotalWeight,50+40)
-    assertNotEquals(zidane.getTotalWeight,80)
+    assertEquals(steiner.getTotalWeight,50+(0.5*40))
+    assertEquals(zidane.getTotalWeight,60.0)
+    assertEquals(riku.getTotalWeight,70.0)
   }
   
   test("test getInventory"){
@@ -140,6 +145,18 @@ class CharacterTest extends FunSuite {
         JsObj("name" -> "mp", "value" -> "500")
       ),
       "img" -> "garnet.gif"
+    ) )
+
+    assertEquals(aqua.toJson,JsObj(
+      "id" -> "aqua",
+      "attributes" -> JsArr(
+        JsObj("name" -> "name", "value" -> "aqua"),
+        JsObj("name" -> "hp", "value" -> "150" ),
+        JsObj("name" -> "atk", "value" -> "0"),
+        JsObj("name" -> "def", "value" -> "10"),
+        JsObj("name" -> "mp", "value" -> "500")
+      ),
+      "img" -> "aqua.gif"
     ) )
   }
 

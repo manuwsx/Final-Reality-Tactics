@@ -41,6 +41,6 @@ trait ICharacter extends GameObject{
    * 
    * @return The total weight of the character
    */
-  def getTotalWeight: Int
+  def getTotalWeight: Double
 
 }

@@ -5,7 +5,7 @@ import model.actions.normal.{Attack, Move}
 import model.actions.item.{ConsumePotion, EquipWeapon}
 import model.character.playable.physical.Thief
 import model.items.potion.HealingPotion
-import model.items.weapon.{Dagger, Sword}
+import model.items.weapon.physical.{Dagger, Sword}
 import munit.FunSuite
 import util.SprayJson.{JsArr, JsObj}
 import util.SprayJson.given_Conversion_String_JsVal
@@ -32,7 +32,7 @@ class ActionTest extends FunSuite {
     elixir = new HealingPotion("elixir", "potion")
     orichalcon = new Dagger("dagger", "orichalcon", 200, 20, zidane)
     ultimaWeapon= new Sword("sword", "ultimaWeapon", 200, 200, zidane)
-    zidane = new Thief("thief", "zidane", 200, 30, 50, orichalcon, mutable.Set(orichalcon))
+    zidane = new Thief("thief", "zidane", 200, 30, 50, Some(orichalcon), mutable.Set(orichalcon))
     orichalcon.setOwner(zidane)
     ultimaWeapon.setOwner(zidane)
 
@@ -58,7 +58,7 @@ class ActionTest extends FunSuite {
   test("una accion que usa items debe tener una lista con los objetos que puede usar"){
     assertEquals(tomarPocion.getPotions.contains(elixir), true) //tomar pocion puede usar elixir
     assertEquals(equiparArma.getWeapons.contains(orichalcon), true) //equipar arma  puede equipar orichalcon
-    assertEquals(equiparArma.getWeapons.contains(ultimaWeapon), false) //equipar arma no tiene a elixir como usable
+    assertEquals(equiparArma.getWeapons.contains(ultimaWeapon), false) //equipar arma no tiene a ultimaweapon como usable
   }
 
   test("test getter id"){

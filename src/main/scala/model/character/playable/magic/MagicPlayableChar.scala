@@ -19,7 +19,7 @@ import scala.collection.mutable
  * @param weaponSlot The weapon the character has equipped
  * @param inventory The inventory of the character
  */
-abstract class MagicPlayableChar(charId: String, name: String, hp: Int, defense: Int, weight: Int,private var mp: Int, weaponSlot: IWeapon, inventory: mutable.Set[IItems]) extends AbstractPlayableChar(charId, name, hp, defense, weight, weaponSlot, inventory){
+abstract class MagicPlayableChar(charId: String, name: String, hp: Int, defense: Int, weight: Int,protected var mp: Int, weaponSlot: Option[IWeapon], inventory: mutable.Set[IItems]) extends AbstractPlayableChar(charId, name, hp, defense, weight, weaponSlot, inventory){
   
   def getMp: Int= mp
   
@@ -28,17 +28,31 @@ abstract class MagicPlayableChar(charId: String, name: String, hp: Int, defense:
   }
 
   override def toJson: JsObject = {
-    JsObj(
-      "id" -> charId,
-      "attributes" -> JsArr(
-        JsObj("name" -> "name", "value" -> name),
-        JsObj("name" -> "hp", "value" -> hp.toString),
-        JsObj("name" -> "atk", "value" -> weaponSlot.getAtk.toString),
-        JsObj("name" -> "def", "value" -> defense.toString),
-        JsObj("name" -> "mp", "value" -> mp.toString)
-      ),
-      "img" -> (name+".gif")
-    )
+    if (this.getWeaponSlot.isDefined) {
+      JsObj(
+        "id" -> charId,
+        "attributes" -> JsArr(
+          JsObj("name" -> "name", "value" -> name),
+          JsObj("name" -> "hp", "value" -> hp.toString),
+          JsObj("name" -> "atk", "value" -> weaponSlot.get.getAtk.toString),
+          JsObj("name" -> "def", "value" -> defense.toString),
+          JsObj("name" -> "mp", "value" -> mp.toString)
+        ),
+        "img" -> (name + ".gif")
+      )
+    }else{
+      JsObj(
+        "id" -> charId,
+        "attributes" -> JsArr(
+          JsObj("name" -> "name", "value" -> name),
+          JsObj("name" -> "hp", "value" -> hp.toString),
+          JsObj("name" -> "atk", "value" -> "0"),
+          JsObj("name" -> "def", "value" -> defense.toString),
+          JsObj("name" -> "mp", "value" -> mp.toString)
+        ),
+        "img" -> (name + ".gif")
+      )
+    }
   }
 
 }

@@ -15,21 +15,34 @@ import scala.collection.mutable
  * @param hp the hp of the character
  * @param defense the defense of the character
  * @param weight the weight of the character
- * @param weaponSlot The weapon the character has equipped
+ * @param weaponSlot The weapon the character has equipped as an Option
  * @param inventory The inventory of the character
  */
-abstract class PhysPlayableChar(charId: String, name: String, hp: Int, defense: Int, weight: Int, weaponSlot: IWeapon, inventory: mutable.Set[IItems]) extends AbstractPlayableChar(charId, name, hp, defense, weight, weaponSlot, inventory){
+abstract class PhysPlayableChar(charId: String, name: String, hp: Int, defense: Int, weight: Int, weaponSlot: Option[IWeapon], inventory: mutable.Set[IItems]) extends AbstractPlayableChar(charId, name, hp, defense, weight, weaponSlot, inventory){
 
   override def toJson: JsObject = {
-    JsObj(
-      "id" -> charId,
-      "attributes" -> JsArr(
-        JsObj("name" -> "name", "value" -> name),
-        JsObj("name" -> "hp", "value" -> hp.toString),
-        JsObj("name" -> "atk", "value" -> weaponSlot.getAtk.toString),
-        JsObj("name" -> "def", "value" -> defense.toString),
-      ),
-      "img" -> (name+".gif")
-    )
+    if (this.getWeaponSlot.isDefined) {
+      JsObj(
+        "id" -> charId,
+        "attributes" -> JsArr(
+          JsObj("name" -> "name", "value" -> name),
+          JsObj("name" -> "hp", "value" -> hp.toString),
+          JsObj("name" -> "atk", "value" -> weaponSlot.get.getAtk.toString),
+          JsObj("name" -> "def", "value" -> defense.toString),
+        ),
+        "img" -> (name + ".gif")
+      )
+    }else{
+      JsObj(
+        "id" -> charId,
+        "attributes" -> JsArr(
+          JsObj("name" -> "name", "value" -> name),
+          JsObj("name" -> "hp", "value" -> hp.toString),
+          JsObj("name" -> "atk", "value" -> "0"),
+          JsObj("name" -> "def", "value" -> defense.toString),
+        ),
+        "img" -> (name + ".gif")
+      )
+    }
   }
 }

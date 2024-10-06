@@ -4,7 +4,9 @@ import api.{GameApi, IGameController}
 import model.character.playable.IPlayableCharacter
 import model.character.playable.magic.{BlackMage, WhiteMage}
 import model.character.playable.physical.{Knight, Thief}
-import model.items.weapon.{Dagger, IWeapon, Staff, Sword, Wand}
+import model.items.weapon.magic.{Staff, Wand}
+import model.items.weapon.physical.{Dagger, Sword}
+import model.items.weapon.IWeapon
 import model.panel.{IPanel, Panel}
 import model.player.{IPlayer, Player}
 import model.turn.{ITurnScheduler, TurnScheduler}
@@ -24,9 +26,9 @@ object GameController extends IGameController{
   var swordSetzer: IWeapon= new Sword("sword1", "Setzer sword", 40, 50, character2)
   var wandTerra: IWeapon= new Wand("wand1", "Terra Wand", 30, 20,90, character3)
 
-  character1= new Thief("c1", "Relm", 100, 30, 20, daggerRelm, mutable.Set(daggerRelm))
-  character2= new Knight("c2", "Setzer", 150, 10, 30, swordSetzer, mutable.Set(swordSetzer))
-  character3= new BlackMage("c3", "Terra", 200, 20, 20,20, wandTerra, mutable.Set(wandTerra))
+  character1= new Thief("c1", "Relm", 100, 30, 20, Some(daggerRelm), mutable.Set(daggerRelm))
+  character2= new Knight("c2", "Setzer", 150, 10, 30, Some(swordSetzer), mutable.Set(swordSetzer))
+  character3= new BlackMage("c3", "Terra", 200, 20, 20,20, Some(wandTerra), mutable.Set(wandTerra))
   daggerRelm.setOwner(character1)
   swordSetzer.setOwner(character2)
   wandTerra.setOwner(character3)
@@ -46,6 +48,7 @@ object GameController extends IGameController{
   atb.addUnit(character1)
   atb.addUnit(character2)
   atb.addUnit(character3)
+  atb.increaseAll(30.0)
 
 
   override def getPlayers: JsValue = JsArr(player1.toJson, player2.toJson)
@@ -53,7 +56,7 @@ object GameController extends IGameController{
   override def getGamePanels: JsValue = JsArr(panel1.toJson,panel2.toJson,panel3.toJson, panel4.toJson)
 
   override def getCurrentGameUnitId: String = {
-    atb.nextUnit.id
+    atb.nextUnit.get.id
   }
 
   def main(args: Array[String]): Unit = {

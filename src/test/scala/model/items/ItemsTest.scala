@@ -6,7 +6,8 @@ import model.character.playable.physical.{Archer, Knight, Thief}
 import munit.FunSuite
 import model.items.IItems
 import model.items.potion.{HealingPotion, MagicForcePotion, ManaPotion, StrengthPotion}
-import model.items.weapon.{Bow, Dagger, Staff, Sword, Wand}
+import model.items.weapon.magic.{Staff, Wand}
+import model.items.weapon.physical.{Bow, Dagger, Sword}
 import util.SprayJson.JsObj
 import util.SprayJson.given_Conversion_String_JsVal
 
@@ -21,12 +22,16 @@ class ItemsTest extends FunSuite {
   var zidane: Thief = _
   var serah: Archer = _
 
+
   //armas
   var wandVivi: Wand = _
   var staffGarnet: Staff = _
   var ultimaWeapon: Sword = _
   var orichalcon: Dagger = _
   var moguri: Bow = _
+
+
+
 
   //pociones
   var elixir: HealingPotion = _
@@ -49,12 +54,14 @@ class ItemsTest extends FunSuite {
     moguri = new Bow("bow", "moguri", 30, 20, serah)
 
 
-    vivi = new BlackMage("blackMage", "vivi", 200, 10, 20, 500, wandVivi, mutable.Set(wandVivi, ether))
-    garnet = new WhiteMage("whiteMage", "garnet", 150, 10, 20, 500, staffGarnet, mutable.Set(staffGarnet, focusPotion))
-    steiner = new Knight("knight", "steiner", 400, 70, 50, ultimaWeapon, mutable.Set(ultimaWeapon, elixir))
-    zidane = new Thief("thief", "zidane", 200, 30, 50, orichalcon, mutable.Set(orichalcon))
-    serah = new Archer("archer", "serah", 300, 30, 50, moguri, mutable.Set(moguri))
 
+
+
+    vivi = new BlackMage("blackMage", "vivi", 200, 10, 20, 500, Some(wandVivi), mutable.Set(wandVivi, ether))
+    garnet = new WhiteMage("whiteMage", "garnet", 150, 10, 20, 500, Some(staffGarnet), mutable.Set(staffGarnet, focusPotion))
+    steiner = new Knight("knight", "steiner", 400, 70, 50, Some(ultimaWeapon), mutable.Set(ultimaWeapon, elixir))
+    zidane = new Thief("thief", "zidane", 200, 30, 50, Some(orichalcon), mutable.Set(orichalcon))
+    serah = new Archer("archer", "serah", 300, 30, 50, Some(moguri), mutable.Set(moguri))
   }
 
   test("una pocion debe tener un nombre (getName)"){
@@ -115,13 +122,13 @@ class ItemsTest extends FunSuite {
     assertEquals(staffGarnet.id, "staff")
   }
 
-  test("toJson de armas"){
+  test("toJson de armas") {
     assertEquals(orichalcon.toJson, JsObj(
       "id" -> "dagger",
       "name" -> "orichalcon"
     ))
 
-    assertEquals(wandVivi.toJson,JsObj(
+    assertEquals(wandVivi.toJson, JsObj(
       "id" -> "wand",
       "name" -> "wandEpico"
     ))

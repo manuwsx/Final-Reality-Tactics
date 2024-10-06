@@ -1,7 +1,7 @@
 package model.panel
 
 import model.character.playable.physical.{Archer, Thief}
-import model.items.weapon.{Bow, Dagger}
+import model.items.weapon.physical.{Bow, Dagger}
 import munit.FunSuite
 import util.SprayJson.{JsArr, JsObj}
 import util.SprayJson.given_Conversion_String_JsVal
@@ -17,18 +17,13 @@ class PanelTest extends FunSuite {
 
   //para crear personajes
   var zidane: Thief = _
-  var orichalcon: Dagger = _
   var serah: Archer = _
-  var moguri: Bow = _
 
   override def beforeEach(context: BeforeEach): Unit = {
 
     //personaje que está en un panel
-    orichalcon = new Dagger("dagger", "orichalcon", 200, 20, zidane)
-    zidane = new Thief("thief", "zidane", 200, 30, 50, orichalcon, mutable.Set(orichalcon))
-
-    moguri = new Bow("bow", "moguri", 30, 20, serah)
-    serah = new Archer("archer", "serah", 300, 30, 50, moguri, mutable.Set(moguri))
+    zidane = new Thief("thief", "zidane", 200, 30, 50, None, mutable.Set())
+    serah = new Archer("archer", "serah", 300, 30, 50, None, mutable.Set())
 
     panel1= new Panel("p1", 1,1)
     panel2= new Panel("p2", 1,2)

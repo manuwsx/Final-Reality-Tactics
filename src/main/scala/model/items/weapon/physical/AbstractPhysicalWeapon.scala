@@ -1,4 +1,4 @@
-package model.items.weapon
+package model.items.weapon.physical
 
 import model.character.playable.IPlayableCharacter
 import model.items.weapon.AbstractWeapon
@@ -13,5 +13,5 @@ import util.SprayJson.{JsObj, given_Conversion_String_JsVal}
  * @param weight the weight of the weapon
  * @param owner the owner of the weapon
  */
-abstract class AbstractPhysicalWeapon(weaponId: String, name: String, atk: Int, weight: Int, owner:IPlayableCharacter) extends AbstractWeapon(weaponId, name, atk, weight, owner) {
+abstract class AbstractPhysicalWeapon(weaponId: String, name: String, atk: Int, weight: Int, owner:IPlayableCharacter) extends AbstractWeapon(weaponId, name, atk, weight, owner) with IPhysicalWeapon {
 }

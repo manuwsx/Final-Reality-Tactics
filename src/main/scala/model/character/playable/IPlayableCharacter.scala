@@ -15,18 +15,14 @@ trait IPlayableCharacter extends ICharacter{
    *
    * @return The weapon the character has equipped
    */
-  def getWeaponSlot: IWeapon
-
-  /**
-   * Sets the weapon a character has equipped
-   * @param weapon the weapon to equip
-   */
-  def setWeaponSlot(weapon: IWeapon): Unit
+  def getWeaponSlot: Option[IWeapon]
+  
 
   /**
    *
    * @return A set with the items a character has
    */
   def getInventory: mutable.Set[IItems]
+  
   
 }

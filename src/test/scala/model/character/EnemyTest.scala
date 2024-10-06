@@ -23,7 +23,7 @@ class EnemyTest extends FunSuite {
   }
 
   test("test getTotalWeight"){
-    assertEquals(enemigo.getTotalWeight,30)
+    assertEquals(enemigo.getTotalWeight,30.0)
   }
 
   test("test getter id"){

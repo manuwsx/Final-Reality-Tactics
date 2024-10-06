@@ -1,10 +1,11 @@
-package model.items.weapon
+package model.items.weapon.physical
 
 import model.character.playable.IPlayableCharacter
-import model.items.weapon.AbstractPhysicalWeapon
+import model.items.weapon.physical.AbstractPhysicalWeapon
 
 /**
  * Represents a Sword
+ *
  * @param weaponId the id of the weapon
  * @param name the name of the weapon
  * @param atk the atk of the weapon

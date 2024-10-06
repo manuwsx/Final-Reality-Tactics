@@ -1,4 +1,4 @@
-package model.items.weapon
+package model.items.weapon.magic
 
 import model.character.playable.IPlayableCharacter
 import model.items.weapon.AbstractWeapon
@@ -14,7 +14,7 @@ import util.SprayJson.{JsObj, given_Conversion_String_JsVal}
  * @param magicAtk the magic atk of the weapon
  * @param owner the owner of the weapon
  */
-abstract class AbstractMagicWeapon(weaponId: String, name: String, atk: Int, weight: Int, protected val magicAtk: Int, owner: IPlayableCharacter) extends AbstractWeapon(weaponId, name, atk, weight, owner) {
+abstract class AbstractMagicWeapon(weaponId: String, name: String, atk: Int, weight: Int, protected val magicAtk: Int, owner: IPlayableCharacter) extends AbstractWeapon(weaponId, name, atk, weight, owner) with IMagicWeapon {
 
   /**
    * 

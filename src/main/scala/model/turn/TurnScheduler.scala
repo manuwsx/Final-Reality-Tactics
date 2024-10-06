@@ -10,46 +10,46 @@ import scala.collection.mutable.ArrayBuffer
  * Represents a Turn Scheduler
  */
 class TurnScheduler extends ITurnScheduler {
-  /**  A map that where the keys are the characters in the Turn Scheduler and the values are their action bars*/
-  private val actionBars: mutable.Map[ICharacter, Int]= mutable.Map()
+  /**  A map where the keys are the characters in the Turn Scheduler and the values are their action bars*/
+  private val actionBars: mutable.Map[ICharacter, Double]= mutable.Map()
 
-  override def getActionBars: mutable.Map[ICharacter, Int] = actionBars
+  /**  A map where the keys are the characters in the Turn Scheduler and the values are their max action bars*/
+  private val maxActionBars: mutable.Map[ICharacter, Double]= mutable.Map()
 
-  override def getCharActionBar(character: ICharacter): Int = actionBars(character)
+  override def getActionBars: mutable.Map[ICharacter, Double] = actionBars
+
+  override def getMaxActionBars: mutable.Map[ICharacter, Double] = maxActionBars
+
+  override def getCharActionBar(character: ICharacter): Double = actionBars(character)
 
   override def addUnit(character: ICharacter): Unit = {
-    if (character.getTotalWeight <= 100){
-      actionBars += (character -> (100 - character.getTotalWeight))
-    }else{
       actionBars += (character -> 0)
-    }
+      maxActionBars += (character -> character.getTotalWeight)
   }
 
 
   override def removeUnit(character: ICharacter): Unit={
     actionBars -= character
+    maxActionBars -= character
   }
 
-  override def maxActionBar: Int={
-    actionBars.maxBy(_._2)._2
+  override def getCharMaxActionBar(character: ICharacter): Double ={
+    maxActionBars(character)
   }
 
   override def resetActionBar(c: ICharacter): Unit={
-    if (actionBars(c)>=100){
-      actionBars(c)= actionBars(c)-100
-    }else{
-      actionBars(c)=0
-    }
+    actionBars(c)=0
+
   }
 
-  override def increaseAll(n: Int): Unit={
+  override def increaseAll(n: Double): Unit={
     for ((k,v) <- actionBars){
       actionBars(k)=v+n
     }
   }
 
   override def filledActionBar(c: ICharacter): Boolean = {
-    if ( actionBars(c) >= 100){
+    if ( actionBars(c) >= maxActionBars(c)){
       true
     }else{
       false
@@ -57,18 +57,26 @@ class TurnScheduler extends ITurnScheduler {
   }
 
   override def allReadyUnits: ArrayBuffer[ICharacter]= {
-    val sortedActionBars= ListMap(actionBars.toSeq.sortWith(_._2 > _._2):_*)
-    val readyUnits: ArrayBuffer[ICharacter]= ArrayBuffer()
-    for((k,v) <- sortedActionBars){
-      if (v>=100){
+    val actionBarSurplus: mutable.Map[ICharacter, Double]=mutable.Map()
+    val readyUnits : ArrayBuffer[ICharacter]= ArrayBuffer()
+    for ((k,v) <- actionBars){
+      actionBarSurplus += (k -> (v-maxActionBars(k)))
+    }
+    val sortedActionBarSurplus = ListMap(actionBarSurplus.toSeq.sortWith(_._2 > _._2):_*)
+    for((k,v) <- sortedActionBarSurplus){
+      if (v>=0.0){
         readyUnits += k
       }
     }
     readyUnits
   }
 
-  override def nextUnit: ICharacter = {
-    actionBars.maxBy(_._2)._1
+  override def nextUnit: Option[ICharacter] = {
+    if (allReadyUnits.isEmpty){
+      None
+    }else{
+      Some(allReadyUnits(0))
+    }
   }
 
 

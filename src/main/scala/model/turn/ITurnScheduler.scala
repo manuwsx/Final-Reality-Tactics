@@ -13,16 +13,22 @@ trait ITurnScheduler {
 
   /**
    *
-   * @return A map where the keys are characters and the values are their action bars
+   * @return A map where the keys are the characters in the Turn Scheduler and the values are their action bars
    */
-  def getActionBars: mutable.Map[ICharacter, Int]
+  def getActionBars: mutable.Map[ICharacter, Double]
 
   /**
-   * Gets a character's action bar
+   * 
+   * @return A map where the keys are the characters in the Turn Scheduler and the values are their maximum action bars
+   */
+  def getMaxActionBars: mutable.Map[ICharacter, Double]
+
+  /**
+   * Gets a character's action bar (how filled it is)
    * @param c the character
    * @return the character's action bar
    */
-  def getCharActionBar(c: ICharacter): Int
+  def getCharActionBar(c: ICharacter): Double
 
   /**
    * Adds a unit to the Turn Scheduler
@@ -37,10 +43,11 @@ trait ITurnScheduler {
   def removeUnit(c: ICharacter): Unit
 
   /**
-   *
-   * @return The maximum action bar of all the characters in the Turn Scheduler
+   * Gets a character maximum action bar
+   *@param character the character in the turn scheduler
+   * @return The maximum action bar of a character in the Turn Scheduler
    */
-  def maxActionBar: Int
+  def getCharMaxActionBar(character: ICharacter): Double
 
   /**
    * Resets a character's action bar to 0 if their action bar is lower than 100; if it is bigger than 100 resets to 100-action bar
@@ -52,7 +59,7 @@ trait ITurnScheduler {
    * Increases every character's action bar by n
    * @param n the increment to the action bars
    */
-  def increaseAll(n: Int): Unit
+  def increaseAll(n: Double): Unit
 
   /**
    * Checks if a character has their action bar filled
@@ -68,9 +75,9 @@ trait ITurnScheduler {
   def allReadyUnits: ArrayBuffer[ICharacter]
 
   /**
-   * Determines which unit should act next
+   * Determines which unit should act next as an option
    * @return the unit that can act
    */
-  def nextUnit: ICharacter
+  def nextUnit: Option[ICharacter]
 
 }

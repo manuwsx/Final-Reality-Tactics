@@ -32,6 +32,6 @@ class Enemy(charId: String, name: String, hp: Int,private val atk: Int, defense:
     )
   }
 
-  override def getTotalWeight: Int = weight
+  override def getTotalWeight: Double = weight
 
 }

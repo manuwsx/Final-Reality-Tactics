@@ -1,10 +1,9 @@
-package model.items.weapon
+package model.items.weapon.magic
 
 import model.character.playable.IPlayableCharacter
-import model.items.weapon.AbstractMagicWeapon
 
 /**
- * Represents a Wand
+ * Represents a Staff
  * @param weaponId the id of the weapon
  * @param name the name of the weapon
  * @param atk the atk of the weapon
@@ -12,6 +11,6 @@ import model.items.weapon.AbstractMagicWeapon
  * @param magicAtk the magic atk of the weapon
  * @param owner the owner of the weapon
  */
-class Wand(weaponId: String, name: String, atk: Int, weight: Int, magicAtk: Int, owner: IPlayableCharacter) extends AbstractMagicWeapon (weaponId, name, atk, weight, magicAtk, owner){
+class Staff(weaponId: String, name: String, atk: Int, weight: Int, magicAtk: Int, owner:IPlayableCharacter) extends AbstractMagicWeapon (weaponId, name, atk, weight, magicAtk, owner){
 
 }
