@@ -1,23 +1,26 @@
 package model.panel
 
+import model.character.playable.IPlayableCharacter
 import model.character.playable.physical.{Archer, Thief}
 import model.items.weapon.physical.{Bow, Dagger}
+import model.player.IPlayer
 import munit.FunSuite
 import util.SprayJson.{JsArr, JsObj}
 import util.SprayJson.given_Conversion_String_JsVal
 import util.SprayJson.given_Conversion_Int_JsVal
+
 import scala.collection.mutable
 
 
 class PanelTest extends FunSuite {
 
-  var panel1: Panel =_
-  var panel2: Panel =_
-  var panel3: Panel =_
+  var panel1: IPanel =_
+  var panel2: IPanel =_
+  var panel3: IPanel =_
 
   //para crear personajes
-  var zidane: Thief = _
-  var serah: Archer = _
+  var zidane: IPlayableCharacter = _
+  var serah: IPlayableCharacter = _
 
   override def beforeEach(context: BeforeEach): Unit = {
 

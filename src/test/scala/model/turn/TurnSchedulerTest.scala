@@ -1,8 +1,10 @@
 package model.turn
 
-import model.character.npc.Enemy
+import model.character.npc.{Enemy, INpc}
+import model.character.playable.IPlayableCharacter
 import model.character.playable.physical.{Knight, Thief}
-import model.items.potion.HealingPotion
+import model.items.potion.{HealingPotion, IPotion}
+import model.items.weapon.IWeapon
 import model.items.weapon.physical.{Dagger, Sword}
 import munit.FunSuite
 
@@ -13,16 +15,16 @@ class TurnSchedulerTest extends FunSuite {
 
 
   //weapons
-  var orichalcon: Dagger = _
-  var ultimaWeapon: Sword = _
+  var orichalcon: IWeapon = _
+  var ultimaWeapon: IWeapon = _
 
   //items
-  var elixir: HealingPotion = _
+  var elixir: IPotion = _
 
   //characters
-  var zidane: Thief = _
-  var steiner: Knight=_
-  var xemnas: Enemy=_
+  var zidane: IPlayableCharacter = _
+  var steiner: IPlayableCharacter=_
+  var xemnas: INpc=_
 
   //turnScheduler
   var atb: TurnScheduler=_

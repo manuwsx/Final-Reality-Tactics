@@ -1,13 +1,13 @@
 package model.character
 
 import model.character.playable.IPlayableCharacter
-import model.character.playable.magic.{BlackMage, WhiteMage}
-import model.character.playable.physical.{Archer, Knight, Thief}
+import model.character.playable.magic.{BlackMage, IMagicChar, WhiteMage}
+import model.character.playable.physical.{Archer, IPhysChar, Knight, Thief}
 import munit.FunSuite
 import model.items.IItems
-import model.items.potion.HealingPotion
-import model.items.weapon.magic.{Staff, Wand}
-import model.items.weapon.physical.{Bow, Dagger, Sword}
+import model.items.potion.{HealingPotion, IPotion}
+import model.items.weapon.magic.{IMagicWeapon, Staff, Wand}
+import model.items.weapon.physical.{Bow, Dagger, IPhysicalWeapon, Sword}
 import util.SprayJson.{JsArr, JsObj}
 import util.SprayJson.given_Conversion_String_JsVal
 
@@ -16,24 +16,25 @@ import scala.collection.mutable
 class CharacterTest extends FunSuite {
 
   //personajes
-  var vivi: BlackMage = _
-  var garnet: WhiteMage = _
-  var steiner: Knight = _
-  var zidane: Thief = _
-  var serah: Archer = _
-  var riku: Knight=_
+  var vivi: IMagicChar = _
+  var garnet: IMagicChar = _
+  var steiner: IPhysChar = _
+  var zidane: IPhysChar = _
+  var serah: IPhysChar = _
+  var riku: IPhysChar=_
+  var aqua: IMagicChar=_
 
   //armas
-  var wandVivi: Wand = _
-  var staffGarnet: Staff = _
-  var ultimaWeapon: Sword = _
-  var orichalcon: Dagger = _
-  var moguri: Bow = _
-  var aqua: BlackMage=_
+  var wandVivi: IMagicWeapon = _
+  var staffGarnet: IMagicWeapon = _
+  var ultimaWeapon: IPhysicalWeapon = _
+  var orichalcon: IPhysicalWeapon = _
+  var moguri: IPhysicalWeapon = _
+
 
 
   //pociones
-  var elixir: HealingPotion = _
+  var elixir: IPotion = _
 
   override def beforeEach(context: BeforeEach): Unit = {
     //pociones
@@ -80,6 +81,8 @@ class CharacterTest extends FunSuite {
     assertNotEquals(garnet.getMp, 999) //falso pues garnet tiene 500 de mp
     vivi.setMp(400)
     assertEquals(vivi.getMp,400) //vivi ahora tiene 400 de mp
+    vivi.setMp(-200)
+    assertEquals(vivi.getMp,0) //vivi tiene mp 0 al intentar settear algo negativo
   }
 
   test("un personaje debe tener un slot de arma") {

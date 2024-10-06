@@ -13,11 +13,11 @@ import scala.collection.mutable
 class PlayerTest extends FunSuite{
 
 
-  var jugador: Player = _
+  var jugador: IPlayer = _
   var listaUnidades: mutable.Set[IPlayableCharacter] = _
-  var character1 : Thief = _
+  var character1 : IPlayableCharacter = _
   var playerStatus: Boolean = _
-  var jugador2: Player=_
+  var jugador2: IPlayer=_
 
 
   override def beforeEach(context: BeforeEach): Unit = {

@@ -1,31 +1,34 @@
 package model.action
 
-import model.actions.magic.{Comet, Heal, Purification, Thunder}
-import model.actions.normal.{Attack, Move}
+import model.actions.magic.{Comet, Heal, IMagicAction, Purification, Thunder}
+import model.actions.normal.{Attack, INormalAction, Move}
 import model.actions.item.{ConsumePotion, EquipWeapon}
+import model.character.playable.IPlayableCharacter
 import model.character.playable.physical.Thief
-import model.items.potion.HealingPotion
+import model.items.potion.{HealingPotion, IPotion}
+import model.items.weapon.IWeapon
 import model.items.weapon.physical.{Dagger, Sword}
 import munit.FunSuite
 import util.SprayJson.{JsArr, JsObj}
 import util.SprayJson.given_Conversion_String_JsVal
+
 import scala.collection.mutable
 
 class ActionTest extends FunSuite {
 
-  var atacar: Attack=_
-  var moverse: Move=_
-  var trueno: Thunder=_
-  var cometa: Comet=_
-  var curar: Heal=_
-  var purificar: Purification=_
+  var atacar: INormalAction=_
+  var moverse: INormalAction=_
+  var trueno: IMagicAction=_
+  var cometa: IMagicAction=_
+  var curar: IMagicAction=_
+  var purificar: IMagicAction=_
   var tomarPocion: ConsumePotion=_
   var equiparArma: EquipWeapon=_
 
-  var elixir: HealingPotion=_
-  var zidane: Thief=_
-  var orichalcon: Dagger=_
-  var ultimaWeapon: Sword=_
+  var elixir: IPotion=_
+  var zidane: IPlayableCharacter=_
+  var orichalcon: IWeapon=_
+  var ultimaWeapon: IWeapon=_
 
   override def beforeEach(context: BeforeEach): Unit = {
 

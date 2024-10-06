@@ -19,12 +19,17 @@ import scala.collection.mutable
  * @param weaponSlot The weapon the character has equipped
  * @param inventory The inventory of the character
  */
-abstract class MagicPlayableChar(charId: String, name: String, hp: Int, defense: Int, weight: Int,protected var mp: Int, weaponSlot: Option[IWeapon], inventory: mutable.Set[IItems]) extends AbstractPlayableChar(charId, name, hp, defense, weight, weaponSlot, inventory){
+abstract class MagicPlayableChar(charId: String, name: String, hp: Int, defense: Int, weight: Int,protected var mp: Int, weaponSlot: Option[IWeapon], inventory: mutable.Set[IItems]) extends AbstractPlayableChar(charId, name, hp, defense, weight, weaponSlot, inventory) with IMagicChar{
   
-  def getMp: Int= mp
+  override def getMp: Int= mp
   
-  def setMp(newMP: Int): Unit={
-    mp=newMP
+  override def setMp(newMp: Int): Unit={
+    if (newMp>=0){
+      mp=newMp
+    }else{
+      mp=0
+    }
+    
   }
 
   override def toJson: JsObject = {

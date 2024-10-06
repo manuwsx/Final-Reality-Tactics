@@ -5,9 +5,9 @@ import model.character.playable.magic.{BlackMage, WhiteMage}
 import model.character.playable.physical.{Archer, Knight, Thief}
 import munit.FunSuite
 import model.items.IItems
-import model.items.potion.{HealingPotion, MagicForcePotion, ManaPotion, StrengthPotion}
-import model.items.weapon.magic.{Staff, Wand}
-import model.items.weapon.physical.{Bow, Dagger, Sword}
+import model.items.potion.{HealingPotion, IPotion, MagicForcePotion, ManaPotion, StrengthPotion}
+import model.items.weapon.magic.{IMagicWeapon, Staff, Wand}
+import model.items.weapon.physical.{Bow, Dagger, IPhysicalWeapon, Sword}
 import util.SprayJson.JsObj
 import util.SprayJson.given_Conversion_String_JsVal
 
@@ -16,28 +16,28 @@ import scala.collection.mutable
 class ItemsTest extends FunSuite {
 
   //personajes
-  var vivi: BlackMage = _
-  var garnet: WhiteMage = _
-  var steiner: Knight = _
-  var zidane: Thief = _
-  var serah: Archer = _
+  var vivi: IPlayableCharacter = _
+  var garnet: IPlayableCharacter = _
+  var steiner: IPlayableCharacter = _
+  var zidane: IPlayableCharacter = _
+  var serah: IPlayableCharacter = _
 
 
   //armas
-  var wandVivi: Wand = _
-  var staffGarnet: Staff = _
-  var ultimaWeapon: Sword = _
-  var orichalcon: Dagger = _
-  var moguri: Bow = _
+  var wandVivi: IMagicWeapon = _
+  var staffGarnet: IMagicWeapon = _
+  var ultimaWeapon: IPhysicalWeapon = _
+  var orichalcon: IPhysicalWeapon = _
+  var moguri: IPhysicalWeapon = _
 
 
 
 
   //pociones
-  var elixir: HealingPotion = _
-  var focusPotion: MagicForcePotion=_
-  var endurecer: StrengthPotion = _
-  var ether: ManaPotion=_
+  var elixir: IPotion = _
+  var focusPotion: IPotion=_
+  var endurecer: IPotion = _
+  var ether: IPotion=_
 
   override def beforeEach(context: BeforeEach): Unit = {
     //pociones

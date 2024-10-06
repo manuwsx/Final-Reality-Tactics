@@ -10,7 +10,7 @@ import util.SprayJson.{JsArr, JsObj, given_Conversion_String_JsVal}
  * @param name the name of the action
  * @param actionId the id of the action
  */
-abstract class MagicAction(name: String, actionId: String) extends AbstractAction(name, actionId) {
+abstract class MagicAction(name: String, actionId: String) extends AbstractAction(name, actionId) with IMagicAction {
   
 
   override def toJson: JsObject = JsObj(
