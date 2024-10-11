@@ -1,6 +1,6 @@
 package model.actions
 
-import api.{GameObject, Source}
+import api.{GameObject, Source, Target}
 import model.character.ICharacter 
 
 /**

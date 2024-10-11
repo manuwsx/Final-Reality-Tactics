@@ -21,7 +21,7 @@ class Enemy(charId: String, name: String, hp: Int,private val atk: Int, defense:
 
 
   //no se si esto esta bien pero el enemigo solo puede moverse y atacar
-  private override val actions: List[IAction] = List(new Move("moverse","2"), new Attack("atacar", "attackId")) //no se como hacer que las acciones que esten aqui sean solamente atacar y moverse
+  override val actions: List[IAction] = List(new Move("moverse","2"), new Attack("atacar", "attackId")) //no se como hacer que las acciones que esten aqui sean solamente atacar y moverse
                                                                                                                 //la otra forma seria que le pase las acciones en el constructor pero en ese caso nada me impide pasarle una accion magica al enemigo
 
   override def getAtk: Int= atk
@@ -44,14 +44,14 @@ class Enemy(charId: String, name: String, hp: Int,private val atk: Int, defense:
   
 
   override def findActionById(id: String): IAction = {
-    for(action <- actions){
-      if (action.id==id){
-        return action
+    for (accion <- actions){
+      if (accion.id==id){
+        accion
       }
-    } //habria que hacer una excepcion en el caso de que no se encontrara la accion por id (ie el personaje no puede tener esa accion)
+    } //falta hacer una exception por si el id no esta en la lista de acciones
   }
 
   override def doAction(action: String, target: Target): Unit =
-    val action: IAction=findActionById(action)
-    action.action(this, target)
+    val p: IAction=findActionById(action)
+    p.act(this, target)
 }

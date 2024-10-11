@@ -1,5 +1,6 @@
 package model.actions.normal
 
+import api.Target
 import model.actions.normal.NormalAction
 import model.character.ICharacter
 import model.panel.IPanel
@@ -20,10 +21,10 @@ class Move(name:String, actionId: String) extends NormalAction(name, actionId) {
    * @param character the character that moves
    * @param panel the panel where the character moves to
    */
-  override def act(character: T, target: A):Unit ={
-    target.addUnit(character)
+  override def act(source: ICharacter, target: IPanel):Unit ={
+    target.addUnit(source)
     for(sidePanel <- target.getSidePanels){
-      sidepanel.removeUnit(character)
+      sidePanel.removeUnit(source)
     }
   }
 
