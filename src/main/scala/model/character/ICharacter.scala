@@ -1,11 +1,11 @@
 package model.character
 
-import api.GameObject
+import api.{GameObject, Source, Target}
 
 /**
  * Interface for a Character
  */
-trait ICharacter extends GameObject{
+trait ICharacter extends GameObject with Target with Source{
 
   /**
    *

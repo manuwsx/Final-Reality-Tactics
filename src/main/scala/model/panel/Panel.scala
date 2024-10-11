@@ -1,5 +1,6 @@
 package model.panel
 
+import api.Target
 import model.character.ICharacter
 import spray.json.JsObject
 import util.SprayJson.{JsArr, JsObj}
@@ -15,7 +16,7 @@ import scala.collection.mutable
  * @param x the x coordinate
  * @param y the y coordinate
  */
-class Panel(private val panelId: String,private val x: Int, private val y: Int) extends IPanel {
+class Panel(private val panelId: String,private val x: Int, private val y: Int) extends IPanel with Target{
 
 
   /** A set with the units on the panel */

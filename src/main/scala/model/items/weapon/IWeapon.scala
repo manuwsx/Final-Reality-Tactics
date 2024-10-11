@@ -1,12 +1,13 @@
 package model.items.weapon
 
+import api.Target
 import model.character.playable.IPlayableCharacter
 import model.items.IItems
 
 /**
  * Interface for weapons
  */
-trait IWeapon extends IItems {
+trait IWeapon extends IItems with Target{
 
   /**
    * 
