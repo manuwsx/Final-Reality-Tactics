@@ -8,7 +8,7 @@ package model.character
  * @param defense the defense of the character
  * @param weight the weight of the character
  */
-abstract class AbstractCharacter(private val charId: String, private val name: String, private var hp: Int, private val defense: Int, private val weight: Int) extends ICharacter {
+abstract class AbstractCharacter(protected val charId: String, protected val name: String, protected var hp: Int, protected val defense: Int, protected val weight: Int) extends ICharacter {
 
   override def id: String = charId
 

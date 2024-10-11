@@ -66,4 +66,6 @@ class Panel(private val panelId: String,private val x: Int, private val y: Int) 
   override def getUnitList: mutable.Set[ICharacter] = unitList
 
   override def getSidePanels: mutable.Set[IPanel] = sidePanels
+  
+  
 }
