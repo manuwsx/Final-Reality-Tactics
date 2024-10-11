@@ -42,5 +42,7 @@ trait ICharacter extends GameObject with Target with Source{
    * @return The total weight of the character
    */
   def getTotalWeight: Double
+  
+  def getAtk: Int
 
 }

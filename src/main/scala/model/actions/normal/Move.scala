@@ -20,7 +20,7 @@ class Move(name:String, actionId: String) extends NormalAction(name, actionId) {
    * @param character the character that moves
    * @param panel the panel where the character moves to
    */
-  override def action(character: ICharacter, target: IPanel):Unit={
+  override def act(character: T, target: A):Unit ={
     target.addUnit(character)
     for(sidePanel <- target.getSidePanels){
       sidepanel.removeUnit(character)

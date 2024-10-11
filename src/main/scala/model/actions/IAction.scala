@@ -1,8 +1,7 @@
 package model.actions
 
-import api.GameObject
-
-import scala.sys.process.ProcessBuilder.Source
+import api.{GameObject, Source}
+import model.character.ICharacter 
 
 /**
  * Interface for an Action
@@ -15,5 +14,5 @@ trait IAction extends GameObject{
    */
   def getName: String
   
-  def action(source: Source, target: Target): Unit
+  def act(source: ICharacter, target: Target): Unit
 }

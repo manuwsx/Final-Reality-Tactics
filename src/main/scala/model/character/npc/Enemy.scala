@@ -52,6 +52,6 @@ class Enemy(charId: String, name: String, hp: Int,private val atk: Int, defense:
   }
 
   override def doAction(action: String, target: Target): Unit =
-    val a: IAction=findActionById(action)
-    a.action(this, target)
+    val action: IAction=findActionById(action)
+    action.action(this, target)
 }

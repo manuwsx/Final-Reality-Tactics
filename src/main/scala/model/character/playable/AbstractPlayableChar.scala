@@ -29,6 +29,13 @@ abstract class AbstractPlayableChar(charId:String, name: String, hp: Int, defens
     }else{
       this.getWeight
     }
-  
 
+  override def getAtk: Int = {
+    if (weaponSlot.isDefined){
+      weaponSlot.get.getAtk
+    }else{
+      0
+    }
+  }
+  
 }

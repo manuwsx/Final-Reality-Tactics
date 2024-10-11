@@ -19,7 +19,7 @@ import scala.collection.mutable
  * @param inventory The inventory of the character
  */
 abstract class PhysPlayableChar(charId: String, name: String, hp: Int, defense: Int, weight: Int, weaponSlot: Option[IWeapon], inventory: mutable.Set[IItems]) extends AbstractPlayableChar(charId, name, hp, defense, weight, weaponSlot, inventory) with IPhysChar {
-
+  
   override def toJson: JsObject = {
     if (this.getWeaponSlot.isDefined) {
       JsObj(
@@ -45,4 +45,5 @@ abstract class PhysPlayableChar(charId: String, name: String, hp: Int, defense: 
       )
     }
   }
+  
 }

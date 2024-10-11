@@ -20,7 +20,7 @@ abstract class AbstractCharacter(protected val charId: String, protected val nam
     if (newHp>=0){
       hp=newHp
     }else{
-      hp=0
+      hp=hp
     }
     
   }

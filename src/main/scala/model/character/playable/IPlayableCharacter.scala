@@ -24,5 +24,4 @@ trait IPlayableCharacter extends ICharacter{
    */
   def getInventory: mutable.Set[IItems]
   
-  
 }
