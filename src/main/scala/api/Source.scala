@@ -14,7 +14,7 @@ trait Source extends GameObject {
   def findActionById(id: String): IAction
 
   /** Performs an action on a target. */
-  def doAction(action: String, target: Target): Unit
+  def doAction(action: IAction, target: Target): Unit
   
   
 }

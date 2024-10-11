@@ -46,12 +46,12 @@ class Enemy(charId: String, name: String, hp: Int,private val atk: Int, defense:
   override def findActionById(id: String): IAction = {
     for (accion <- actions){
       if (accion.id==id){
-        accion
+        return accion
       }
-    } //falta hacer una exception por si el id no esta en la lista de acciones
+    }
+    null
   }
 
-  override def doAction(action: String, target: Target): Unit =
-    val p: IAction=findActionById(action)
-    p.act(this, target)
+  override def doAction(action: IAction, target: Target): Unit =
+    action.act(this, target)
 }
