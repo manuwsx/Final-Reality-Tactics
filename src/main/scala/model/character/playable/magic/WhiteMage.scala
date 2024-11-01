@@ -1,13 +1,19 @@
 package model.character.playable.magic
 
+import model.actions.IAction
+import model.actions.item.{ConsumePotion, EquipWeapon}
+import model.actions.magic.{Heal, Purification}
+import model.actions.normal.{Attack, Move}
 import model.character.playable.magic.MagicPlayableChar
 import model.items.IItems
+import model.items.potion.IPotion
 import model.items.weapon.IWeapon
 
 import scala.collection.mutable
 
 /**
  * Represent a White Mage
+ *
  * @param charId the id of the White Mage
  * @param name the name of the White Mage
  * @param hp the hp of the White Mage
@@ -15,8 +21,11 @@ import scala.collection.mutable
  * @param weight the weight of the White Mage
  * @param mp the mp of the White Mage
  * @param weaponSlot The weapon the White Mage has equipped
- * @param inventory The inventory of the White Mage
+ * @param weaponInventory The weapons a character has
+ * @param potionInventory The potions a character has
  */
-class WhiteMage(charId: String, name: String, hp: Int, defense: Int, weight: Int, mp: Int, weaponSlot:Option[IWeapon], inventory: mutable.Set[IItems]) extends MagicPlayableChar (charId, name, hp, defense, weight, mp, weaponSlot, inventory){
-
+class WhiteMage(charId: String, name: String, hp: Int, defense: Int, weight: Int, mp: Int, weaponSlot:Option[IWeapon], weaponInventory: mutable.Set[IWeapon], potionInventory: mutable.Set[IPotion]) extends MagicPlayableChar (charId, name, hp, defense, weight, mp, weaponSlot,weaponInventory, potionInventory){
+  //un mago blanco puede atacar, moverse, equipar un arma, tomar una pocion, curar y purificar
+  var actions: List[IAction] = List(new Attack("atacar"), new Move("moverse"), new Heal("cura"), new Purification("purificar"), new EquipWeapon("Equipar Arma",weaponInventory), new ConsumePotion("tomar pocion",potionInventory))
+  
 }

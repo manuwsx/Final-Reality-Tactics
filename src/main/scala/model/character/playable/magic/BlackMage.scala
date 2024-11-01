@@ -1,13 +1,19 @@
 package model.character.playable.magic
 
+import model.actions.IAction
+import model.actions.item.{ConsumePotion, EquipWeapon}
+import model.actions.magic.{Comet, Heal, Purification, Thunder}
+import model.actions.normal.{Attack, Move}
 import model.character.playable.magic.MagicPlayableChar
 import model.items.IItems
+import model.items.potion.IPotion
 import model.items.weapon.IWeapon
 
 import scala.collection.mutable
 
 /**
  * Represents a Black Mage
+ *
  * @param charId the id of the Black Mage
  * @param name the name of the Black Mage
  * @param hp the hp of the Black Mage
@@ -15,8 +21,11 @@ import scala.collection.mutable
  * @param weight the weight of the Black Mage
  * @param mp the mp of the Black Mage
  * @param weaponSlot The weapon the Black Mage has equipped
- * @param inventory The inventory of the Black Mage
+ * @param weaponInventory The weapons a character has
+ * @param potionInventory The potions a character has
  */
-class BlackMage(charId: String, name: String, hp: Int, defense: Int, weight: Int, mp: Int, weaponSlot: Option[IWeapon], inventory: mutable.Set[IItems]) extends MagicPlayableChar (charId, name, hp, defense, weight, mp, weaponSlot, inventory){
-
+class BlackMage(charId: String, name: String, hp: Int, defense: Int, weight: Int, mp: Int, weaponSlot: Option[IWeapon], weaponInventory: mutable.Set[IWeapon], potionInventory: mutable.Set[IPotion]) extends MagicPlayableChar (charId, name, hp, defense, weight, mp, weaponSlot, weaponInventory, potionInventory){
+  //un mago negro puede atacar, moverse, equipar un arma, tomar una pocion, usar trueno y cometa
+  var actions: List[IAction] = List(new Attack("atacar"), new Move("moverse"), new Thunder("trueno"), new Comet("cometa"), new EquipWeapon("Equipar Arma",weaponInventory), new ConsumePotion("tomar pocion", potionInventory))
+  
 }

@@ -35,19 +35,19 @@ class ActionTest extends FunSuite {
     elixir = new HealingPotion("elixir", "potion")
     orichalcon = new Dagger("dagger", "orichalcon", 200, 20, zidane)
     ultimaWeapon= new Sword("sword", "ultimaWeapon", 200, 200, zidane)
-    zidane = new Thief("thief", "zidane", 200, 30, 50, Some(orichalcon), mutable.Set(orichalcon))
+    zidane = new Thief("thief", "zidane", 200, 30, 50, Some(orichalcon), mutable.Set(orichalcon), mutable.Set())
     orichalcon.setOwner(zidane)
     ultimaWeapon.setOwner(zidane)
 
 
-    atacar= new Attack("atacar", "attack1")
-    moverse= new Move("moverse", "move1")
-    trueno= new Thunder("rayo", "thunder1")
-    cometa= new Comet("meteoro", "comet1")
-    curar= new Heal("cura", "heal1")
-    purificar= new Purification("purificar", "purification1")
-    tomarPocion= new ConsumePotion("tomarPocion", "consumePotion1", mutable.Set(elixir))
-    equiparArma= new EquipWeapon("equiparArma", "equipWeapon1", mutable.Set(orichalcon))
+    atacar= new Attack("atacar")
+    moverse= new Move("moverse")
+    trueno= new Thunder("rayo")
+    cometa= new Comet("meteoro")
+    curar= new Heal("cura")
+    purificar= new Purification("purificar")
+    tomarPocion= new ConsumePotion("tomarPocion", mutable.Set(elixir))
+    equiparArma= new EquipWeapon("equiparArma", mutable.Set(orichalcon))
 
 
   }
@@ -65,13 +65,13 @@ class ActionTest extends FunSuite {
   }
 
   test("test getter id"){
-    assertEquals(cometa.id, "comet1")
-    assertEquals(trueno.id, "thunder1")
+    assertEquals(cometa.id, "3")
+    assertEquals(trueno.id, "6")
   }
 
   test("toJson de actions con utilizables"){
     assertEquals(equiparArma.toJson, JsObj(
-      "id" -> "equipWeapon1",
+      "id" -> "4",
       "action" -> "category→EquipWeapon",
       "targets" -> JsArr(JsObj(
         "id" -> "dagger",
@@ -79,7 +79,7 @@ class ActionTest extends FunSuite {
       ))
     ) )
     assertEquals(tomarPocion.toJson, JsObj(
-      "id" -> "consumePotion1",
+      "id" -> "5",
       "action" -> "category→DrinkPotion",
       "targets" -> JsArr(JsObj(
         "id" -> "potion",
@@ -91,12 +91,12 @@ class ActionTest extends FunSuite {
 
   test("test toJson de acciones sin utilizable"){
     assertEquals(purificar.toJson, JsObj(
-      "id" -> "purification1",
+      "id" -> "8",
       "action" -> "magic→purificar"
     ))
 
     assertEquals(moverse.toJson, JsObj(
-      "id" -> "move1",
+      "id" -> "2",
       "action" -> "Attack/Move→moverse"
     ))
 

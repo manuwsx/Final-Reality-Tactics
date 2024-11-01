@@ -1,7 +1,11 @@
 package model.character
 
+import api.Target
+import model.actions.IAction
+
 /**
  * Represents an Abstract Character
+ *
  * @param charId the id of the character
  * @param name the name of the character
  * @param hp the hp of the character
@@ -9,7 +13,8 @@ package model.character
  * @param weight the weight of the character
  */
 abstract class AbstractCharacter(protected val charId: String, protected val name: String, protected var hp: Int, protected val defense: Int, protected val weight: Int) extends ICharacter {
-
+  
+  
   override def id: String = charId
 
   override def getName: String = name
@@ -28,8 +33,21 @@ abstract class AbstractCharacter(protected val charId: String, protected val nam
   override def getDefense: Int = defense
 
   override def getWeight: Int = weight
-  
-  
+
+  override def findActionById(id: String): IAction = {
+    for (a <- actions) {
+      if (a.id == id) {
+        return a
+      }
+    }
+    null //si no se encuentra la accion por id tirar exception
+  }
+
+  override def doAction(action: IAction, target: Target): Unit = {
+
+
+
+  }
   
 
 }

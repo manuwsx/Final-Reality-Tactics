@@ -57,11 +57,11 @@ class ItemsTest extends FunSuite {
 
 
 
-    vivi = new BlackMage("blackMage", "vivi", 200, 10, 20, 500, Some(wandVivi), mutable.Set(wandVivi, ether))
-    garnet = new WhiteMage("whiteMage", "garnet", 150, 10, 20, 500, Some(staffGarnet), mutable.Set(staffGarnet, focusPotion))
-    steiner = new Knight("knight", "steiner", 400, 70, 50, Some(ultimaWeapon), mutable.Set(ultimaWeapon, elixir))
-    zidane = new Thief("thief", "zidane", 200, 30, 50, Some(orichalcon), mutable.Set(orichalcon))
-    serah = new Archer("archer", "serah", 300, 30, 50, Some(moguri), mutable.Set(moguri))
+    vivi = new BlackMage("blackMage", "vivi", 200, 10, 20, 500, Some(wandVivi), mutable.Set(wandVivi), mutable.Set(ether))
+    garnet = new WhiteMage("whiteMage", "garnet", 150, 10, 20, 500, Some(staffGarnet), mutable.Set(staffGarnet),mutable.Set(focusPotion))
+    steiner = new Knight("knight", "steiner", 400, 70, 50, Some(ultimaWeapon), mutable.Set(ultimaWeapon), mutable.Set(elixir))
+    zidane = new Thief("thief", "zidane", 200, 30, 50, Some(orichalcon), mutable.Set(orichalcon), mutable.Set())
+    serah = new Archer("archer", "serah", 300, 30, 50, Some(moguri), mutable.Set(moguri),mutable.Set())
   }
 
   test("una pocion debe tener un nombre (getName)"){

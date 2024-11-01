@@ -6,8 +6,9 @@ import model.actions.magic.MagicAction
  * Represents a Purification Action
  *
  * @param name the name of the action
- * @param actionId the id of the action
  */
-class Purification(name: String, actionId: String) extends MagicAction(name, actionId) {
+class Purification(name: String) extends MagicAction(name) {
+  /** the id of the action */
+  override protected val actionId="8"
 
 }

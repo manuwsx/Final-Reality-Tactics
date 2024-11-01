@@ -12,11 +12,11 @@ import scala.sys.process.ProcessBuilder
  * @param name the name of the action
  * @param actionId the id of the action
  */
-class Attack(name: String, actionId: String) extends NormalAction(name, actionId){
+class Attack(name: String) extends NormalAction(name){
+  
+  override protected val actionId="1"
 
   //no se si esta bien
-  override def act(source: ICharacter, target: ICharacter): Unit ={
-    target.setHp(source.getAtk-target.getDefense)
-  } 
+   
   
 }

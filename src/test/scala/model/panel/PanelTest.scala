@@ -25,8 +25,8 @@ class PanelTest extends FunSuite {
   override def beforeEach(context: BeforeEach): Unit = {
 
     //personaje que está en un panel
-    zidane = new Thief("thief", "zidane", 200, 30, 50, None, mutable.Set())
-    serah = new Archer("archer", "serah", 300, 30, 50, None, mutable.Set())
+    zidane = new Thief("thief", "zidane", 200, 30, 50, None, mutable.Set(),mutable.Set())
+    serah = new Archer("archer", "serah", 300, 30, 50, None, mutable.Set(),mutable.Set())
 
     panel1= new Panel("p1", 1,1)
     panel2= new Panel("p2", 1,2)

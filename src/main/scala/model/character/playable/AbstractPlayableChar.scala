@@ -2,9 +2,11 @@ package model.character.playable
 
 import model.character.AbstractCharacter
 import model.items.IItems
+import model.items.potion.IPotion
 import model.items.weapon.IWeapon
 
 import scala.collection.mutable
+import scala.collection.mutable.ArrayBuffer
 
 /**
  * Represents an Abstract Playable Character
@@ -14,14 +16,13 @@ import scala.collection.mutable
  * @param defense the defense of the character
  * @param weight the weight of the character
  * @param weaponSlot The weapon the character has equipped
- * @param inventory The inventory of the character
+ * @param weaponInventory The weapons a character has
+ * @param potionInventory The potions a character has                      
  */
-abstract class AbstractPlayableChar(charId:String, name: String, hp: Int, defense: Int, weight: Int,protected var weaponSlot: Option[IWeapon], protected val inventory: mutable.Set[IItems]) extends AbstractCharacter(charId, name, hp, defense, weight) with IPlayableCharacter {
-
-  override def getWeaponSlot: Option[IWeapon] = weaponSlot
+abstract class AbstractPlayableChar(charId:String, name: String, hp: Int, defense: Int, weight: Int, protected var weaponSlot: Option[IWeapon], protected val weaponInventory: mutable.Set[IWeapon],  protected val potionInventory: mutable.Set[IPotion]) extends AbstractCharacter(charId, name, hp, defense, weight) with IPlayableCharacter {
   
 
-  override def getInventory: mutable.Set[IItems] = inventory
+  override def getWeaponSlot: Option[IWeapon] = weaponSlot
 
   override def getTotalWeight: Double = 
     if (weaponSlot.isDefined) {
@@ -37,5 +38,9 @@ abstract class AbstractPlayableChar(charId:String, name: String, hp: Int, defens
       0
     }
   }
+
+  override def getPotionInventory: mutable.Set[IPotion] = potionInventory
+
+  override def getWeaponInventory: mutable.Set[IWeapon] = weaponInventory
   
 }

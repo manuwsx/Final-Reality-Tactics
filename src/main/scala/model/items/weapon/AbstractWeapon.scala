@@ -7,14 +7,14 @@ import util.SprayJson.{JsObj, given_Conversion_String_JsVal}
 
 /**
  * Represents an Abstract Weapon
- * @param weaponId the id of the weapon
+ * @param weaponId the id of the weapon 
  * @param name the name of the weapon
  * @param atk the atk of the weapon
  * @param weight the weight of the weapon
  * @param owner the owner of the weapon
  */
 abstract class AbstractWeapon(private val weaponId: String, private val name: String, private val atk: Int, private val weight: Int, private var owner:IPlayableCharacter) extends IWeapon {
-
+    
   override def getName: String = name
 
   override def getAtk: Int = atk

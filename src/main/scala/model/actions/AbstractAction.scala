@@ -5,8 +5,10 @@ package model.actions
  * @param name the name of the action
  * @param actionId the id of the action
  */
-abstract class AbstractAction(private val name: String, private val actionId: String) extends IAction {
+abstract class AbstractAction(private val name: String) extends IAction {
 
+  protected val actionId: String
+  
   override def id: String = actionId
   
   

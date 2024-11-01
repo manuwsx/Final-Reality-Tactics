@@ -26,9 +26,9 @@ object GameController extends IGameController{
   var swordSetzer: IWeapon= new Sword("sword1", "Setzer sword", 40, 50, character2)
   var wandTerra: IWeapon= new Wand("wand1", "Terra Wand", 30, 20,90, character3)
 
-  character1= new Thief("c1", "Relm", 100, 30, 20, Some(daggerRelm), mutable.Set(daggerRelm))
-  character2= new Knight("c2", "Setzer", 150, 10, 30, Some(swordSetzer), mutable.Set(swordSetzer))
-  character3= new BlackMage("c3", "Terra", 200, 20, 20,20, Some(wandTerra), mutable.Set(wandTerra))
+  character1= new Thief("c1", "Relm", 100, 30, 20, Some(daggerRelm), mutable.Set(daggerRelm), mutable.Set())
+  character2= new Knight("c2", "Setzer", 150, 10, 30, Some(swordSetzer), mutable.Set(swordSetzer),mutable.Set())
+  character3= new BlackMage("c3", "Terra", 200, 20, 20,20, Some(wandTerra), mutable.Set(wandTerra),mutable.Set())
   daggerRelm.setOwner(character1)
   swordSetzer.setOwner(character2)
   wandTerra.setOwner(character3)
@@ -58,6 +58,14 @@ object GameController extends IGameController{
   override def getCurrentGameUnitId: String = {
     atb.nextUnit.get.id
   }
+
+  override def decideNextGameUnitId: String = ???
+
+  override def doAction(actionId: String, sourceId: String, targetId: String): String = ???
+
+  override def findActionsByGameUnitId(id: String): Option[JsValue] = ???
+
+  override def reset(): Unit = ???
 
   def main(args: Array[String]): Unit = {
 

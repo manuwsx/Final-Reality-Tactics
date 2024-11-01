@@ -10,8 +10,7 @@ import scala.collection.mutable
 /**
  * Represents an Item Action
  * @param name the name of the action
- * @param actionId the id of the action
  */
-abstract class ItemAction(name: String, actionId: String) extends AbstractAction(name, actionId) with IItemAction {
+abstract class ItemAction(name: String) extends AbstractAction(name) with IItemAction {
   
 }

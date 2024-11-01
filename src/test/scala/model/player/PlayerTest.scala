@@ -22,7 +22,7 @@ class PlayerTest extends FunSuite{
 
   override def beforeEach(context: BeforeEach): Unit = {
     playerStatus= false
-    character1= new Thief("char1",  "relm", 100, 30, 50, None, mutable.Set())
+    character1= new Thief("char1",  "relm", 100, 30, 50, None, mutable.Set(),mutable.Set())
     listaUnidades = mutable.Set(character1)
     jugador = new Player("player1", playerStatus, mutable.Set(character1))
     jugador2= new Player("player2", unitList= mutable.Set())

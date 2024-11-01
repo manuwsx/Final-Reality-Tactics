@@ -14,5 +14,4 @@ trait IAction extends GameObject{
    */
   def getName: String
   
-  def act(source: ICharacter, target: Target): Unit
 }

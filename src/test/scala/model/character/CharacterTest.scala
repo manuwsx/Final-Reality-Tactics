@@ -49,13 +49,13 @@ class CharacterTest extends FunSuite {
 
 
     //personajes
-    vivi = new BlackMage("blackMage", "vivi", 200, 10, 20, 500, Some(wandVivi), mutable.Set(wandVivi))
-    garnet = new WhiteMage("whiteMage", "garnet", 150, 10, 20, 500, Some(staffGarnet), mutable.Set(staffGarnet))
-    steiner = new Knight("knight", "steiner", 400, 70, 50, Some(ultimaWeapon), mutable.Set(ultimaWeapon, elixir))
-    zidane = new Thief("thief", "zidane", 200, 30, 50, Some(orichalcon), mutable.Set(orichalcon))
-    serah = new Archer("archer",  "serah", 300, 30, 50, Some(moguri), mutable.Set(moguri))
-    riku= new Knight(charId = "knight2", name = "riku", hp = 800, defense = 40, weight = 70, weaponSlot = None, inventory = mutable.Set())
-    aqua=new BlackMage("aqua", "aqua", 150, 10, 20, 500, None, mutable.Set())
+    vivi = new BlackMage("blackMage", "vivi", 200, 10, 20, 500, Some(wandVivi), mutable.Set(wandVivi),mutable.Set())
+    garnet = new WhiteMage("whiteMage", "garnet", 150, 10, 20, 500, Some(staffGarnet), mutable.Set(staffGarnet), mutable.Set())
+    steiner = new Knight("knight", "steiner", 400, 70, 50, Some(ultimaWeapon), mutable.Set(ultimaWeapon), mutable.Set(elixir))
+    zidane = new Thief("thief", "zidane", 200, 30, 50, Some(orichalcon), mutable.Set(orichalcon),mutable.Set())
+    serah = new Archer("archer",  "serah", 300, 30, 50, Some(moguri), mutable.Set(moguri),mutable.Set())
+    riku= new Knight(charId = "knight2", name = "riku", hp = 800, defense = 40, weight = 70, weaponSlot = None, weaponInventory = mutable.Set(), potionInventory = mutable.Set())
+    aqua=new BlackMage("aqua", "aqua", 150, 10, 20, 500, None, mutable.Set(), mutable.Set())
 
 
   }
@@ -93,11 +93,17 @@ class CharacterTest extends FunSuite {
     assertEquals(riku.getWeaponSlot, None)
   }
 
-  test("un personaje debe tener un inventario de utilizables"){
-    assertEquals(steiner.getInventory contains elixir, true) //steiner tiene un elixir en su inventario
-    assertEquals(steiner.getInventory contains wandVivi, false) //steiner no tiene wandVivi en su inventario
-    assertEquals(vivi.getInventory contains wandVivi, true)
-    assertEquals(garnet.getInventory, mutable.Set(staffGarnet))
+  test("getAtk"){
+    assertEquals(riku.getAtk,0)
+    assertEquals(vivi.getAtk,15)
+
+  }
+
+  test("un personaje debe tener un inventario de utilizables (en este caso lo separamas en 2, uno de armas y otro de pociones)"){
+    assertEquals(steiner.getPotionInventory contains elixir, true) //steiner tiene un elixir en su inventario
+    assertEquals(steiner.getWeaponInventory contains wandVivi, false) //steiner no tiene wandVivi en su inventario
+    assertEquals(vivi.getWeaponInventory contains wandVivi, true)
+    assertEquals(garnet.getWeaponInventory, mutable.Set(staffGarnet))
   }
 
 
@@ -112,9 +118,9 @@ class CharacterTest extends FunSuite {
     assertEquals(riku.getTotalWeight,70.0)
   }
   
-  test("test getInventory"){
-    assertEquals(steiner.getInventory, mutable.Set(ultimaWeapon,elixir))
-    assertNotEquals(vivi.getInventory, mutable.Set(orichalcon))
+  test("test getWeaponInventory y getPotionInventory"){
+    assertEquals(steiner.getPotionInventory, mutable.Set(elixir))
+    assertNotEquals(vivi.getWeaponInventory, mutable.Set(orichalcon))
   }
 
 

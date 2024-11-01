@@ -9,10 +9,9 @@ import scala.collection.mutable
 /**
  * Represent the Consume Potion action
  * @param name the name of the action
- * @param actionId the id of the action
  * @param potions A set with the available potions to drink
  */
-class ConsumePotion(name: String, actionId: String, private val potions: mutable.Set[IPotion]) extends ItemAction(name, actionId){
+class ConsumePotion(name: String, private val potions: mutable.Set[IPotion]) extends ItemAction(name){
 
   override def toJson: JsObject = JsObj(
     "id" -> actionId,
@@ -25,6 +24,8 @@ class ConsumePotion(name: String, actionId: String, private val potions: mutable
    * @return A set with the available potions to drink
    */
   def getPotions: mutable.Set[IPotion]= potions
-  
+
+  /** the id of the action */
+  override protected val actionId="5"
 
 }

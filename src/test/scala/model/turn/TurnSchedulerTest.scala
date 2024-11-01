@@ -40,8 +40,8 @@ class TurnSchedulerTest extends FunSuite {
     orichalcon.setOwner(zidane)
 
     //personajes
-    zidane = new Thief("thief", "zidane", 200, 30, 50, Some(orichalcon), mutable.Set(orichalcon))
-    steiner = new Knight("knight", "steiner", 400, 70, 70, Some(ultimaWeapon), mutable.Set(ultimaWeapon, elixir))
+    zidane = new Thief("thief", "zidane", 200, 30, 50, Some(orichalcon), mutable.Set(orichalcon),mutable.Set())
+    steiner = new Knight("knight", "steiner", 400, 70, 70, Some(ultimaWeapon), mutable.Set(ultimaWeapon), mutable.Set(elixir))
     xemnas= new Enemy("enemy", "xemnas", 300, 50, 50 ,30)
 
     //turnScheduler

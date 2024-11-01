@@ -20,9 +20,9 @@ import util.SprayJson.{JsArr, JsObj, given_Conversion_String_JsVal}
 class Enemy(charId: String, name: String, hp: Int,private val atk: Int, defense: Int, weight: Int) extends AbstractCharacter(charId, name, hp, defense, weight) with INpc{
 
 
-  //no se si esto esta bien pero el enemigo solo puede moverse y atacar
-  override val actions: List[IAction] = List(new Move("moverse","2"), new Attack("atacar", "attackId")) //no se como hacer que las acciones que esten aqui sean solamente atacar y moverse
-                                                                                                                //la otra forma seria que le pase las acciones en el constructor pero en ese caso nada me impide pasarle una accion magica al enemigo
+  //enemigo solo puede moverse y atacar
+  var actions: List[IAction] = List(new Move("moverse"), new Attack("atacar"))
+
 
   override def getAtk: Int= atk
 
@@ -41,17 +41,5 @@ class Enemy(charId: String, name: String, hp: Int,private val atk: Int, defense:
   }
 
   override def getTotalWeight: Double = weight
-  
 
-  override def findActionById(id: String): IAction = {
-    for (accion <- actions){
-      if (accion.id==id){
-        return accion
-      }
-    }
-    null
-  }
-
-  override def doAction(action: IAction, target: Target): Unit =
-    action.act(this, target)
 }
