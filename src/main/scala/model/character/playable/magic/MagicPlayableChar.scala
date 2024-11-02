@@ -24,6 +24,8 @@ import scala.collection.mutable
  */
 abstract class MagicPlayableChar(charId: String, name: String, hp: Int, defense: Int, weight: Int,protected var mp: Int, weaponSlot: Option[IWeapon], weaponInventory: mutable.Set[IWeapon], potionInventory: mutable.Set[IPotion]) extends AbstractPlayableChar(charId, name, hp, defense, weight, weaponSlot, weaponInventory, potionInventory) with IMagicChar{
   
+  private val maxMp:Int=mp
+  
   override def getMp: Int= mp
   
   override def setMp(newMp: Int): Unit={
