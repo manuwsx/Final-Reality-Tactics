@@ -113,6 +113,18 @@ class Panel(private val panelId: String,private val x: Int, private val y: Int) 
     }
   }
 
+  override def cometExecuteByBlackMage(source: BlackMage): Unit = {
+    val spellDamage: Int = source.getWeaponSlot.get.getMagicAtk
+    for (unit <- unitList) {
+      if ((unit.getHp - spellDamage) < 0) { //si al hacer cometa matamos al personaje (ie lo dejamos con hp negativo)
+        unit.setHp(0) //le dejamos con hp 0
+      } else { //sino
+        unit.setHp(unit.getHp - spellDamage) //nuevo hp es igual al antiguo menos el daño del hechizo
+      }
+    }
+    source.setMp(source.getMp-50) //el source usa 50 de mp
+  }
+
   
   //preguntarle al fabian de esto o como organizar para que no aparezca esto
   override def attackExecuteByEnemy(source: Enemy): Unit = {}

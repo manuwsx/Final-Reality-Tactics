@@ -5,6 +5,7 @@ import model.actions.IAction
 import model.actions.normal.{Attack, Move}
 import model.character.AbstractCharacter
 import model.character.npc.INpc
+import model.character.playable.magic.BlackMage
 import spray.json.JsObject
 import util.SprayJson.{JsArr, JsObj, given_Conversion_String_JsVal}
 
@@ -45,6 +46,16 @@ class Enemy(charId: String, name: String, hp: Int,private val atk: Int, defense:
   override def doAction(action: IAction, target: Target): Unit = {
     val charAction: IAction = findActionById(action.id)
     charAction.executeByEnemy(this,target)
+  }
+
+  override def thunderExecuteByBlackMage(source: BlackMage): Unit = {
+    val spellDamage: Int= source.getWeaponSlot.get.getMagicAtk
+    if ((this.getHp - spellDamage) < 0){ //si al hacer trueno matamos al personaje (lo dejamos con hp negativo)
+      this.setHp(0) //le dejamos con hp 0
+    }else{ //sino
+      this.setHp(this.getHp- spellDamage) //nuevo hp es igual al antiguo menos el daño del hechizo
+    }
+    source.setMp(source.getMp-20) //se le quita 20 mp al source
   }
 
 }

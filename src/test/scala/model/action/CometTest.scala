@@ -1,0 +1,58 @@
+package model.action
+
+import model.actions.IAction
+import model.actions.magic.Comet
+import model.character.npc.{Enemy, INpc}
+import model.character.playable.magic.{BlackMage, IMagicChar}
+import model.character.playable.physical.{IPhysChar, Thief}
+import model.items.weapon.magic.{IMagicWeapon, Wand}
+import model.panel.{IPanel, Panel}
+import munit.FunSuite
+
+import scala.collection.mutable
+
+class CometTest extends FunSuite {
+  var xemnas: INpc = _
+  var vivi: IMagicChar = _
+  var zidane: IPhysChar=_
+
+  var wandVivi: IMagicWeapon=_
+
+  var panel1: IPanel = _
+  var panel2: IPanel = _
+
+  var meteorito: IAction=_
+
+  override def beforeEach(context: BeforeEach): Unit = {
+    wandVivi = new Wand("wand", "wandEpico", 15, 20, 100, vivi)
+
+    vivi = new BlackMage("blackMage", "vivi", 200, 10, 20, 500, Some(wandVivi), mutable.Set(wandVivi), mutable.Set())
+    xemnas = new Enemy("enemy", "xemnas", 300, 50, 10, 30)
+    zidane = new Thief("thief", "zidane", 200, 30, 50, None, mutable.Set(), mutable.Set())
+
+    wandVivi.setOwner(vivi)
+
+    meteorito= new Comet("meteorito")
+
+    panel1 = new Panel("p1", 1, 1)
+    panel2 = new Panel("p2", 1, 2)
+    panel1.addSidePanel(panel2)
+    panel2.addSidePanel(panel1)
+    panel1.addUnit(vivi)
+    panel2.addUnit(zidane)
+    panel2.addUnit(xemnas)
+  }
+
+  test("mago negro usa meteorito sobre un panel"){
+    vivi.doAction(meteorito, panel2) //vivi usa cometa sobre panel2 y le hace 100 de daño a todas las unidades del panel
+    assertEquals(xemnas.getHp,200)
+    assertEquals(zidane.getHp,100)
+    assertEquals(vivi.getMp,450)
+    vivi.doAction(meteorito, panel2)  //tira otra meteorito y zidane->0 hp xemnas->100 hp
+    vivi.doAction(meteorito, panel2) //tira otro meteorioto y zidane->0 hp xemnas->0 hp
+    assertEquals(xemnas.getHp, 0)
+    assertEquals(zidane.getHp, 0)
+  }
+
+
+}
