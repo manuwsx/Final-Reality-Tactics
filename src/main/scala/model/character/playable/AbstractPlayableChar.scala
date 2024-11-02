@@ -1,6 +1,7 @@
 package model.character.playable
 
 import model.character.AbstractCharacter
+import model.character.playable.magic.WhiteMage
 import model.items.IItems
 import model.items.potion.IPotion
 import model.items.weapon.IWeapon
@@ -48,5 +49,15 @@ abstract class AbstractPlayableChar(charId:String, name: String, hp: Int, defens
   def setWeaponSlot(weapon: IWeapon): Unit= {
     weaponSlot= Some(weapon)
   }
-  
+
+
+  override def healExecuteByWhiteMage(source: WhiteMage): Unit = {
+    val healing: Int= (maxHp*0.2).floor.toInt + (source.getWeaponSlot.get.getMagicAtk/4) //la cantidad de hp que se cura
+    if (this.getHp+ healing>maxHp){
+      this.setHp(maxHp)
+    }else{
+      this.setHp(this.getHp+healing)//nuevo hp = actual + 20% maxHp (piso) +magicDamage/4
+    } 
+    source.setMp(source.getMp-15) //el costo del hechizo es 15 mp
+  }
 }

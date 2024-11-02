@@ -30,4 +30,6 @@ trait Target extends GameObject {
   def equipExecuteByThief(source: Thief): Unit={}
   def equipExecuteByBlackMage(source: BlackMage): Unit={}
   def equipExecuteByWhiteMage(source: WhiteMage): Unit={}
+  
+  def healExecuteByWhiteMage(source: WhiteMage): Unit={}
 }

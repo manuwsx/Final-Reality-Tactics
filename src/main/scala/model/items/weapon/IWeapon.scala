@@ -38,4 +38,11 @@ trait IWeapon extends IItems with Target{
    * @param character the owner of the weapon
    */
   def setOwner(character: IPlayableCharacter): Unit
+
+  /**
+   *
+   * @return the magic atk of the weapon
+   */
+  def getMagicAtk: Int
+
 }
