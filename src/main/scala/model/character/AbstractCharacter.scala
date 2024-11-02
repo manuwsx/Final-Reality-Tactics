@@ -2,6 +2,9 @@ package model.character
 
 import api.Target
 import model.actions.IAction
+import model.character.npc.Enemy
+import model.character.playable.magic.{BlackMage,WhiteMage}
+import model.character.playable.physical.{Archer,Thief,Knight}
 
 /**
  * Represents an Abstract Character
@@ -43,11 +46,27 @@ abstract class AbstractCharacter(protected val charId: String, protected val nam
     null //si no se encuentra la accion por id tirar exception
   }
 
-  override def doAction(action: IAction, target: Target): Unit = {
-
-
-
+  override def attackExecuteByEnemy(source: Enemy): Unit = {
+    this.setHp(this.getHp-(source.getAtk-this.getDefense)) //nuevo hp es el antiguo - el daño (atk source - def target)
   }
-  
 
+  override def attackExecuteByArcher(source: Archer): Unit = {
+    this.setHp(this.getHp - (source.getAtk - this.getDefense)) //nuevo hp es el antiguo - el daño (atk source - def target)
+  }
+
+  override def attackExecuteByKnight(source: Knight): Unit = {
+    this.setHp(this.getHp - (source.getAtk - this.getDefense)) //nuevo hp es el antiguo - el daño (atk source - def target)
+  }
+
+  override def attackExecuteByThief(source: Thief): Unit = {
+    this.setHp(this.getHp - (source.getAtk - this.getDefense)) //nuevo hp es el antiguo - el daño (atk source - def target)
+  }
+
+  override def attackExecuteByBlackMage(source: BlackMage): Unit = {
+    this.setHp(this.getHp - (source.getAtk - this.getDefense)) //nuevo hp es el antiguo - el daño (atk source - def target)
+  }
+
+  override def attackExecuteByWhiteMage(source: WhiteMage): Unit = {
+    this.setHp(this.getHp - (source.getAtk - this.getDefense)) //nuevo hp es el antiguo - el daño (atk source - def target)
+  }
 }

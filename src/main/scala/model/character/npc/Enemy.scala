@@ -42,4 +42,9 @@ class Enemy(charId: String, name: String, hp: Int,private val atk: Int, defense:
 
   override def getTotalWeight: Double = weight
 
+  override def doAction(action: IAction, target: Target): Unit = {
+    val charAction: IAction = findActionById(action.id)
+    charAction.executeByEnemy(this,target)
+  }
+
 }

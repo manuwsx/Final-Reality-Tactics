@@ -20,6 +20,8 @@ import scala.collection.mutable.ArrayBuffer
  * @param potionInventory The potions a character has                      
  */
 abstract class AbstractPlayableChar(charId:String, name: String, hp: Int, defense: Int, weight: Int, protected var weaponSlot: Option[IWeapon], protected val weaponInventory: mutable.Set[IWeapon],  protected val potionInventory: mutable.Set[IPotion]) extends AbstractCharacter(charId, name, hp, defense, weight) with IPlayableCharacter {
+
+  /** The max HP of a character*/
   private val maxHp: Int=hp
 
   override def getWeaponSlot: Option[IWeapon] = weaponSlot

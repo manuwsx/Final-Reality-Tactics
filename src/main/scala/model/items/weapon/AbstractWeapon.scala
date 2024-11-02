@@ -1,6 +1,9 @@
 package model.items.weapon
 
+import model.character.npc.Enemy
 import model.character.playable.IPlayableCharacter
+import model.character.playable.magic.{BlackMage, WhiteMage}
+import model.character.playable.physical.{Archer, Knight, Thief}
 import model.items.weapon.IWeapon
 import spray.json.JsObject
 import util.SprayJson.{JsObj, given_Conversion_String_JsVal}
@@ -36,4 +39,15 @@ abstract class AbstractWeapon(private val weaponId: String, private val name: St
     )
   }
 
+  override def attackExecuteByEnemy(source: Enemy): Unit = {}
+
+  override def attackExecuteByBlackMage(source: BlackMage): Unit = {}
+
+  override def attackExecuteByWhiteMage(source: WhiteMage): Unit = {}
+
+  override def attackExecuteByArcher(source: Archer): Unit = {}
+
+  override def attackExecuteByKnight(source: Knight): Unit = {}
+
+  override def attackExecuteByThief(source: Thief): Unit = {}
 }

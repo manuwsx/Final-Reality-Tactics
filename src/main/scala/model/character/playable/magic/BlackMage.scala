@@ -1,5 +1,6 @@
 package model.character.playable.magic
 
+import api.Target
 import model.actions.IAction
 import model.actions.item.{ConsumePotion, EquipWeapon}
 import model.actions.magic.{Comet, Heal, Purification, Thunder}
@@ -27,5 +28,10 @@ import scala.collection.mutable
 class BlackMage(charId: String, name: String, hp: Int, defense: Int, weight: Int, mp: Int, weaponSlot: Option[IWeapon], weaponInventory: mutable.Set[IWeapon], potionInventory: mutable.Set[IPotion]) extends MagicPlayableChar (charId, name, hp, defense, weight, mp, weaponSlot, weaponInventory, potionInventory){
   //un mago negro puede atacar, moverse, equipar un arma, tomar una pocion, usar trueno y cometa
   var actions: List[IAction] = List(new Attack("atacar"), new Move("moverse"), new Thunder("trueno"), new Comet("cometa"), new EquipWeapon("Equipar Arma",weaponInventory), new ConsumePotion("tomar pocion", potionInventory))
+
+  override def doAction(action: IAction, target: Target): Unit = {
+    val charAction: IAction = findActionById(action.id)
+    charAction.executeByBlackMage(this, target)
+  }
   
 }

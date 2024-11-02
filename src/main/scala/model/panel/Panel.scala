@@ -2,6 +2,9 @@ package model.panel
 
 import api.Target
 import model.character.ICharacter
+import model.character.npc.Enemy
+import model.character.playable.magic.{BlackMage, WhiteMage}
+import model.character.playable.physical.{Archer, Knight, Thief}
 import spray.json.JsObject
 import util.SprayJson.{JsArr, JsObj}
 import util.SprayJson.given_Conversion_String_JsVal
@@ -66,6 +69,18 @@ class Panel(private val panelId: String,private val x: Int, private val y: Int) 
   override def getUnitList: mutable.Set[ICharacter] = unitList
 
   override def getSidePanels: mutable.Set[IPanel] = sidePanels
+
   
-  
+  //preguntarle al fabian de esto o como organizar para que no aparezca esto
+  override def attackExecuteByEnemy(source: Enemy): Unit = {}
+
+  override def attackExecuteByBlackMage(source: BlackMage): Unit = {}
+
+  override def attackExecuteByWhiteMage(source: WhiteMage): Unit = {}
+
+  override def attackExecuteByArcher(source: Archer): Unit = {}
+
+  override def attackExecuteByKnight(source: Knight): Unit = {}
+
+  override def attackExecuteByThief(source: Thief): Unit = {}
 }

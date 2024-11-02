@@ -9,7 +9,6 @@ import model.panel.IPanel
  * Represents a Move action
  *
  * @param name the name of the action
- * @param actionId the id of the action
  */
 class Move(name:String) extends NormalAction(name) {
 

@@ -1,5 +1,7 @@
 package model.actions.item
 
+import api.Target
+import model.character.npc.Enemy
 import model.items.potion.IPotion
 import spray.json.JsObject
 import util.SprayJson.{JsArr, JsObj, given_Conversion_String_JsVal}
@@ -27,5 +29,7 @@ class ConsumePotion(name: String, private val potions: mutable.Set[IPotion]) ext
 
   /** the id of the action */
   override protected val actionId="5"
+
+  
 
 }

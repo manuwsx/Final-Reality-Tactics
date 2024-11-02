@@ -1,5 +1,6 @@
 package model.character.playable.magic
 
+import api.Target
 import model.actions.IAction
 import model.actions.item.{ConsumePotion, EquipWeapon}
 import model.actions.magic.{Heal, Purification}
@@ -27,5 +28,10 @@ import scala.collection.mutable
 class WhiteMage(charId: String, name: String, hp: Int, defense: Int, weight: Int, mp: Int, weaponSlot:Option[IWeapon], weaponInventory: mutable.Set[IWeapon], potionInventory: mutable.Set[IPotion]) extends MagicPlayableChar (charId, name, hp, defense, weight, mp, weaponSlot,weaponInventory, potionInventory){
   //un mago blanco puede atacar, moverse, equipar un arma, tomar una pocion, curar y purificar
   var actions: List[IAction] = List(new Attack("atacar"), new Move("moverse"), new Heal("cura"), new Purification("purificar"), new EquipWeapon("Equipar Arma",weaponInventory), new ConsumePotion("tomar pocion",potionInventory))
-  
+
+
+  override def doAction(action: IAction, target: Target): Unit = {
+    val charAction: IAction = findActionById(action.id)
+    charAction.executeByWhiteMage(this, target)
+  }
 }

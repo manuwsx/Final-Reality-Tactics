@@ -23,7 +23,8 @@ import scala.collection.mutable
  * @param potionInventory The potions a character has
  */
 abstract class MagicPlayableChar(charId: String, name: String, hp: Int, defense: Int, weight: Int,protected var mp: Int, weaponSlot: Option[IWeapon], weaponInventory: mutable.Set[IWeapon], potionInventory: mutable.Set[IPotion]) extends AbstractPlayableChar(charId, name, hp, defense, weight, weaponSlot, weaponInventory, potionInventory) with IMagicChar{
-  
+
+  /** The max Mp of a character*/
   private val maxMp:Int=mp
   
   override def getMp: Int= mp

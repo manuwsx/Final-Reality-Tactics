@@ -1,5 +1,7 @@
 package model.character.playable.physical
 
+import api.Target
+import model.actions.IAction
 import model.character.playable.physical.PhysPlayableChar
 import model.items.IItems
 import model.items.potion.IPotion
@@ -21,4 +23,9 @@ import scala.collection.mutable
  */
 class Knight(charId: String, name: String, hp: Int, defense: Int, weight: Int, weaponSlot: Option[IWeapon], weaponInventory: mutable.Set[IWeapon], potionInventory: mutable.Set[IPotion] ) extends PhysPlayableChar (charId, name, hp, defense, weight, weaponSlot, weaponInventory, potionInventory){
 
+  override def doAction(action: IAction, target: Target): Unit = {
+    val charAction: IAction = findActionById(action.id)
+    charAction.executeByKnight(this, target)
+  }
+  
 }
