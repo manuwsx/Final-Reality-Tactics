@@ -17,4 +17,11 @@ trait Target extends GameObject {
   def attackExecuteByBlackMage(source: BlackMage): Unit
   
   def attackExecuteByWhiteMage(source: WhiteMage): Unit
+  
+  def moveExecuteByEnemy(source: Enemy): Unit={}
+  def moveExecuteByKnight(source: Knight): Unit={}
+  def moveExecuteByThief(source: Thief): Unit={}
+  def moveExecuteByArcher(source: Archer): Unit={}
+  def moveExecuteByBlackMage(source: BlackMage): Unit={}
+  def moveExecuteByWhiteMage(source: WhiteMage): Unit={}
 }

@@ -21,7 +21,7 @@ abstract class AbstractAction(private val name: String) extends IAction {
   override def getName: String= name
 
   
-  //al final esto deberia borrarse solo lo tengo para poder correr los tests
+  //al final esto deberia borrarse, solo lo tengo para poder correr los tests
   override def executeByEnemy(source: Enemy, target: Target): Unit ={}
 
   override def executeByArcher(source: Archer, target: Target): Unit = {}

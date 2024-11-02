@@ -69,4 +69,6 @@ abstract class AbstractCharacter(protected val charId: String, protected val nam
   override def attackExecuteByWhiteMage(source: WhiteMage): Unit = {
     this.setHp(this.getHp - (source.getAtk - this.getDefense)) //nuevo hp es el antiguo - el daño (atk source - def target)
   }
+  
+  
 }

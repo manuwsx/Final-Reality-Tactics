@@ -19,7 +19,7 @@ import scala.collection.mutable
  * @param x the x coordinate
  * @param y the y coordinate
  */
-class Panel(private val panelId: String,private val x: Int, private val y: Int) extends IPanel with Target{
+class Panel(private val panelId: String,private val x: Int, private val y: Int) extends IPanel{
 
 
   /** A set with the units on the panel */
@@ -69,6 +69,49 @@ class Panel(private val panelId: String,private val x: Int, private val y: Int) 
   override def getUnitList: mutable.Set[ICharacter] = unitList
 
   override def getSidePanels: mutable.Set[IPanel] = sidePanels
+
+  //metodos para mover unidades
+  override def moveExecuteByArcher(source: Archer): Unit = {
+    this.addUnit(source) //añade la unidad a el panel target
+    for (panel <- sidePanels){
+      panel.removeUnit(source) //la saca de los adyacentes
+    }
+  }
+
+  override def moveExecuteByEnemy(source: Enemy): Unit = {
+    this.addUnit(source) //añade la unidad a el panel target
+    for (panel <- sidePanels) {
+      panel.removeUnit(source) //la saca de los adyacentes
+    }
+  }
+
+  override def moveExecuteByThief(source: Thief): Unit = {
+    this.addUnit(source) //añade la unidad a el panel target
+    for (panel <- sidePanels) {
+      panel.removeUnit(source) //la saca de los adyacentes
+    }
+  }
+
+  override def moveExecuteByKnight(source: Knight): Unit = {
+    this.addUnit(source) //añade la unidad a el panel target
+    for (panel <- sidePanels) {
+      panel.removeUnit(source) //la saca de los adyacentes
+    }
+  }
+
+  override def moveExecuteByBlackMage(source: BlackMage): Unit = {
+    this.addUnit(source) //añade la unidad a el panel target
+    for (panel <- sidePanels) {
+      panel.removeUnit(source) //la saca de los adyacentes
+    }
+  }
+
+  override def moveExecuteByWhiteMage(source: WhiteMage): Unit = {
+    this.addUnit(source) //añade la unidad a el panel target
+    for (panel <- sidePanels) {
+      panel.removeUnit(source) //la saca de los adyacentes
+    }
+  }
 
   
   //preguntarle al fabian de esto o como organizar para que no aparezca esto

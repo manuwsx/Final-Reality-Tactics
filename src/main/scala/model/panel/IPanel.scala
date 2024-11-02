@@ -1,6 +1,6 @@
 package model.panel
 
-import api.GameObject
+import api.{GameObject, Target}
 import model.character.ICharacter
 
 import scala.collection.mutable
@@ -8,7 +8,7 @@ import scala.collection.mutable
 /**
  * Interface for panels in the game
  */
-trait IPanel extends GameObject{
+trait IPanel extends GameObject  with Target{
 
   /**
    *
