@@ -45,4 +45,8 @@ abstract class AbstractPlayableChar(charId:String, name: String, hp: Int, defens
 
   override def getWeaponInventory: mutable.Set[IWeapon] = weaponInventory
   
+  def setWeaponSlot(weapon: IWeapon): Unit= {
+    weaponSlot= Some(weapon)
+  }
+  
 }

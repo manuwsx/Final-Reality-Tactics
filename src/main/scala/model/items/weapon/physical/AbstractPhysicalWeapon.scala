@@ -14,4 +14,6 @@ import util.SprayJson.{JsObj, given_Conversion_String_JsVal}
  * @param owner the owner of the weapon
  */
 abstract class AbstractPhysicalWeapon(weaponId: String, name: String, atk: Int, weight: Int, owner:IPlayableCharacter) extends AbstractWeapon(weaponId, name, atk, weight, owner) with IPhysicalWeapon {
+  
+  
 }

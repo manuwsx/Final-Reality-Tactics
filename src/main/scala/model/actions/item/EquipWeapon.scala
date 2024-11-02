@@ -1,5 +1,9 @@
 package model.actions.item
 
+import api.Target
+import model.character.npc.Enemy
+import model.character.playable.magic.{BlackMage, WhiteMage}
+import model.character.playable.physical.{Archer, Knight, Thief}
 import model.items.weapon.IWeapon
 import spray.json.JsObject
 import util.SprayJson.{JsArr, JsObj, given_Conversion_String_JsVal}
@@ -27,5 +31,25 @@ class EquipWeapon(name: String, private val weapons: mutable.Set[IWeapon]) exten
 
   /** the id of the action */
   override protected val actionId="4"
+
+  override def executeByArcher(source: Archer, target: Target): Unit = {
+    target.equipExecuteByArcher(source)
+  }
+
+  override def executeByThief(source: Thief, target: Target): Unit = {
+    target.equipExecuteByThief(source)
+  }
+
+  override def executeByKnight(source: Knight, target: Target): Unit = {
+    target.equipExecuteByKnight(source)
+  }
+
+  override def executeByBlackMage(source: BlackMage, target: Target): Unit = {
+    target.equipExecuteByBlackMage(source)
+  }
+
+  override def executeByWhiteMage(source: WhiteMage, target: Target): Unit = {
+    target.equipExecuteByWhiteMage(source)
+  }
   
 }

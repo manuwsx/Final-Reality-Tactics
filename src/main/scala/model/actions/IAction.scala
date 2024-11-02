@@ -28,4 +28,5 @@ trait IAction extends GameObject{
   def executeByBlackMage(source: BlackMage, target: Target): Unit
 
   def executeByWhiteMage(source: WhiteMage, target: Target): Unit
+  
 }

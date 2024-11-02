@@ -1,6 +1,8 @@
 package model.items.weapon.physical
 
 import model.character.playable.IPlayableCharacter
+import model.character.playable.magic.WhiteMage
+import model.character.playable.physical.{Archer, Knight}
 import model.items.weapon.physical.AbstractPhysicalWeapon
 
 /**
@@ -14,4 +16,9 @@ import model.items.weapon.physical.AbstractPhysicalWeapon
  */
 class Bow(weaponId: String, name: String, atk: Int, weight: Int, owner: IPlayableCharacter) extends AbstractPhysicalWeapon(weaponId, name, atk, weight, owner){
 
+  override def equipExecuteByArcher(source: Archer): Unit = source.setWeaponSlot(this)
+
+  override def equipExecuteByKnight(source: Knight): Unit = source.setWeaponSlot(this)
+
+  override def equipExecuteByWhiteMage(source: WhiteMage): Unit = source.setWeaponSlot(this)
 }
