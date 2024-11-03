@@ -1,5 +1,6 @@
 package api
 
+import model.actions.item.ConsumePotion
 import model.character.npc.Enemy
 import model.character.playable.magic.{BlackMage, WhiteMage}
 import model.character.playable.physical.{Archer, Knight, Thief}
@@ -35,4 +36,10 @@ trait Target extends GameObject {
   def thunderExecuteByBlackMage(source: BlackMage): Unit={}
   def cometExecuteByBlackMage(source: BlackMage): Unit={}
   def purificationExecuteByWhiteMage(source: WhiteMage): Unit={}
+
+  def consumePotionExecuteByKnight(source: Knight, action: ConsumePotion): Unit = {}
+  def consumePotionExecuteByArcher(source: Archer, action: ConsumePotion): Unit = {}
+  def consumePotionExecuteByThief(source: Thief, action: ConsumePotion): Unit = {}
+  def consumePotionExecuteByBlackMage(source: BlackMage, action: ConsumePotion): Unit = {}
+  def consumePotionExecuteByWhiteMage(source: WhiteMage, action: ConsumePotion): Unit = {}
 }

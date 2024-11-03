@@ -27,6 +27,8 @@ abstract class MagicPlayableChar(charId: String, name: String, hp: Int, defense:
   /** The max Mp of a character*/
   private val maxMp:Int=mp
   
+  override def getMaxMp:Int=maxMp
+  
   override def getMp: Int= mp
   
   override def setMp(newMp: Int): Unit={

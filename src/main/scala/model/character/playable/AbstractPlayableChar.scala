@@ -25,6 +25,9 @@ abstract class AbstractPlayableChar(charId:String, name: String, hp: Int, defens
   /** The max HP of a character*/
   private val maxHp: Int=hp
 
+  override def getMaxHp: Int= maxHp
+  
+  
   override def getWeaponSlot: Option[IWeapon] = weaponSlot
 
   override def getTotalWeight: Double = 

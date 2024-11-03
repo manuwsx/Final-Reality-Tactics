@@ -114,7 +114,10 @@ class Panel(private val panelId: String,private val x: Int, private val y: Int) 
   }
 
   override def cometExecuteByBlackMage(source: BlackMage): Unit = {
-    val spellDamage: Int = source.getWeaponSlot.get.getMagicAtk
+    var spellDamage: Int = source.getWeaponSlot.get.getMagicAtk
+    if (source.getBoost){ //si tiene boost de daño de la pocion magic force, el daño aumenta un 50%
+      spellDamage=(spellDamage*1.5).floor.toInt
+    }
     for (unit <- unitList) {
       if ((unit.getHp - spellDamage) < 0) { //si al hacer cometa matamos al personaje (ie lo dejamos con hp negativo)
         unit.setHp(0) //le dejamos con hp 0
@@ -123,6 +126,7 @@ class Panel(private val panelId: String,private val x: Int, private val y: Int) 
       }
     }
     source.setMp(source.getMp-50) //el source usa 50 de mp
+    source.setBoost(false) //se le quita el boost de daño si tenia
   }
 
   

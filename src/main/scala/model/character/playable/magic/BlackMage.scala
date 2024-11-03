@@ -29,6 +29,23 @@ class BlackMage(charId: String, name: String, hp: Int, defense: Int, weight: Int
   //un mago negro puede atacar, moverse, equipar un arma, tomar una pocion, usar trueno y cometa
   var actions: List[IAction] = List(new Attack("atacar"), new Move("moverse"), new Thunder("trueno"), new Comet("cometa"), new EquipWeapon("Equipar Arma",weaponInventory), new ConsumePotion("tomar pocion", potionInventory))
 
+  /** Indicates if the next spell deals boosted damage; true if it does, false if not*/
+  private var boost: Boolean=false
+
+  /**
+   * 
+   * @return boost value of the next spell
+   */
+  def getBoost: Boolean= boost
+
+  /**
+   * Sets the boost of the next spell to newBoost
+   * @param newBoost the new value to set
+   */
+  def setBoost(newBoost: Boolean):Unit={
+    boost=newBoost
+  }
+
   override def doAction(action: IAction, target: Target): Unit = {
     val charAction: IAction = findActionById(action.id)
     charAction.executeByBlackMage(this, target)

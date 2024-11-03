@@ -15,5 +15,11 @@ trait IMagicChar extends IPlayableCharacter {
    * @param newMp The new value of mp
    */
   def setMp(newMp: Int): Unit
+
+  /**
+   * 
+   * @return The max mp of a magic character
+   */
+  def getMaxMp: Int
   
 }

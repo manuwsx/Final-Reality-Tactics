@@ -49,13 +49,17 @@ class Enemy(charId: String, name: String, hp: Int,private val atk: Int, defense:
   }
 
   override def thunderExecuteByBlackMage(source: BlackMage): Unit = {
-    val spellDamage: Int= source.getWeaponSlot.get.getMagicAtk
+    var spellDamage: Int= source.getWeaponSlot.get.getMagicAtk
+    if (source.getBoost){
+      spellDamage=(spellDamage*1.5).floor.toInt //
+    }
     if ((this.getHp - spellDamage) < 0){ //si al hacer trueno matamos al enemigo (lo dejamos con hp negativo)
       this.setHp(0) //le dejamos con hp 0
     }else{ //sino
       this.setHp(this.getHp- spellDamage) //nuevo hp es igual al antiguo menos el daño del hechizo
     }
     source.setMp(source.getMp-20) //se le quita 20 mp al source
+    source.setBoost(false) //se le quita el boost si lo tenia
   }
 
   override def purificationExecuteByWhiteMage(source: WhiteMage): Unit = {

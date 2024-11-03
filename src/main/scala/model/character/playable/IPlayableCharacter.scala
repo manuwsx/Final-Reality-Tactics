@@ -31,5 +31,13 @@ trait IPlayableCharacter extends ICharacter{
    * @return A set with the potions a character has
    */
   def getPotionInventory: mutable.Set[IPotion]
+
+  /**
+   * 
+   * @return The max Hp of a character
+   */
+  def getMaxHp:Int
+  
+  
   
 }

@@ -15,7 +15,7 @@ import model.character.playable.physical.{Archer,Thief,Knight}
  * @param defense the defense of the character
  * @param weight the weight of the character
  */
-abstract class AbstractCharacter(protected val charId: String, protected val name: String, protected var hp: Int, protected val defense: Int, protected val weight: Int) extends ICharacter {
+abstract class AbstractCharacter(protected val charId: String, protected val name: String, protected var hp: Int, protected var defense: Int, protected val weight: Int) extends ICharacter {
   
   
   override def id: String = charId
@@ -23,6 +23,10 @@ abstract class AbstractCharacter(protected val charId: String, protected val nam
   override def getName: String = name
 
   override def getHp: Int = hp
+
+  override def setDefense(newDef: Int): Unit = {
+    defense = newDef
+  }
 
   override def setHp(newHp: Int): Unit = {
     if (newHp>=0){
