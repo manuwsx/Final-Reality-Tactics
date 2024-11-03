@@ -39,25 +39,18 @@ abstract class AbstractWeapon(private val weaponId: String, private val name: St
     )
   }
 
+  //tirar exception de wrong target
   override def attackExecuteByEnemy(source: Enemy): Unit = {}
-
   override def attackExecuteByBlackMage(source: BlackMage): Unit = {}
-
   override def attackExecuteByWhiteMage(source: WhiteMage): Unit = {}
-
   override def attackExecuteByArcher(source: Archer): Unit = {}
-
   override def attackExecuteByKnight(source: Knight): Unit = {}
-
   override def attackExecuteByThief(source: Thief): Unit = {}
 
+  //tirar exception general de no puede equiparse arma
   override def equipExecuteByArcher(source: Archer): Unit = {}//throw exception
-
   override def equipExecuteByKnight(source: Knight): Unit = {}//throw exception
-
   override def equipExecuteByThief(source: Thief): Unit = {} //throw exception
-
   override def equipExecuteByBlackMage(source: BlackMage): Unit = {}// throw exception
-
   override def equipExecuteByWhiteMage(source: WhiteMage): Unit ={} // throw exception
 }

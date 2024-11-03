@@ -131,6 +131,7 @@ class Panel(private val panelId: String,private val x: Int, private val y: Int) 
 
   
   //preguntarle al fabian de esto o como organizar para que no aparezca esto
+  //problamente esto le tenga que poner el exception de wrong target
   override def attackExecuteByEnemy(source: Enemy): Unit = {}
 
   override def attackExecuteByBlackMage(source: BlackMage): Unit = {}

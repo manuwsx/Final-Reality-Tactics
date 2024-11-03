@@ -37,6 +37,7 @@ class EquipWeaponTest extends FunSuite {
   var swordSerah: IPhysicalWeapon=_
   var wandSerah: IMagicWeapon=_
 
+  //personajes
   var vivi: IPlayableCharacter = _
   var garnet: IPlayableCharacter = _
   var steiner: IPlayableCharacter = _

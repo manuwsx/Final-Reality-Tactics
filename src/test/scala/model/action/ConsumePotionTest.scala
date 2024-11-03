@@ -1,0 +1,159 @@
+package model.action
+
+import model.actions.IAction
+import model.actions.item.ConsumePotion
+import model.actions.magic.{Comet, Thunder}
+import model.actions.normal.Attack
+import model.character.npc.{Enemy, INpc}
+import model.character.playable.IPlayableCharacter
+import model.character.playable.magic.{BlackMage, IMagicChar, WhiteMage}
+import model.character.playable.physical.{Archer, Knight, Thief}
+import model.items.potion.{HealingPotion, IPotion, MagicForcePotion, ManaPotion, StrengthPotion}
+import model.items.weapon.magic.{IMagicWeapon, Wand}
+import model.panel.{IPanel, Panel}
+import munit.FunSuite
+
+import scala.collection.mutable
+
+class ConsumePotionTest extends FunSuite {
+
+  //pociones de cura
+  var heal1: IPotion=_
+  var heal2: IPotion=_
+  var heal3: IPotion=_
+  var heal4: IPotion=_
+  var heal5: IPotion=_
+
+  //pociones de endurecer
+  var strength1: IPotion=_
+  var strength2: IPotion=_
+  var strength3: IPotion=_
+  var strength4: IPotion=_
+  var strength5: IPotion=_
+
+  //pociones de mana
+  var ether1: IPotion=_
+  var ether2: IPotion=_
+  var ether3: IPotion=_
+
+  //pociones de fuerza magica
+  var focusPot: IPotion=_
+  var focusPot2: IPotion=_
+
+  //personajes y enemigos
+  var vivi: IMagicChar = _
+  var garnet: IMagicChar = _
+  var steiner: IPlayableCharacter = _
+  var zidane: IPlayableCharacter = _
+  var serah: IPlayableCharacter = _
+  var xemnas: INpc = _
+
+
+  //arma
+  var wandVivi: IMagicWeapon = _
+
+  //Acciones
+  var tomarPocion: IAction=_
+  var attack: IAction=_
+  var trueno: IAction=_
+  var comet: IAction=_
+
+  //panel
+  var panel: IPanel=_
+
+  override def beforeEach(context: BeforeEach): Unit = {
+    heal1 = new HealingPotion("heal", "heal1")
+    heal2 = new HealingPotion("heal", "heal2")
+    heal3 = new HealingPotion("heal", "heal3")
+    heal4 = new HealingPotion("heal", "heal4")
+    heal5 = new HealingPotion("heal", "heal5")
+
+    strength1 = new StrengthPotion("strength", "strength1")
+    strength2 = new StrengthPotion("strength", "strength2")
+    strength3 = new StrengthPotion("strength", "strength3")
+    strength4 = new StrengthPotion("strength", "strength4")
+    strength5 = new StrengthPotion("strength", "strength5")
+
+    ether1 = new ManaPotion("ether", "ether1")
+    ether2 = new ManaPotion("ether", "ether2")
+    ether3= new ManaPotion("ether", "ether3")
+
+    focusPot = new MagicForcePotion("focus", "focus1")
+    focusPot2 = new MagicForcePotion("focus", "focus2")
+
+    wandVivi = new Wand("wand", "wandEpico", 15, 20, 100, vivi)
+
+    vivi = new BlackMage("blackMage", "vivi", 200, 10, 20, 100, Some(wandVivi), mutable.Set(wandVivi), mutable.Set(heal1,strength1, ether1, focusPot, focusPot2, ether3))
+    garnet = new WhiteMage("whiteMage", "garnet", 200, 10, 20, 100, None, mutable.Set(), mutable.Set(heal2,strength2, ether2))
+    steiner = new Knight("knight", "steiner", 400, 70, 50,  None, mutable.Set(), mutable.Set(heal3,strength3))
+    zidane = new Thief("thief", "zidane", 200, 30, 50,  None, mutable.Set(), mutable.Set(heal4,strength4))
+    serah = new Archer("archer", "serah", 300, 30, 50,  None, mutable.Set(), mutable.Set(heal5,strength5))
+    xemnas = new Enemy("enemy", "xemnas", 300, 100, 10, 30)
+    wandVivi.setOwner(vivi)
+
+    attack= new Attack("atacar")
+    tomarPocion= new ConsumePotion("tomar pocion", mutable.Set())
+    trueno= new Thunder("trueno")
+    comet=new Comet("comet")
+
+
+    panel=new Panel("panel1", 1,1)
+    panel.addUnit(xemnas)
+  }
+  test("mago negro puede tomar de las 4 tipos pociones"){
+    xemnas.doAction(attack, vivi) // xemnas ataca a vivi y le hace 100-10 de daño
+    vivi.doAction(tomarPocion, heal1) //vivi se toma su pocion heal1 y recupera 40 de hp
+    assertEquals(vivi.getHp, 150)
+    vivi.doAction(tomarPocion, strength1) //vivi se toma su pocion de endurecer
+    assertEquals(vivi.getDefense, 11)
+    vivi.doAction(tomarPocion, focusPot) //vivi se toma su pocion de fuerza magica
+    vivi.doAction(trueno, xemnas) //vivi le hace un daño amplificado de 150hp a xemnas (en vez de 100)
+    assertEquals(xemnas.getHp, 150)
+    vivi.doAction(tomarPocion, ether1) //vivi se toma la pocion de mana y recupera 30 de mana pues (el 30% de 100mp es 30 mp)
+    assertEquals(vivi.getMp, 100)
+    vivi.doAction(tomarPocion, focusPot2) //vivi se toma otra pocion de fuerza magica
+    vivi.doAction(comet,panel) //vivi tira cometa sobre el panel donde esta xemnas y le hace 150 de daño
+    assertEquals(xemnas.getHp,0)
+    vivi.doAction(tomarPocion,ether3) //se toma ether y recupera 30 de mp
+    assertEquals(vivi.getMp, 80)
+    assertEquals(vivi.getPotionInventory, mutable.Set())
+  }
+
+  test("mago blanco puede tomar de 3 tipos de pociones"){
+    xemnas.doAction(attack, garnet)
+    garnet.doAction(tomarPocion, heal2)
+    assertEquals(garnet.getHp, 150)
+    garnet.setMp(50)
+    garnet.doAction(tomarPocion,ether2)
+    assertEquals(garnet.getMp,80)
+    garnet.doAction(tomarPocion, strength2)
+    assertEquals(garnet.getDefense, 11)
+    assertEquals(garnet.getPotionInventory, mutable.Set())
+  }
+
+  test("caballero puede tomar pociones de endurecer y cura"){
+    xemnas.doAction(attack, steiner)
+    steiner.doAction(tomarPocion, heal3)
+    assertEquals(steiner.getHp,400)
+    steiner.doAction(tomarPocion, strength3)
+    assertEquals(steiner.getDefense, 80)
+  }
+
+  test("ladron puede tomar pociones de endurecer y cura") {
+    xemnas.doAction(attack, zidane)
+    zidane.doAction(tomarPocion, heal4)
+    assertEquals(zidane.getHp, 170)
+    zidane.doAction(tomarPocion, strength4)
+    assertEquals(zidane.getDefense, 34)
+  }
+
+  test("arquero puede tomar pociones de endurecer y cura") {
+    xemnas.doAction(attack, serah)
+    serah.doAction(tomarPocion, heal5)
+    assertEquals(serah.getHp, 290)
+    serah.doAction(tomarPocion, strength5)
+    assertEquals(serah.getDefense, 34)
+  }
+
+
+}
