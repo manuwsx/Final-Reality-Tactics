@@ -1,6 +1,8 @@
 package model.actions.magic
 
+import api.Target
 import model.actions.magic.MagicAction
+import model.character.playable.magic.WhiteMage
 
 /**
  * Represents a Purification Action
@@ -11,4 +13,8 @@ class Purification(name: String) extends MagicAction(name) {
   /** the id of the action */
   override protected val actionId="8"
 
+  override def executeByWhiteMage(source: WhiteMage, target: Target): Unit = {
+    target.purificationExecuteByWhiteMage(source)
+  }
+  
 }

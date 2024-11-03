@@ -34,4 +34,5 @@ trait Target extends GameObject {
   def healExecuteByWhiteMage(source: WhiteMage): Unit={}
   def thunderExecuteByBlackMage(source: BlackMage): Unit={}
   def cometExecuteByBlackMage(source: BlackMage): Unit={}
+  def purificationExecuteByWhiteMage(source: WhiteMage): Unit={}
 }
