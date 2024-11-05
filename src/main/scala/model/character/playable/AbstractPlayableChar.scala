@@ -2,7 +2,8 @@ package model.character.playable
 
 import model.character.AbstractCharacter
 import model.character.playable.magic.{BlackMage, WhiteMage}
-import model.exceptions.{PurificationException, TargetException}
+import model.character.playable.physical.{Archer, Knight, Thief}
+import model.exceptions.{ManaException, PurificationException, TargetException}
 import model.items.IItems
 import model.items.potion.IPotion
 import model.items.weapon.IWeapon
@@ -32,6 +33,14 @@ abstract class AbstractPlayableChar(charId:String, name: String, hp: Int, defens
 
   override def getMaxHp: Int= maxHp
   
+  override def weaponEquipped: Boolean={
+    if (weaponSlot.isDefined){
+      true
+    }else{
+      false
+    }
+  }
+  
   
   override def getWeaponSlot: Option[IWeapon] = weaponSlot
 
@@ -60,6 +69,9 @@ abstract class AbstractPlayableChar(charId:String, name: String, hp: Int, defens
 
 
   override def healExecuteByWhiteMage(source: WhiteMage): Unit = {
+    if (source.getMp<15){
+      throw new ManaException(source)
+    }
     val healing: Int= (maxHp*0.2).floor.toInt + (source.getWeaponSlot.get.getMagicAtk/4) //la cantidad de hp que se cura
     if (this.getHp+ healing>maxHp){
       this.setHp(maxHp)
@@ -72,4 +84,11 @@ abstract class AbstractPlayableChar(charId:String, name: String, hp: Int, defens
   override def thunderExecuteByBlackMage(source: BlackMage): Unit = throw new TargetException
 
   override def purificationExecuteByWhiteMage(source: WhiteMage): Unit = throw new PurificationException
+
+  //exception por si un personaje jugable quiere atacar a un aliado
+  override def attackExecuteByArcher(source: Archer): Unit = throw new TargetException
+  override def attackExecuteByKnight(source: Knight): Unit = throw new TargetException
+  override def attackExecuteByThief(source: Thief): Unit = throw new TargetException
+  override def attackExecuteByBlackMage(source: BlackMage): Unit = throw new TargetException
+  override def attackExecuteByWhiteMage(source: WhiteMage): Unit = throw new TargetException
 }

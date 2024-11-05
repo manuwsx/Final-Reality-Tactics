@@ -6,7 +6,7 @@ import model.character.npc.Enemy
 import model.character.playable.IPlayableCharacter
 import model.character.playable.magic.{BlackMage, IMagicChar, WhiteMage}
 import model.character.playable.physical.{Archer, Knight, Thief}
-import model.exceptions.{SourceException, TargetException}
+import model.exceptions.{PotionException, PotionInventoryException, TargetException}
 import model.items.AbstractItem
 import model.items.potion.IPotion
 import spray.json.JsObject
@@ -31,6 +31,9 @@ abstract class AbstractPotion(private val name: String, private val potId: Strin
   }
 
   protected def consumeHealingPotion(source: IPlayableCharacter, action: ConsumePotion): Unit={
+    if (!(source.getPotionInventory contains (this))){ //si la pocion que se quiere tomar no esta en el inventario, error
+      throw new PotionInventoryException
+    }
     val healing: Int = (source.getMaxHp * 0.2).floor.toInt //lo que se cura es el 20% de la vida maxima del personaje
     if (source.getHp + healing > source.getMaxHp) { //si al curar me paso de la vida maxima que me deje en maxHP
       source.setHp(source.getMaxHp)
@@ -42,6 +45,9 @@ abstract class AbstractPotion(private val name: String, private val potId: Strin
   }
 
   protected def consumeStrengthPotion(source: IPlayableCharacter, action: ConsumePotion): Unit={
+    if (!(source.getPotionInventory contains (this))) { //si la pocion que se quiere tomar no esta en el inventario, error
+      throw new PotionInventoryException
+    }
     val addedDef: Int = (source.getDefense*0.15).floor.toInt //aumento de defensa es 15% de la defensa del source
     source.setDefense(source.getDefense + addedDef) //new Def es la defensa del source mas el aumento
     source.getPotionInventory -= this //se consume la pocion y se saca del inventario del personaje
@@ -49,6 +55,9 @@ abstract class AbstractPotion(private val name: String, private val potId: Strin
   }
 
   protected def consumeManaPotion(source: IMagicChar, action: ConsumePotion): Unit={
+    if (!(source.getPotionInventory contains (this))) { //si la pocion que se quiere tomar no esta en el inventario, error
+      throw new PotionInventoryException
+    }
     val addedMp: Int= (source.getMaxMp*0.3).floor.toInt //el mp restaurado es el 30% del max MP
     if (source.getMp + addedMp > source.getMaxMp){ //si me paso del max MP que lo deje ahi
       source.setMp(source.getMaxMp)
@@ -67,7 +76,7 @@ abstract class AbstractPotion(private val name: String, private val potId: Strin
   override def equipExecuteByWhiteMage(source: WhiteMage): Unit =  throw new TargetException
 
   //excepciones de cuando un personaje trata de tomarse una pocion que no puede (tipo caballero toma mana potion)
-  override def consumePotionExecuteByArcher(source: Archer, action: ConsumePotion): Unit = throw new SourceException
-  override def consumePotionExecuteByThief(source: Thief, action: ConsumePotion): Unit = throw new SourceException
-  override def consumePotionExecuteByKnight(source: Knight, action: ConsumePotion): Unit = throw new SourceException
+  override def consumePotionExecuteByArcher(source: Archer, action: ConsumePotion): Unit = throw new PotionException
+  override def consumePotionExecuteByThief(source: Thief, action: ConsumePotion): Unit = throw new PotionException
+  override def consumePotionExecuteByKnight(source: Knight, action: ConsumePotion): Unit = throw new PotionException
 }

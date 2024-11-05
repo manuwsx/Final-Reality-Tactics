@@ -6,6 +6,7 @@ import model.actions.item.{ConsumePotion, EquipWeapon}
 import model.actions.magic.{Heal, Purification}
 import model.actions.normal.{Attack, Move}
 import model.character.playable.magic.MagicPlayableChar
+import model.exceptions.HpException
 import model.items.IItems
 import model.items.potion.IPotion
 import model.items.weapon.IWeapon
@@ -48,6 +49,9 @@ class WhiteMage(charId: String, name: String, hp: Int, defense: Int, weight: Int
   }
 
   override def doAction(action: IAction, target: Target): Unit = {
+    if (this.getHp <= 0) {
+      throw new HpException(this)
+    }
     val charAction: IAction = findActionById(action.id)
     charAction.executeByWhiteMage(this, target)
   }

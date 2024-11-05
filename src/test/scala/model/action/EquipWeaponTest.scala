@@ -5,7 +5,7 @@ import model.actions.item.EquipWeapon
 import model.character.playable.IPlayableCharacter
 import model.character.playable.magic.{BlackMage, WhiteMage}
 import model.character.playable.physical.{Archer, IPhysChar, Knight, Thief}
-import model.exceptions.{EquipWeaponException, TargetException}
+import model.exceptions.{EquipWeaponException, TargetException, WeaponInventoryException}
 import model.items.potion.{HealingPotion, IPotion}
 import model.items.weapon.magic.{IMagicWeapon, Staff, Wand}
 import model.items.weapon.physical.{Bow, Dagger, IPhysicalWeapon, Sword}
@@ -121,20 +121,27 @@ class EquipWeaponTest extends FunSuite {
 
   test("un ladron se puede equipar espada y daga"){
     zidane.doAction(equiparArma, orichalcon)
+    intercept[WeaponInventoryException](zidane.doAction(equiparArma,daggerSerah)) //no se puede equipar una daga que no este en el inventario
     assertEquals(zidane.getWeaponSlot.get, orichalcon)
     zidane.doAction(equiparArma,ultimaWeapon)
     assertEquals(zidane.getWeaponSlot.get, ultimaWeapon)
+    intercept[WeaponInventoryException](zidane.doAction(equiparArma,swordVivi)) //no se puede equipar una espada que no este en el inventario
     assertNotEquals(zidane.getWeaponSlot.get, orichalcon)
   }
 
   test("un arquero se puede equipar arco, espada y wand"){
     serah.doAction(equiparArma, moguri) //serah se equipa arco moguri
     assertEquals(serah.getWeaponSlot.get, moguri)
+    intercept[WeaponInventoryException](serah.doAction(equiparArma,bowZidane)) //no se puede equipar un arco que no este en el inventario
     serah.doAction(equiparArma, swordSerah) //serah se equipa espada
     assertEquals(serah.getWeaponSlot.get, swordSerah)
     serah.doAction(equiparArma, wandSerah) //serah se equipa wand
+    intercept[WeaponInventoryException](serah.doAction(equiparArma,wandVivi)) //no se puede equipar una varita que no este en el inventario
     assertEquals(serah.getWeaponSlot.get, wandSerah)
     assertNotEquals(serah.getWeaponSlot.get, moguri)
+    intercept[WeaponInventoryException](serah.doAction(equiparArma, wandGarnet))
+    intercept[WeaponInventoryException](serah.doAction(equiparArma, bowZidane)) //no se puede equipar un arco que no este en el inventario
+    intercept[WeaponInventoryException](serah.doAction(equiparArma, swordVivi)) //no se puede equipar un espada que no este en el inventario
   }
 
   test("un caballero se puede equipar espada, arco y daga"){
@@ -145,16 +152,22 @@ class EquipWeaponTest extends FunSuite {
     steiner.doAction(equiparArma, daggerSteiner) //steiner se equipa daga
     assertEquals(steiner.getWeaponSlot.get, daggerSteiner)
     assertNotEquals(steiner.getWeaponSlot.get, swordSteiner)
+    intercept[WeaponInventoryException](steiner.doAction(equiparArma, swordVivi)) //no se puede equipar un espada que no este en el inventario
+    intercept[WeaponInventoryException](steiner.doAction(equiparArma, daggerSerah)) //no se puede equipar una daga que no este en el inventario
+    intercept[WeaponInventoryException](steiner.doAction(equiparArma, bowZidane)) //no se puede equipar un arco que no este en el inventario
   }
 
   test("un mago negro se puede equipar wand, staff y daga"){
     vivi.doAction(equiparArma, wandVivi) //vivi se equipa wand
     assertEquals(vivi.getWeaponSlot.get, wandVivi)
     vivi.doAction(equiparArma, staffVivi) //vivi se equipa staff
+    intercept[WeaponInventoryException](vivi.doAction(equiparArma,staffGarnet)) //no se puede equipar una espada que no este en el inventario
     assertEquals(vivi.getWeaponSlot.get, staffVivi)
     vivi.doAction(equiparArma, daggerVivi) //vivi se equipa daga
     assertEquals(vivi.getWeaponSlot.get, daggerVivi)
     assertNotEquals(vivi.getWeaponSlot.get, wandVivi)
+    intercept[WeaponInventoryException](vivi.doAction(equiparArma, wandGarnet)) //no se puede equipar una varita que no este en el inventario
+    intercept[WeaponInventoryException](vivi.doAction(equiparArma, daggerGarnet)) //no se puede equipar una daga que no este en el inventario
   }
 
   test("un mago blanco se puede equipar wand, staff y arco") {
@@ -165,6 +178,9 @@ class EquipWeaponTest extends FunSuite {
     garnet.doAction(equiparArma, bowGarnet) //garnet se equipa arco
     assertEquals(garnet.getWeaponSlot.get, bowGarnet)
     assertNotEquals(garnet.getWeaponSlot.get, wandGarnet)
+    intercept[WeaponInventoryException](garnet.doAction(equiparArma, staffVivi))
+    intercept[WeaponInventoryException](garnet.doAction(equiparArma, wandVivi))
+    intercept[WeaponInventoryException](garnet.doAction(equiparArma, moguri))
   }
 
   test("un personaje no puede equiparse un panel"){

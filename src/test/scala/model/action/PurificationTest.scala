@@ -6,7 +6,7 @@ import model.character.npc.{Enemy, INpc}
 import model.character.playable.IPlayableCharacter
 import model.character.playable.magic.{IMagicChar, WhiteMage}
 import model.character.playable.physical.Thief
-import model.exceptions.{PurificationException, TargetException}
+import model.exceptions.{AliveException, ManaException, PurificationException, TargetException}
 import model.items.weapon.magic.{IMagicWeapon, Staff}
 import model.panel.{IPanel, Panel}
 import munit.FunSuite
@@ -55,6 +55,16 @@ class PurificationTest extends FunSuite {
   
   test("no se puede usar purificacion en personajes jugables"){
     intercept[PurificationException](garnet.doAction(purificar,  zidane))
+  }
+
+  test("no se puede tirar purificacion si no se tienen 25 mp") {
+    garnet.setMp(24)
+    intercept[ManaException](garnet.doAction(purificar, xemnas))
+  }
+
+  test("no se puede tirar purificacion a un enemigo muerto"){
+    xemnas.setHp(0)
+    intercept[AliveException](garnet.doAction(purificar,xemnas))
   }
 
 }

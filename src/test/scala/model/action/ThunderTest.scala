@@ -4,7 +4,7 @@ import model.actions.IAction
 import model.actions.magic.Thunder
 import model.character.npc.{Enemy, INpc}
 import model.character.playable.magic.{BlackMage, IMagicChar}
-import model.exceptions.TargetException
+import model.exceptions.{AliveException, ManaException, TargetException}
 import model.items.weapon.magic.{IMagicWeapon, Wand}
 import model.panel.{IPanel, Panel}
 import munit.FunSuite
@@ -41,7 +41,6 @@ class ThunderTest extends  FunSuite {
     assertEquals(vivi.getMp,480)
     vivi.doAction(trueno,xemnas) //xemnas tiene 100 de hp
     vivi.doAction(trueno,xemnas) //xemnas tiene 0 de hp
-    vivi.doAction(trueno,xemnas) //xemnas sigue teniendo 0 de hp
   }
   
   test("no se puede usar trueno sobre un panel"){
@@ -56,5 +55,13 @@ class ThunderTest extends  FunSuite {
     intercept[TargetException](vivi.doAction(trueno, vivi))
   }
   
+  test("no se puede tirar trueno si no se tienen 20 mp"){
+    vivi.setMp(19)
+    intercept[ManaException](vivi.doAction(trueno, xemnas))
+  }
   
+  test("no se puede tirar thunder a un enemigo muerto"){
+    xemnas.setHp(0)
+    intercept[AliveException](vivi.doAction(trueno, xemnas))
+  }
 }

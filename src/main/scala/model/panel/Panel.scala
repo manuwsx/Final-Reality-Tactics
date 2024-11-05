@@ -6,7 +6,7 @@ import model.character.ICharacter
 import model.character.npc.Enemy
 import model.character.playable.magic.{BlackMage, WhiteMage}
 import model.character.playable.physical.{Archer, Knight, Thief}
-import model.exceptions.TargetException
+import model.exceptions.{ManaException, MoveException, TargetException}
 import spray.json.JsObject
 import util.SprayJson.{JsArr, JsObj}
 import util.SprayJson.given_Conversion_String_JsVal
@@ -34,6 +34,20 @@ class Panel(private val panelId: String,private val x: Int, private val y: Int) 
   override def addUnit(character: ICharacter): Unit={
     unitList += character
   }
+
+  /**
+   * Checks if a unit is in an adjacent panel; returns true if the unit is in an adjacent panel, false if not
+   * @param unit The unit to check
+   */
+  private def unitInSidePanels(unit:ICharacter): Boolean={
+    for (panel <- sidePanels) {
+      if (panel.getUnitList contains unit) {
+        return true
+      }
+    }
+    false
+  }
+
 
 
   override def removeUnit(unit: ICharacter): Unit = {
@@ -72,50 +86,45 @@ class Panel(private val panelId: String,private val x: Int, private val y: Int) 
 
   override def getSidePanels: mutable.Set[IPanel] = sidePanels
 
-  //metodos para mover unidades
-  override def moveExecuteByArcher(source: Archer): Unit = {
+  private def moveToPanel(source: ICharacter): Unit={
+    if (!unitInSidePanels(source)) { //si el source no esta en un panel adyacente, salta una excepcion de moverse
+      throw new MoveException(this, source)
+    }
     this.addUnit(source) //añade la unidad a el panel target
-    for (panel <- sidePanels){
+    for (panel <- sidePanels) {
       panel.removeUnit(source) //la saca de los adyacentes
     }
+  }
+
+  //metodos para mover unidades
+  override def moveExecuteByArcher(source: Archer): Unit = {
+    moveToPanel(source)
   }
 
   override def moveExecuteByEnemy(source: Enemy): Unit = {
-    this.addUnit(source) //añade la unidad a el panel target
-    for (panel <- sidePanels) {
-      panel.removeUnit(source) //la saca de los adyacentes
-    }
+    moveToPanel(source)
   }
 
   override def moveExecuteByThief(source: Thief): Unit = {
-    this.addUnit(source) //añade la unidad a el panel target
-    for (panel <- sidePanels) {
-      panel.removeUnit(source) //la saca de los adyacentes
-    }
+    moveToPanel(source)
   }
 
   override def moveExecuteByKnight(source: Knight): Unit = {
-    this.addUnit(source) //añade la unidad a el panel target
-    for (panel <- sidePanels) {
-      panel.removeUnit(source) //la saca de los adyacentes
-    }
+    moveToPanel(source)
   }
 
   override def moveExecuteByBlackMage(source: BlackMage): Unit = {
-    this.addUnit(source) //añade la unidad a el panel target
-    for (panel <- sidePanels) {
-      panel.removeUnit(source) //la saca de los adyacentes
-    }
+    moveToPanel(source)
   }
 
   override def moveExecuteByWhiteMage(source: WhiteMage): Unit = {
-    this.addUnit(source) //añade la unidad a el panel target
-    for (panel <- sidePanels) {
-      panel.removeUnit(source) //la saca de los adyacentes
-    }
+    moveToPanel(source)
   }
 
   override def cometExecuteByBlackMage(source: BlackMage): Unit = {
+    if (source.getMp<50){
+      throw new ManaException(source)
+    }
     var spellDamage: Int = source.getWeaponSlot.get.getMagicAtk
     if (source.getBoost){ //si tiene boost de daño de la pocion magic force, el daño aumenta un 50%
       spellDamage=(spellDamage*1.5).floor.toInt

@@ -5,7 +5,7 @@ import model.character.npc.{Enemy, INpc}
 import model.character.playable.IPlayableCharacter
 import model.character.playable.magic.{BlackMage, IMagicChar, WhiteMage}
 import model.character.playable.physical.{Archer, IPhysChar, Knight, Thief}
-import model.exceptions.TargetException
+import model.exceptions.{MoveException, TargetException}
 import model.items.weapon.physical.{Dagger, IPhysicalWeapon}
 import model.panel.{IPanel, Panel}
 import munit.FunSuite
@@ -16,6 +16,8 @@ class MoveTest extends FunSuite {
 
   var panel1: IPanel = _
   var panel2: IPanel = _
+  var panel3: IPanel = _
+
 
   var vivi: IMagicChar = _
   var garnet: IMagicChar = _
@@ -40,6 +42,7 @@ class MoveTest extends FunSuite {
 
     panel1 = new Panel("p1", 1, 1)
     panel2 = new Panel("p2", 1, 2)
+    panel3= new Panel("p3",23,45) //claramente panel3 no es adyacente a ninguno de los otros paneles
     panel1.addSidePanel(panel2)
     panel2.addSidePanel(panel1)
     panel1.addUnit(zidane)
@@ -105,5 +108,13 @@ class MoveTest extends FunSuite {
     intercept[TargetException](vivi.doAction(mover, xemnas))
     intercept[TargetException](garnet.doAction(mover, xemnas))
   }
-  
+
+  test("una unidad no se puede mover a un panel que no sea aledaño al de donde está"){
+    intercept[MoveException](xemnas.doAction(mover, panel3))
+    intercept[MoveException](zidane.doAction(mover, panel3))
+    intercept[MoveException](steiner.doAction(mover, panel3))
+    intercept[MoveException](serah.doAction(mover, panel3))
+    intercept[MoveException](vivi.doAction(mover, panel3))
+    intercept[MoveException](garnet.doAction(mover, panel3))
+  }
 }

@@ -5,7 +5,7 @@ import model.actions.magic.Comet
 import model.character.npc.{Enemy, INpc}
 import model.character.playable.magic.{BlackMage, IMagicChar}
 import model.character.playable.physical.{IPhysChar, Thief}
-import model.exceptions.TargetException
+import model.exceptions.{ManaException, TargetException}
 import model.items.weapon.magic.{IMagicWeapon, Wand}
 import model.panel.{IPanel, Panel}
 import munit.FunSuite
@@ -61,6 +61,11 @@ class CometTest extends FunSuite {
 
   test("no se puede usar comet sobre un personaje como si fuera un panel"){
     intercept[TargetException](vivi.doAction(meteorito, xemnas))
+  }
+
+  test("no se puede tirar comet si no se tienen 50 mp") {
+    vivi.setMp(49)
+    intercept[ManaException](vivi.doAction(meteorito, panel2))
   }
 
 }

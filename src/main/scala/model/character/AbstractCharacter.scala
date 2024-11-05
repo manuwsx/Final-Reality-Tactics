@@ -6,7 +6,7 @@ import model.actions.item.ConsumePotion
 import model.character.npc.Enemy
 import model.character.playable.magic.{BlackMage, WhiteMage}
 import model.character.playable.physical.{Archer, Knight, Thief}
-import model.exceptions.{ActionException, TargetException}
+import model.exceptions.{ActionException, AliveException, TargetException}
 
 /**
  * Represents an Abstract Character
@@ -36,7 +36,14 @@ abstract class AbstractCharacter(protected val charId: String, protected val nam
     }else{
       hp=hp
     }
-    
+  }
+
+  override def alive: Boolean = {
+    if (this.getHp>0){
+      true
+    }else{
+      false
+    }
   }
 
   override def getDefense: Int = defense
@@ -52,25 +59,31 @@ abstract class AbstractCharacter(protected val charId: String, protected val nam
       throw new ActionException
   }
 
+  private def attackExecuteByChar(source: ICharacter): Unit={
+    if (!this.alive) { //si no esta vivo no se puede atacar
+      throw new AliveException(this)
+    }
+    this.setHp(this.getHp - (source.getAtk - this.getDefense)) //nuevo hp es el antiguo - el daño (atk source - def target)
+  }
 
   //double dispatch de ataques
   override def attackExecuteByEnemy(source: Enemy): Unit = {
-    this.setHp(this.getHp-(source.getAtk-this.getDefense)) //nuevo hp es el antiguo - el daño (atk source - def target)
+    attackExecuteByChar(source)
   }
   override def attackExecuteByArcher(source: Archer): Unit = {
-    this.setHp(this.getHp - (source.getAtk - this.getDefense)) //nuevo hp es el antiguo - el daño (atk source - def target)
+    attackExecuteByChar(source)
   }
   override def attackExecuteByKnight(source: Knight): Unit = {
-    this.setHp(this.getHp - (source.getAtk - this.getDefense)) //nuevo hp es el antiguo - el daño (atk source - def target)
+    attackExecuteByChar(source)
   }
   override def attackExecuteByThief(source: Thief): Unit = {
-    this.setHp(this.getHp - (source.getAtk - this.getDefense)) //nuevo hp es el antiguo - el daño (atk source - def target)
+    attackExecuteByChar(source)
   }
   override def attackExecuteByBlackMage(source: BlackMage): Unit = {
-    this.setHp(this.getHp - (source.getAtk - this.getDefense)) //nuevo hp es el antiguo - el daño (atk source - def target)
+    attackExecuteByChar(source)
   }
   override def attackExecuteByWhiteMage(source: WhiteMage): Unit = {
-    this.setHp(this.getHp - (source.getAtk - this.getDefense)) //nuevo hp es el antiguo - el daño (atk source - def target)
+    attackExecuteByChar(source)
   }
 
   //excepciones al intentar consumir caracteres como si fueran pociones

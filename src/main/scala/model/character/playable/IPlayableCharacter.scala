@@ -37,6 +37,12 @@ trait IPlayableCharacter extends ICharacter{
    * @return The max Hp of a character
    */
   def getMaxHp:Int
+
+  /**
+   * Checks if a character has a weapon equipped
+   * @return True if it does, false if not
+   */
+  def weaponEquipped: Boolean
   
   
   

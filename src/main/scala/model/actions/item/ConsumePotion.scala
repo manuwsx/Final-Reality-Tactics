@@ -4,7 +4,6 @@ import api.Target
 import model.character.npc.Enemy
 import model.character.playable.magic.{BlackMage, WhiteMage}
 import model.character.playable.physical.{Archer, Knight, Thief}
-import model.exceptions.SourceException
 import model.items.potion.IPotion
 import spray.json.JsObject
 import util.SprayJson.{JsArr, JsObj, given_Conversion_String_JsVal}

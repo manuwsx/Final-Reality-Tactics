@@ -2,6 +2,7 @@ package model.items.weapon.magic
 
 import model.character.playable.IPlayableCharacter
 import model.character.playable.magic.{BlackMage, WhiteMage}
+import model.exceptions.WeaponInventoryException
 
 /**
  * Represents a Staff
@@ -14,9 +15,19 @@ import model.character.playable.magic.{BlackMage, WhiteMage}
  */
 class Staff(weaponId: String, name: String, atk: Int, weight: Int, magicAtk: Int, owner:IPlayableCharacter) extends AbstractMagicWeapon (weaponId, name, atk, weight, magicAtk, owner) {
 
-  override def equipExecuteByBlackMage(source: BlackMage): Unit = source.setWeaponSlot(this)
+  override def equipExecuteByBlackMage(source: BlackMage): Unit = {
+    if (!(source.getWeaponInventory contains this)){
+      throw new WeaponInventoryException
+    }
+    source.setWeaponSlot(this)
+  }
 
-  override def equipExecuteByWhiteMage(source: WhiteMage): Unit = source.setWeaponSlot(this)
+  override def equipExecuteByWhiteMage(source: WhiteMage): Unit = {
+    if (!(source.getWeaponInventory contains this)){
+      throw new WeaponInventoryException
+    }
+    source.setWeaponSlot(this)
+  }
 
 
 }

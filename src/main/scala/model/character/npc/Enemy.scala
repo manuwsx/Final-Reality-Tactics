@@ -6,7 +6,7 @@ import model.actions.normal.{Attack, Move}
 import model.character.AbstractCharacter
 import model.character.npc.INpc
 import model.character.playable.magic.{BlackMage, WhiteMage}
-import model.exceptions.TargetException
+import model.exceptions.{AliveException, HealException, HpException, ManaException, TargetException}
 import spray.json.JsObject
 import util.SprayJson.{JsArr, JsObj, given_Conversion_String_JsVal}
 
@@ -45,11 +45,20 @@ class Enemy(charId: String, name: String, hp: Int,private val atk: Int, defense:
   override def getTotalWeight: Double = weight
 
   override def doAction(action: IAction, target: Target): Unit = {
+    if (this.getHp <=0){
+      throw new HpException(this)
+    }
     val charAction: IAction = findActionById(action.id)
     charAction.executeByEnemy(this,target)
   }
 
   override def thunderExecuteByBlackMage(source: BlackMage): Unit = {
+    if (!this.alive) { //si no esta vivo no se puede atacar
+      throw new AliveException(this)
+    }
+    if (source.getMp <20){
+      throw new ManaException(source)
+    }
     var spellDamage: Int= source.getWeaponSlot.get.getMagicAtk
     if (source.getBoost){
       spellDamage=(spellDamage*1.5).floor.toInt //
@@ -64,6 +73,12 @@ class Enemy(charId: String, name: String, hp: Int,private val atk: Int, defense:
   }
 
   override def purificationExecuteByWhiteMage(source: WhiteMage): Unit = {
+    if (!this.alive) { //si no esta vivo no se puede atacar
+      throw new AliveException(this)
+    }
+    if (source.getMp < 25) {
+      throw new ManaException(source)
+    }
     var spellDamage: Int= (this.getHp*0.15).floor.toInt + (source.getWeaponSlot.get.getMagicAtk/2) //el daño es el 15% de la vida actual  mas la mitad de magic atk
     if (source.getBoost) {
       spellDamage = (spellDamage * 1.5).floor.toInt //
@@ -76,6 +91,9 @@ class Enemy(charId: String, name: String, hp: Int,private val atk: Int, defense:
     source.setMp(source.getMp-25) //el hechizo cuesta 25 de mana
   }
 
-  override def healExecuteByWhiteMage(source: WhiteMage): Unit = throw new TargetException
+  override def healExecuteByWhiteMage(source: WhiteMage): Unit = throw new HealException(this)
+
+  //un enemigo no puede atacar a otro enemigo
+  override def attackExecuteByEnemy(source: Enemy): Unit = throw new TargetException
 
 }

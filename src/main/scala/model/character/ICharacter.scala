@@ -69,4 +69,10 @@ trait ICharacter extends GameObject with Target with Source{
   def attackExecuteByBlackMage(source: BlackMage): Unit
 
   def attackExecuteByWhiteMage(source: WhiteMage): Unit
+
+  /**
+   * Checks if a unit is alive or not
+   * @return True if it is alive, false if not
+   */
+  def alive: Boolean
 }

@@ -5,7 +5,7 @@ import model.actions.AbstractAction
 import model.character.npc.Enemy
 import model.character.playable.magic.{BlackMage, WhiteMage}
 import model.character.playable.physical.{Archer, Knight, Thief}
-import model.exceptions.SourceException
+import model.exceptions.ActionException
 import model.items.IItems
 import spray.json.JsObject
 import util.SprayJson.{JsArr, JsObj, given_Conversion_String_JsVal}
@@ -22,11 +22,11 @@ abstract class MagicAction(name: String) extends AbstractAction(name) with IMagi
     "action" -> "magic→".concat(name)
   )
 
-  override def executeByEnemy(source: Enemy, target: Target): Unit = throw new SourceException
-  override def executeByThief(source: Thief, target: Target): Unit = throw new SourceException
-  override def executeByArcher(source: Archer, target: Target): Unit = throw new SourceException
-  override def executeByKnight(source: Knight, target: Target): Unit = throw new SourceException
-  override def executeByBlackMage(source: BlackMage, target: Target): Unit = throw new SourceException
-  override def executeByWhiteMage(source: WhiteMage, target: Target): Unit = throw new SourceException
+  override def executeByEnemy(source: Enemy, target: Target): Unit = throw new ActionException
+  override def executeByThief(source: Thief, target: Target): Unit = throw new ActionException
+  override def executeByArcher(source: Archer, target: Target): Unit = throw new ActionException
+  override def executeByKnight(source: Knight, target: Target): Unit = throw new ActionException
+  override def executeByBlackMage(source: BlackMage, target: Target): Unit = throw new ActionException
+  override def executeByWhiteMage(source: WhiteMage, target: Target): Unit = throw new ActionException
 
 }

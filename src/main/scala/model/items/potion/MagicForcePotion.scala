@@ -1,8 +1,10 @@
 package model.items.potion
 
+
 import model.actions.item.ConsumePotion
-import model.character.playable.magic.{BlackMage, WhiteMage}
-import model.items.potion.AbstractPotion
+import model.character.playable.magic.{BlackMage, IMagicChar, WhiteMage}
+import model.exceptions.PotionInventoryException
+
 
 /**
  * Represents a Magic Force Potion
@@ -12,16 +14,23 @@ import model.items.potion.AbstractPotion
  */
 class MagicForcePotion(name: String, potId: String) extends AbstractPotion(name, potId){
 
-  override def consumePotionExecuteByBlackMage(source: BlackMage, action: ConsumePotion): Unit = {
+  private def consumeMagicForcePotionByMage(source: IMagicChar, action: ConsumePotion): Unit = {
+    if (!(source.getPotionInventory contains (this))) { //si la pocion que se quiere tomar no esta en el inventario, error
+      throw new PotionInventoryException
+    }
     source.setBoost(true)
     source.getPotionInventory -= this //se consume la pocion y se saca del inventario del personaje
     action.getPotions -= this //se consume la pocion y se saca de la lista de pociones de la accion
   }
 
+
+  override def consumePotionExecuteByBlackMage(source: BlackMage, action: ConsumePotion): Unit = {
+    consumeMagicForcePotionByMage(source, action)
+  }
+
+
   override def consumePotionExecuteByWhiteMage(source: WhiteMage, action: ConsumePotion): Unit = {
-    source.setBoost(true)
-    source.getPotionInventory -= this //se consume la pocion y se saca del inventario del personaje
-    action.getPotions -= this //se consume la pocion y se saca de la lista de pociones de la accion
+    consumeMagicForcePotionByMage(source, action)
   }
 
 }

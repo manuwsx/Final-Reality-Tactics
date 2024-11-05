@@ -6,7 +6,7 @@ import model.actions.normal.Attack
 import model.character.npc.{Enemy, INpc}
 import model.character.playable.magic.{IMagicChar, WhiteMage}
 import model.character.playable.physical.{IPhysChar, Thief}
-import model.exceptions.{ActionException, TargetException}
+import model.exceptions.{ActionException, HealException, ManaException, TargetException}
 import model.items.weapon.magic.{IMagicWeapon, Staff}
 import model.panel.{IPanel, Panel}
 import munit.FunSuite
@@ -60,11 +60,16 @@ class HealTest extends FunSuite {
   }
 
   test("no se puede curar a enemigos"){
-    intercept[TargetException](garnet.doAction(heal, xemnas))
+    intercept[HealException](garnet.doAction(heal, xemnas))
   }
 
   test("test de ActionException (basicamente que un personaje no pueda hacer una accion en especifico, como por ejemplo que un enemigo no use heal)"){
-    interceptMessage[ActionException]("this character cant execute this action")(xemnas.doAction(heal,zidane))
+    intercept[ActionException](xemnas.doAction(heal,zidane))
+  }
+
+  test("no se puede tirar heal si no se tienen 15 mp") {
+    garnet.setMp(14)
+    intercept[ManaException](garnet.doAction(heal, zidane))
   }
 
 }

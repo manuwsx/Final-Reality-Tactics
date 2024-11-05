@@ -8,7 +8,7 @@ import model.character.npc.{Enemy, INpc}
 import model.character.playable.IPlayableCharacter
 import model.character.playable.magic.{BlackMage, IMagicChar, WhiteMage}
 import model.character.playable.physical.{Archer, Knight, Thief}
-import model.exceptions.{SourceException, TargetException}
+import model.exceptions.{ActionException, PotionException, PotionInventoryException, TargetException}
 import model.items.potion.{HealingPotion, IPotion, MagicForcePotion, ManaPotion, StrengthPotion}
 import model.items.weapon.magic.{IMagicWeapon, Staff, Wand}
 import model.panel.{IPanel, Panel}
@@ -198,10 +198,22 @@ class ConsumePotionTest extends FunSuite {
   }
 
   test("personajes fisicos no pueden tomar pociones magicas"){
-    intercept[SourceException](zidane.doAction(tomarPocion, ether4))
-    intercept[SourceException](steiner.doAction(tomarPocion, ether5))
-    intercept[SourceException](serah.doAction(tomarPocion, ether6))
+    intercept[PotionException](zidane.doAction(tomarPocion, ether4))
+    intercept[PotionException](steiner.doAction(tomarPocion, ether5))
+    intercept[PotionException](serah.doAction(tomarPocion, ether6))
   }
+
+  test("no se pueden tomar pociones que no estan en el inventario"){
+    intercept[PotionInventoryException](zidane.doAction(tomarPocion, heal1))
+    intercept[PotionInventoryException](zidane.doAction(tomarPocion, strength1))
+    intercept[PotionInventoryException](vivi.doAction(tomarPocion,ether4))
+    intercept[PotionInventoryException](vivi.doAction(tomarPocion,focusPot3))
+  }
+
+  test("un enemigo no puede tomar pociones"){
+    intercept[ActionException](xemnas.doAction(tomarPocion, ether2))
+  }
+
 
 
 }

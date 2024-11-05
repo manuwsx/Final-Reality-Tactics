@@ -7,6 +7,7 @@ import model.character.npc.Enemy
 import model.character.playable.IPlayableCharacter
 import model.character.playable.magic.{BlackMage, WhiteMage}
 import model.character.playable.physical.{Archer, Knight, Thief}
+import model.exceptions.AttackException
 
 import scala.sys.process.ProcessBuilder
 
@@ -25,22 +26,37 @@ class Attack(name: String) extends NormalAction(name){
   }
 
   override def executeByArcher(source: Archer, target: Target): Unit = {
+    if (!source.weaponEquipped){
+      throw new AttackException(source)
+    }
     target.attackExecuteByArcher(source)
   }
 
   override def executeByKnight(source: Knight, target: Target): Unit = {
+    if (!source.weaponEquipped) {
+      throw new AttackException(source)
+    }
     target.attackExecuteByKnight(source)
   }
 
   override def executeByThief(source: Thief, target: Target): Unit = {
+    if (!source.weaponEquipped) {
+      throw new AttackException(source)
+    }
     target.attackExecuteByThief(source)
   }
 
   override def executeByBlackMage(source: BlackMage, target: Target): Unit = {
+    if (!source.weaponEquipped) {
+      throw new AttackException(source)
+    }
     target.attackExecuteByBlackMage(source)
   }
 
   override def executeByWhiteMage(source: WhiteMage, target: Target): Unit = {
+    if (!source.weaponEquipped) {
+      throw new AttackException(source)
+    }
     target.attackExecuteByWhiteMage(source)
   }
 }
