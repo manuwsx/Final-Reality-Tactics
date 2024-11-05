@@ -45,4 +45,10 @@ trait IWeapon extends IItems with Target{
    */
   def getMagicAtk: Int
 
+  /**
+   *
+   * @return true if the weapon is a magical weapon, false if not
+   */
+  def isMagicWeapon: Boolean
+
 }

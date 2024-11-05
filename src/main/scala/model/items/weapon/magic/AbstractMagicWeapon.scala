@@ -22,4 +22,6 @@ abstract class AbstractMagicWeapon(weaponId: String, name: String, atk: Int, wei
    */
   override def getMagicAtk: Int= magicAtk
 
+  override def isMagicWeapon: Boolean = true
+
 }

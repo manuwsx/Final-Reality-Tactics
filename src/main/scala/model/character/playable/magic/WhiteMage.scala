@@ -55,4 +55,6 @@ class WhiteMage(charId: String, name: String, hp: Int, defense: Int, weight: Int
     val charAction: IAction = findActionById(action.id)
     charAction.executeByWhiteMage(this, target)
   }
+
+  
 }

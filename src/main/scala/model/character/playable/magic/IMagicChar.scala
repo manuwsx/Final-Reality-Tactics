@@ -33,5 +33,11 @@ trait IMagicChar extends IPlayableCharacter {
    *
    * @param newBoost the new value to set
    */
-  def setBoost(newBoost: Boolean): Unit 
+  def setBoost(newBoost: Boolean): Unit
+
+  /**
+   * Checks if a character has a magical weapon equipped
+   * @return True if it does, false if not
+   */
+  def magicWeaponEquipped: Boolean
 }

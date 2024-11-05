@@ -68,4 +68,11 @@ abstract class MagicPlayableChar(charId: String, name: String, hp: Int, defense:
     }
   }
 
+  override def magicWeaponEquipped: Boolean = //es un double dispatch entre personaje magico y su arma
+    if (getWeaponSlot.isDefined) { //si es un some(weapon) le preguntamos al arma si es magica o no
+      getWeaponSlot.get.isMagicWeapon
+    } else {
+      false //si no hay arma equipada, entonces falso
+    }
+
 }

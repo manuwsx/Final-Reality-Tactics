@@ -45,7 +45,7 @@ class Enemy(charId: String, name: String, hp: Int,private val atk: Int, defense:
   override def getTotalWeight: Double = weight
 
   override def doAction(action: IAction, target: Target): Unit = {
-    if (this.getHp <=0){
+    if (this.getHp <=0){ //una unidad debe tener una cantidad positiva de hp para realizar una accion
       throw new HpException(this)
     }
     val charAction: IAction = findActionById(action.id)
@@ -73,10 +73,10 @@ class Enemy(charId: String, name: String, hp: Int,private val atk: Int, defense:
   }
 
   override def purificationExecuteByWhiteMage(source: WhiteMage): Unit = {
-    if (!this.alive) { //si no esta vivo no se puede atacar
+    if (!this.alive) { //si el enemigo esta muerto, no se puede realizar accion sobre el
       throw new AliveException(this)
     }
-    if (source.getMp < 25) {
+    if (source.getMp < 25) { //si no hay mana suficiente para castear purificacion, que haya una excepcion
       throw new ManaException(source)
     }
     var spellDamage: Int= (this.getHp*0.15).floor.toInt + (source.getWeaponSlot.get.getMagicAtk/2) //el daño es el 15% de la vida actual  mas la mitad de magic atk
@@ -91,6 +91,7 @@ class Enemy(charId: String, name: String, hp: Int,private val atk: Int, defense:
     source.setMp(source.getMp-25) //el hechizo cuesta 25 de mana
   }
 
+  //un enemigo no puede ser curado
   override def healExecuteByWhiteMage(source: WhiteMage): Unit = throw new HealException(this)
 
   //un enemigo no puede atacar a otro enemigo
