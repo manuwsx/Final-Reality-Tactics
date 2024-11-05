@@ -1,5 +1,6 @@
 package model.player
 
+import model.character.ICharacter
 import munit.FunSuite
 import model.character.playable.IPlayableCharacter
 import model.character.playable.physical.Thief
@@ -8,13 +9,14 @@ import model.items.weapon.physical.Dagger
 import spray.json.JsArray
 import util.SprayJson.{JsArr, JsObj}
 import util.SprayJson.given_Conversion_String_JsVal
+
 import scala.collection.mutable
 
 class PlayerTest extends FunSuite{
 
 
   var jugador: IPlayer = _
-  var listaUnidades: mutable.Set[IPlayableCharacter] = _
+  var listaUnidades: mutable.Set[ICharacter] = _
   var character1 : IPlayableCharacter = _
   var playerStatus: Boolean = _
   var jugador2: IPlayer=_

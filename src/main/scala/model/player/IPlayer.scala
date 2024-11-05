@@ -1,6 +1,7 @@
 package model.player
 
 import api.GameObject
+import model.character.ICharacter
 import model.character.playable.IPlayableCharacter
 import spray.json.JsArray
 
@@ -27,6 +28,6 @@ trait IPlayer extends GameObject{
    * 
    * @return A set with the player's characters
    */
-  def getUnitList: mutable.Set[IPlayableCharacter]
+  def getUnitList: mutable.Set[ICharacter]
 
 }
