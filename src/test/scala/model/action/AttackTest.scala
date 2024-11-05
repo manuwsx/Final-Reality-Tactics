@@ -5,9 +5,11 @@ import model.character.npc.{Enemy, INpc}
 import model.character.playable.IPlayableCharacter
 import model.character.playable.magic.{BlackMage, IMagicChar, WhiteMage}
 import model.character.playable.physical.{Archer, IPhysChar, Knight, Thief}
+import model.exceptions.TargetException
 import model.items.weapon.IWeapon
-import model.items.weapon.magic.{IMagicWeapon, Wand, Staff}
-import model.items.weapon.physical.{Dagger, IPhysicalWeapon, Sword, Bow}
+import model.items.weapon.magic.{IMagicWeapon, Staff, Wand}
+import model.items.weapon.physical.{Bow, Dagger, IPhysicalWeapon, Sword}
+import model.panel.{IPanel, Panel}
 import munit.FunSuite
 
 import scala.collection.mutable
@@ -32,6 +34,9 @@ class AttackTest extends FunSuite {
   //accion
   var attack: INormalAction = _
 
+  //panel
+  var panel1: IPanel=_
+
   override def beforeEach(context: BeforeEach): Unit = {
     wandVivi = new Wand("wand", "wandEpico", 15, 20, 50, vivi)
     staffGarnet = new Staff("staff", "staffEpico", 10, 20, 30, garnet)
@@ -49,6 +54,9 @@ class AttackTest extends FunSuite {
     xemnas = new Enemy("enemy", "xemnas", 300, 50, 10, 30)
 
     attack = new Attack("atacar")
+
+    panel1= new Panel("panel1", 1 ,1)
+
   }
 
   test("enemigo ataca a un personaje jugable") {
@@ -79,6 +87,24 @@ class AttackTest extends FunSuite {
   test("mago blanco ataca a enemigo"){
     garnet.doAction(attack, xemnas)
     assertEquals(xemnas.getHp, 300) //(300-(10-10))
+  }
+
+  test("no se puede atacar a un panel"){
+    intercept[TargetException](xemnas.doAction(attack, panel1))
+    intercept[TargetException](zidane.doAction(attack, panel1))
+    intercept[TargetException](steiner.doAction(attack, panel1))
+    intercept[TargetException](serah.doAction(attack, panel1))
+    intercept[TargetException](vivi.doAction(attack, panel1))
+    intercept[TargetException](garnet.doAction(attack, panel1))
+  }
+
+  test("no se puede atacar a un arma"){
+    intercept[TargetException](xemnas.doAction(attack, orichalcon))
+    intercept[TargetException](zidane.doAction(attack, orichalcon))
+    intercept[TargetException](steiner.doAction(attack, orichalcon))
+    intercept[TargetException](serah.doAction(attack, orichalcon))
+    intercept[TargetException](vivi.doAction(attack, orichalcon))
+    intercept[TargetException](garnet.doAction(attack, orichalcon))
   }
   
 }

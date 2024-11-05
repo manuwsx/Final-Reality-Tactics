@@ -1,9 +1,9 @@
 package model.items
 
-import api.GameObject
+import api.{GameObject, Target}
 
 /**
  * Interface for Items
  */
-trait IItems extends GameObject{
+trait IItems extends GameObject with Target{
 }

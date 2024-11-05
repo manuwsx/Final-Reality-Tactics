@@ -1,9 +1,12 @@
 package model.items.weapon
 
+import model.actions.item.ConsumePotion
 import model.character.npc.Enemy
 import model.character.playable.IPlayableCharacter
 import model.character.playable.magic.{BlackMage, WhiteMage}
 import model.character.playable.physical.{Archer, Knight, Thief}
+import model.exceptions.{EquipWeaponException, TargetException}
+import model.items.AbstractItem
 import model.items.weapon.IWeapon
 import spray.json.JsObject
 import util.SprayJson.{JsObj, given_Conversion_String_JsVal}
@@ -16,7 +19,7 @@ import util.SprayJson.{JsObj, given_Conversion_String_JsVal}
  * @param weight the weight of the weapon
  * @param owner the owner of the weapon
  */
-abstract class AbstractWeapon(private val weaponId: String, private val name: String, private val atk: Int, private val weight: Int, private var owner:IPlayableCharacter) extends IWeapon {
+abstract class AbstractWeapon(private val weaponId: String, private val name: String, private val atk: Int, private val weight: Int, private var owner:IPlayableCharacter) extends AbstractItem with IWeapon {
     
   override def getName: String = name
 
@@ -39,18 +42,18 @@ abstract class AbstractWeapon(private val weaponId: String, private val name: St
     )
   }
 
-  //tirar exception de wrong target
-  override def attackExecuteByEnemy(source: Enemy): Unit = {}
-  override def attackExecuteByBlackMage(source: BlackMage): Unit = {}
-  override def attackExecuteByWhiteMage(source: WhiteMage): Unit = {}
-  override def attackExecuteByArcher(source: Archer): Unit = {}
-  override def attackExecuteByKnight(source: Knight): Unit = {}
-  override def attackExecuteByThief(source: Thief): Unit = {}
+  //excepcion general cuando un personaje trata de equiparse un arma que no puede
+  override def equipExecuteByArcher(source: Archer): Unit = throw new EquipWeaponException(source,this)
+  override def equipExecuteByKnight(source: Knight): Unit = throw new EquipWeaponException(source,this)
+  override def equipExecuteByThief(source: Thief): Unit = throw new EquipWeaponException(source,this)
+  override def equipExecuteByBlackMage(source: BlackMage): Unit = throw new EquipWeaponException(source,this)
+  override def equipExecuteByWhiteMage(source: WhiteMage): Unit =throw new EquipWeaponException(source,this)
 
-  //tirar exception general de no puede equiparse arma
-  override def equipExecuteByArcher(source: Archer): Unit = {}//throw exception
-  override def equipExecuteByKnight(source: Knight): Unit = {}//throw exception
-  override def equipExecuteByThief(source: Thief): Unit = {} //throw exception
-  override def equipExecuteByBlackMage(source: BlackMage): Unit = {}// throw exception
-  override def equipExecuteByWhiteMage(source: WhiteMage): Unit ={} // throw exception
+  //excepciones al intentar consumir un arma check
+  override def consumePotionExecuteByKnight(source: Knight, action: ConsumePotion): Unit = throw new TargetException
+  override def consumePotionExecuteByArcher(source: Archer, action: ConsumePotion): Unit = throw new TargetException
+  override def consumePotionExecuteByThief(source: Thief, action: ConsumePotion): Unit = throw new TargetException
+  override def consumePotionExecuteByBlackMage(source: BlackMage, action: ConsumePotion): Unit = throw new TargetException
+  override def consumePotionExecuteByWhiteMage(source: WhiteMage, action: ConsumePotion): Unit = throw new TargetException
+  
 }

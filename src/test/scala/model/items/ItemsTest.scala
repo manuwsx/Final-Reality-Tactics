@@ -114,6 +114,7 @@ class ItemsTest extends FunSuite {
   test("un arma magica debe tener puntos de ataque magico (getMagicAtk)"){
     assertEquals(wandVivi.getMagicAtk,50)
     assertNotEquals(staffGarnet.getMagicAtk,999)
+    assertEquals(orichalcon.getMagicAtk,0)
 
   }
 
@@ -133,5 +134,6 @@ class ItemsTest extends FunSuite {
       "name" -> "wandEpico"
     ))
   }
+  
 
 }

@@ -21,5 +21,17 @@ trait IMagicChar extends IPlayableCharacter {
    * @return The max mp of a magic character
    */
   def getMaxMp: Int
-  
+
+  /**
+   *
+   * @return boost value of the next spell
+   */
+  def getBoost: Boolean 
+
+  /**
+   * Sets the boost of the next spell to newBoost
+   *
+   * @param newBoost the new value to set
+   */
+  def setBoost(newBoost: Boolean): Unit 
 }

@@ -1,7 +1,8 @@
 package model.character.playable
 
 import model.character.AbstractCharacter
-import model.character.playable.magic.WhiteMage
+import model.character.playable.magic.{BlackMage, WhiteMage}
+import model.exceptions.{PurificationException, TargetException}
 import model.items.IItems
 import model.items.potion.IPotion
 import model.items.weapon.IWeapon
@@ -21,6 +22,10 @@ import scala.collection.mutable.ArrayBuffer
  * @param potionInventory The potions a character has                      
  */
 abstract class AbstractPlayableChar(charId:String, name: String, hp: Int, defense: Int, weight: Int, protected var weaponSlot: Option[IWeapon], protected val weaponInventory: mutable.Set[IWeapon],  protected val potionInventory: mutable.Set[IPotion]) extends AbstractCharacter(charId, name, hp, defense, weight) with IPlayableCharacter {
+
+  for (weapon<- weaponInventory){
+    weapon.setOwner(this)
+  }
 
   /** The max HP of a character*/
   private val maxHp: Int=hp
@@ -63,4 +68,8 @@ abstract class AbstractPlayableChar(charId:String, name: String, hp: Int, defens
     } 
     source.setMp(source.getMp-15) //el costo del hechizo es 15 mp
   }
+
+  override def thunderExecuteByBlackMage(source: BlackMage): Unit = throw new TargetException
+
+  override def purificationExecuteByWhiteMage(source: WhiteMage): Unit = throw new PurificationException
 }

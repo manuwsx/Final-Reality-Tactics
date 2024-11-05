@@ -5,6 +5,7 @@ import model.actions.magic.Comet
 import model.character.npc.{Enemy, INpc}
 import model.character.playable.magic.{BlackMage, IMagicChar}
 import model.character.playable.physical.{IPhysChar, Thief}
+import model.exceptions.TargetException
 import model.items.weapon.magic.{IMagicWeapon, Wand}
 import model.panel.{IPanel, Panel}
 import munit.FunSuite
@@ -14,14 +15,14 @@ import scala.collection.mutable
 class CometTest extends FunSuite {
   var xemnas: INpc = _
   var vivi: IMagicChar = _
-  var zidane: IPhysChar=_
+  var zidane: IPhysChar = _
 
-  var wandVivi: IMagicWeapon=_
+  var wandVivi: IMagicWeapon = _
 
   var panel1: IPanel = _
   var panel2: IPanel = _
 
-  var meteorito: IAction=_
+  var meteorito: IAction = _
 
   override def beforeEach(context: BeforeEach): Unit = {
     wandVivi = new Wand("wand", "wandEpico", 15, 20, 100, vivi)
@@ -32,7 +33,7 @@ class CometTest extends FunSuite {
 
     wandVivi.setOwner(vivi)
 
-    meteorito= new Comet("meteorito")
+    meteorito = new Comet("meteorito")
 
     panel1 = new Panel("p1", 1, 1)
     panel2 = new Panel("p2", 1, 2)
@@ -43,16 +44,23 @@ class CometTest extends FunSuite {
     panel2.addUnit(xemnas)
   }
 
-  test("mago negro usa meteorito sobre un panel"){
+  test("mago negro usa meteorito sobre un panel") {
     vivi.doAction(meteorito, panel2) //vivi usa cometa sobre panel2 y le hace 100 de daño a todas las unidades del panel
-    assertEquals(xemnas.getHp,200)
-    assertEquals(zidane.getHp,100)
-    assertEquals(vivi.getMp,450)
-    vivi.doAction(meteorito, panel2)  //tira otra meteorito y zidane->0 hp xemnas->100 hp
+    assertEquals(xemnas.getHp, 200)
+    assertEquals(zidane.getHp, 100)
+    assertEquals(vivi.getMp, 450)
+    vivi.doAction(meteorito, panel2) //tira otra meteorito y zidane->0 hp xemnas->100 hp
     vivi.doAction(meteorito, panel2) //tira otro meteorioto y zidane->0 hp xemnas->0 hp
     assertEquals(xemnas.getHp, 0)
     assertEquals(zidane.getHp, 0)
   }
 
+  test("no se puede usar comet sobre un item") {
+    intercept[TargetException](vivi.doAction(meteorito, wandVivi))
+  }
+
+  test("no se puede usar comet sobre un personaje como si fuera un panel"){
+    intercept[TargetException](vivi.doAction(meteorito, xemnas))
+  }
 
 }

@@ -2,9 +2,11 @@ package model.character
 
 import api.Target
 import model.actions.IAction
+import model.actions.item.ConsumePotion
 import model.character.npc.Enemy
-import model.character.playable.magic.{BlackMage,WhiteMage}
-import model.character.playable.physical.{Archer,Thief,Knight}
+import model.character.playable.magic.{BlackMage, WhiteMage}
+import model.character.playable.physical.{Archer, Knight, Thief}
+import model.exceptions.{ActionException, TargetException}
 
 /**
  * Represents an Abstract Character
@@ -47,32 +49,54 @@ abstract class AbstractCharacter(protected val charId: String, protected val nam
         return a
       }
     }
-    null //si no se encuentra la accion por id tirar exception
+      throw new ActionException
   }
 
+
+  //double dispatch de ataques
   override def attackExecuteByEnemy(source: Enemy): Unit = {
     this.setHp(this.getHp-(source.getAtk-this.getDefense)) //nuevo hp es el antiguo - el daño (atk source - def target)
   }
-
   override def attackExecuteByArcher(source: Archer): Unit = {
     this.setHp(this.getHp - (source.getAtk - this.getDefense)) //nuevo hp es el antiguo - el daño (atk source - def target)
   }
-
   override def attackExecuteByKnight(source: Knight): Unit = {
     this.setHp(this.getHp - (source.getAtk - this.getDefense)) //nuevo hp es el antiguo - el daño (atk source - def target)
   }
-
   override def attackExecuteByThief(source: Thief): Unit = {
     this.setHp(this.getHp - (source.getAtk - this.getDefense)) //nuevo hp es el antiguo - el daño (atk source - def target)
   }
-
   override def attackExecuteByBlackMage(source: BlackMage): Unit = {
     this.setHp(this.getHp - (source.getAtk - this.getDefense)) //nuevo hp es el antiguo - el daño (atk source - def target)
   }
-
   override def attackExecuteByWhiteMage(source: WhiteMage): Unit = {
     this.setHp(this.getHp - (source.getAtk - this.getDefense)) //nuevo hp es el antiguo - el daño (atk source - def target)
   }
+
+  //excepciones al intentar consumir caracteres como si fueran pociones
+  override def consumePotionExecuteByKnight(source: Knight, action: ConsumePotion): Unit = throw new TargetException
+  override def consumePotionExecuteByArcher(source: Archer, action: ConsumePotion): Unit =throw new TargetException
+  override def consumePotionExecuteByThief(source: Thief, action: ConsumePotion): Unit =throw new TargetException
+  override def consumePotionExecuteByBlackMage(source: BlackMage, action: ConsumePotion): Unit =throw new TargetException
+  override def consumePotionExecuteByWhiteMage(source: WhiteMage, action: ConsumePotion): Unit =throw new TargetException
+
+  //excepciones al intentar equipar caracteres como si fueran armas
+  override def equipExecuteByKnight(source: Knight): Unit = throw new TargetException
+  override def equipExecuteByArcher(source: Archer): Unit = throw new TargetException
+  override def equipExecuteByThief(source: Thief): Unit = throw new TargetException
+  override def equipExecuteByBlackMage(source: BlackMage): Unit =throw new TargetException
+  override def equipExecuteByWhiteMage(source: WhiteMage): Unit = throw new TargetException
+
+  //excepciones al intentar moverse hacia un personaje como si fuera un panel
+  override def moveExecuteByEnemy(source: Enemy): Unit =throw new TargetException
+  override def moveExecuteByKnight(source: Knight): Unit =throw new TargetException
+  override def moveExecuteByThief(source: Thief): Unit = throw new TargetException
+  override def moveExecuteByArcher(source: Archer): Unit = throw new TargetException
+  override def moveExecuteByBlackMage(source: BlackMage): Unit =throw new TargetException
+  override def moveExecuteByWhiteMage(source: WhiteMage): Unit = throw new TargetException
+
+  //excepcion al intentar a usar a un personaje como target de comet
+  override def cometExecuteByBlackMage(source: BlackMage): Unit = throw new TargetException
   
   
 }

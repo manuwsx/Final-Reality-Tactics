@@ -19,19 +19,5 @@ abstract class AbstractAction(private val name: String) extends IAction {
   
   
   override def getName: String= name
-
-  
-  //al final esto deberia borrarse, solo lo tengo para poder correr los tests hay que cambiarlo por exceptions
-  override def executeByEnemy(source: Enemy, target: Target): Unit ={}
-
-  override def executeByArcher(source: Archer, target: Target): Unit = {}
-
-  override def executeByKnight(source: Knight, target: Target): Unit = {}
-
-  override def executeByThief(source: Thief, target: Target): Unit = {}
-
-  override def executeByBlackMage(source: BlackMage, target: Target): Unit = {}
-
-  override def executeByWhiteMage(source: WhiteMage, target: Target): Unit = {}
   
 }

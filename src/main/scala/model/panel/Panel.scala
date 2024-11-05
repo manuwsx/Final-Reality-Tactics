@@ -1,10 +1,12 @@
 package model.panel
 
 import api.Target
+import model.actions.item.ConsumePotion
 import model.character.ICharacter
 import model.character.npc.Enemy
 import model.character.playable.magic.{BlackMage, WhiteMage}
 import model.character.playable.physical.{Archer, Knight, Thief}
+import model.exceptions.TargetException
 import spray.json.JsObject
 import util.SprayJson.{JsArr, JsObj}
 import util.SprayJson.given_Conversion_String_JsVal
@@ -130,17 +132,30 @@ class Panel(private val panelId: String,private val x: Int, private val y: Int) 
   }
 
   
-  //preguntarle al fabian de esto o como organizar para que no aparezca esto
-  //problamente esto le tenga que poner el exception de wrong target
-  override def attackExecuteByEnemy(source: Enemy): Unit = {}
-
-  override def attackExecuteByBlackMage(source: BlackMage): Unit = {}
-
-  override def attackExecuteByWhiteMage(source: WhiteMage): Unit = {}
-
-  override def attackExecuteByArcher(source: Archer): Unit = {}
-
-  override def attackExecuteByKnight(source: Knight): Unit = {}
-
-  override def attackExecuteByThief(source: Thief): Unit = {}
+  //excepciones al intentar atacar un panel check
+  override def attackExecuteByEnemy(source: Enemy): Unit = throw new TargetException
+  override def attackExecuteByBlackMage(source: BlackMage): Unit = throw new TargetException
+  override def attackExecuteByWhiteMage(source: WhiteMage): Unit = throw new TargetException
+  override def attackExecuteByArcher(source: Archer): Unit = throw new TargetException
+  override def attackExecuteByKnight(source: Knight): Unit = throw new TargetException
+  override def attackExecuteByThief(source: Thief): Unit = throw new TargetException
+  
+  //excepciones al intentar equipar un panel check
+  override def equipExecuteByKnight(source: Knight): Unit= throw new TargetException
+  override def equipExecuteByArcher(source: Archer): Unit= throw new TargetException
+  override def equipExecuteByThief(source: Thief): Unit= throw new TargetException
+  override def equipExecuteByBlackMage(source: BlackMage): Unit= throw new TargetException
+  override def equipExecuteByWhiteMage(source: WhiteMage): Unit= throw new TargetException
+  
+  //excepciones al intentar usar hechizos que no sean comet
+  override def healExecuteByWhiteMage(source: WhiteMage): Unit= throw new TargetException //check
+  override def thunderExecuteByBlackMage(source: BlackMage): Unit= throw new TargetException //check
+  override def purificationExecuteByWhiteMage(source: WhiteMage): Unit= throw new TargetException //check
+  
+  //excepciones al intentar "consumir" a un panel como si fuera pocion check
+  override def consumePotionExecuteByKnight(source: Knight, action: ConsumePotion): Unit= throw new TargetException
+  override def consumePotionExecuteByArcher(source: Archer, action: ConsumePotion): Unit= throw new TargetException
+  override def consumePotionExecuteByThief(source: Thief, action: ConsumePotion): Unit= throw new TargetException
+  override def consumePotionExecuteByBlackMage(source: BlackMage, action: ConsumePotion): Unit= throw new TargetException
+  override def consumePotionExecuteByWhiteMage(source: WhiteMage, action: ConsumePotion): Unit= throw new TargetException
 }

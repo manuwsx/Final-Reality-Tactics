@@ -6,6 +6,8 @@ import model.character.npc.Enemy
 import model.character.playable.IPlayableCharacter
 import model.character.playable.magic.{BlackMage, IMagicChar, WhiteMage}
 import model.character.playable.physical.{Archer, Knight, Thief}
+import model.exceptions.{SourceException, TargetException}
+import model.items.AbstractItem
 import model.items.potion.IPotion
 import spray.json.JsObject
 import util.SprayJson.{JsObj, given_Conversion_String_JsVal}
@@ -15,7 +17,7 @@ import util.SprayJson.{JsObj, given_Conversion_String_JsVal}
  * @param name the name of the potion
  * @param potId the id of the potion
  */
-abstract class AbstractPotion(private val name: String, private val potId: String) extends IPotion {
+abstract class AbstractPotion(private val name: String, private val potId: String) extends AbstractItem with IPotion {
 
   override def getName: String = name
 
@@ -27,18 +29,6 @@ abstract class AbstractPotion(private val name: String, private val potId: Strin
       "name" -> name
     )
   }
-
-  override def attackExecuteByEnemy(source: Enemy): Unit = {}
-
-  override def attackExecuteByBlackMage(source: BlackMage): Unit = {}
-
-  override def attackExecuteByWhiteMage(source: WhiteMage): Unit = {}
-
-  override def attackExecuteByArcher(source: Archer): Unit = {}
-
-  override def attackExecuteByKnight(source: Knight): Unit = {}
-
-  override def attackExecuteByThief(source: Thief): Unit = {}
 
   protected def consumeHealingPotion(source: IPlayableCharacter, action: ConsumePotion): Unit={
     val healing: Int = (source.getMaxHp * 0.2).floor.toInt //lo que se cura es el 20% de la vida maxima del personaje
@@ -69,4 +59,15 @@ abstract class AbstractPotion(private val name: String, private val potId: Strin
     action.getPotions -= this //se consume la pocion y se saca de la lista de pociones de la accion del personaje
   }
 
+  //excepciones al tratar de equipar una pocion como arma
+  override def equipExecuteByArcher(source: Archer): Unit = throw new TargetException
+  override def equipExecuteByKnight(source: Knight): Unit =  throw new TargetException
+  override def equipExecuteByThief(source: Thief): Unit =  throw new TargetException
+  override def equipExecuteByBlackMage(source: BlackMage): Unit =  throw new TargetException
+  override def equipExecuteByWhiteMage(source: WhiteMage): Unit =  throw new TargetException
+
+  //excepciones de cuando un personaje trata de tomarse una pocion que no puede (tipo caballero toma mana potion)
+  override def consumePotionExecuteByArcher(source: Archer, action: ConsumePotion): Unit = throw new SourceException
+  override def consumePotionExecuteByThief(source: Thief, action: ConsumePotion): Unit = throw new SourceException
+  override def consumePotionExecuteByKnight(source: Knight, action: ConsumePotion): Unit = throw new SourceException
 }

@@ -33,7 +33,7 @@ class BlackMage(charId: String, name: String, hp: Int, defense: Int, weight: Int
   private var boost: Boolean=false
 
   /**
-   * 
+   *
    * @return boost value of the next spell
    */
   def getBoost: Boolean= boost

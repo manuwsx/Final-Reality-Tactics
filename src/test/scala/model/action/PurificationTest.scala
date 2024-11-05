@@ -3,8 +3,12 @@ package model.action
 import model.actions.IAction
 import model.actions.magic.Purification
 import model.character.npc.{Enemy, INpc}
+import model.character.playable.IPlayableCharacter
 import model.character.playable.magic.{IMagicChar, WhiteMage}
+import model.character.playable.physical.Thief
+import model.exceptions.{PurificationException, TargetException}
 import model.items.weapon.magic.{IMagicWeapon, Staff}
+import model.panel.{IPanel, Panel}
 import munit.FunSuite
 
 import scala.collection.mutable
@@ -13,10 +17,13 @@ class PurificationTest extends FunSuite {
 
   var garnet: IMagicChar=_
   var xemnas: INpc=_
+  var zidane: IPlayableCharacter=_
 
   var staffGarnet: IMagicWeapon=_
 
   var purificar: IAction=_
+
+  var panel: IPanel=_
 
   override def beforeEach(context: BeforeEach): Unit = {
     staffGarnet = new Staff("staffGarnet", "staffGarnet", 10, 20, 30, garnet)
@@ -24,10 +31,10 @@ class PurificationTest extends FunSuite {
     garnet = new WhiteMage("whiteMage", "garnet", 150, 10, 20, 500, Some(staffGarnet), mutable.Set(staffGarnet),mutable.Set())
     xemnas= new Enemy("enemy", "xemnas", 300, 50, 10, 30)
     staffGarnet.setOwner(garnet)
-
+    zidane= new Thief("thief", "zidane",500,40,30,None,mutable.Set(),mutable.Set())
     purificar=new Purification("purificar")
 
-
+    panel= new Panel("panel",1,1)
   }
 
   test("mago blanco purifica a enemigo"){
@@ -36,6 +43,18 @@ class PurificationTest extends FunSuite {
     assertEquals(garnet.getMp,475) //se usan 25 mp
     garnet.doAction(purificar, xemnas) //240*0.15 + 15 = 51 de daño
     assertEquals(xemnas.getHp, 240-51)
+  }
+
+  test("no se puede purificar un panel"){
+    intercept[TargetException](garnet.doAction(purificar, panel))
+  }
+
+  test("no se puede purificar a un item") {
+    intercept[TargetException](garnet.doAction(purificar, staffGarnet))
+  }
+  
+  test("no se puede usar purificacion en personajes jugables"){
+    intercept[PurificationException](garnet.doAction(purificar,  zidane))
   }
 
 }

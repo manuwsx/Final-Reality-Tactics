@@ -4,7 +4,9 @@ import model.actions.IAction
 import model.actions.magic.Thunder
 import model.character.npc.{Enemy, INpc}
 import model.character.playable.magic.{BlackMage, IMagicChar}
+import model.exceptions.TargetException
 import model.items.weapon.magic.{IMagicWeapon, Wand}
+import model.panel.{IPanel, Panel}
 import munit.FunSuite
 
 import scala.collection.mutable
@@ -19,6 +21,8 @@ class ThunderTest extends  FunSuite {
 
   //accion
   var trueno: IAction=_
+  
+  var panel:IPanel=_
 
   override def beforeEach(context: BeforeEach): Unit = {
     wandVivi = new Wand("wand", "wandEpico", 15, 20, 100, vivi)
@@ -27,6 +31,8 @@ class ThunderTest extends  FunSuite {
     xemnas = new Enemy("enemy", "xemnas", 300, 50, 10, 30)
 
     trueno= new Thunder("thunder")
+    
+    panel=new Panel("panel",1,1)
   }
 
   test("blackmage usa trueno sobre un enemigo"){
@@ -37,4 +43,18 @@ class ThunderTest extends  FunSuite {
     vivi.doAction(trueno,xemnas) //xemnas tiene 0 de hp
     vivi.doAction(trueno,xemnas) //xemnas sigue teniendo 0 de hp
   }
+  
+  test("no se puede usar trueno sobre un panel"){
+    intercept[TargetException](vivi.doAction(trueno, panel))
+  }
+
+  test("no se puede usar trueno sobre un item") {
+    intercept[TargetException](vivi.doAction(trueno, wandVivi))
+  }
+
+  test("no se puede usar trueno sobre un aliado (personaje jugable)"){
+    intercept[TargetException](vivi.doAction(trueno, vivi))
+  }
+  
+  
 }

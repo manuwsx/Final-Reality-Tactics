@@ -5,6 +5,8 @@ import model.character.npc.{Enemy, INpc}
 import model.character.playable.IPlayableCharacter
 import model.character.playable.magic.{BlackMage, IMagicChar, WhiteMage}
 import model.character.playable.physical.{Archer, IPhysChar, Knight, Thief}
+import model.exceptions.TargetException
+import model.items.weapon.physical.{Dagger, IPhysicalWeapon}
 import model.panel.{IPanel, Panel}
 import munit.FunSuite
 
@@ -12,19 +14,23 @@ import scala.collection.mutable
 
 class MoveTest extends FunSuite {
 
-  var panel1: IPanel=_
-  var panel2: IPanel=_
+  var panel1: IPanel = _
+  var panel2: IPanel = _
 
   var vivi: IMagicChar = _
   var garnet: IMagicChar = _
   var steiner: IPhysChar = _
-  var zidane: IPlayableCharacter=_
-  var serah: IPhysChar=_
-  var xemnas: INpc=_
+  var zidane: IPlayableCharacter = _
+  var serah: IPhysChar = _
+  var xemnas: INpc = _
 
-  var mover: IAction=_
+  var mover: IAction = _
+
+  var orichalcon: IPhysicalWeapon = _
 
   override def beforeEach(context: BeforeEach): Unit = {
+
+    orichalcon = new Dagger("dagger", "orichalcon", 200, 20, zidane)
     vivi = new BlackMage("blackMage", "vivi", 200, 10, 20, 500, None, mutable.Set(), mutable.Set())
     garnet = new WhiteMage("whiteMage", "garnet", 150, 10, 20, 500, None, mutable.Set(), mutable.Set())
     steiner = new Knight("knight", "steiner", 400, 70, 50, None, mutable.Set(), mutable.Set())
@@ -43,16 +49,16 @@ class MoveTest extends FunSuite {
     panel1.addUnit(serah)
     panel1.addUnit(xemnas)
 
-    mover= new Move("moverse")
+    mover = new Move("moverse")
   }
 
-  test("ladron se mueve de panel"){
-    zidane.doAction(mover,panel2)
+  test("ladron se mueve de panel") {
+    zidane.doAction(mover, panel2)
     assertEquals(panel2.getUnitList.contains(zidane), true)
-    assertEquals(panel1.getUnitList.contains(zidane),false)
+    assertEquals(panel1.getUnitList.contains(zidane), false)
   }
 
-  test("caballero se mueve de panel"){
+  test("caballero se mueve de panel") {
     steiner.doAction(mover, panel2)
     assertEquals(panel2.getUnitList.contains(steiner), true)
     assertEquals(panel1.getUnitList.contains(steiner), false)
@@ -81,4 +87,23 @@ class MoveTest extends FunSuite {
     assertEquals(panel2.getUnitList.contains(garnet), true)
     assertEquals(panel1.getUnitList.contains(garnet), false)
   }
+
+  test("un personaje no se puede mover a un arma"){
+    intercept[TargetException](xemnas.doAction(mover, orichalcon))
+    intercept[TargetException](zidane.doAction(mover, orichalcon))
+    intercept[TargetException](steiner.doAction(mover, orichalcon))
+    intercept[TargetException](serah.doAction(mover, orichalcon))
+    intercept[TargetException](vivi.doAction(mover, orichalcon))
+    intercept[TargetException](garnet.doAction(mover, orichalcon))
+  }
+
+  test("no se puede mover hacia un personaje como si fuera un panel"){
+    intercept[TargetException](xemnas.doAction(mover, xemnas))
+    intercept[TargetException](zidane.doAction(mover, xemnas))
+    intercept[TargetException](steiner.doAction(mover, xemnas))
+    intercept[TargetException](serah.doAction(mover, xemnas))
+    intercept[TargetException](vivi.doAction(mover, xemnas))
+    intercept[TargetException](garnet.doAction(mover, xemnas))
+  }
+  
 }

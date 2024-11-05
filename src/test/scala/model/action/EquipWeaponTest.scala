@@ -5,8 +5,11 @@ import model.actions.item.EquipWeapon
 import model.character.playable.IPlayableCharacter
 import model.character.playable.magic.{BlackMage, WhiteMage}
 import model.character.playable.physical.{Archer, IPhysChar, Knight, Thief}
+import model.exceptions.{EquipWeaponException, TargetException}
+import model.items.potion.{HealingPotion, IPotion}
 import model.items.weapon.magic.{IMagicWeapon, Staff, Wand}
 import model.items.weapon.physical.{Bow, Dagger, IPhysicalWeapon, Sword}
+import model.panel.{IPanel, Panel}
 import munit.FunSuite
 
 import scala.collection.mutable
@@ -16,26 +19,32 @@ class EquipWeaponTest extends FunSuite {
   //zidane armas
   var ultimaWeapon: IPhysicalWeapon = _
   var orichalcon: IPhysicalWeapon = _
+  var bowZidane:IPhysicalWeapon=_
 
   //vivi armas
   var daggerVivi: IPhysicalWeapon=_
   var wandVivi: IMagicWeapon = _
   var staffVivi: IMagicWeapon = _
+  var swordVivi:IPhysicalWeapon=_
 
   //garnet armas
   var bowGarnet: IPhysicalWeapon=_
   var wandGarnet: IMagicWeapon = _
   var staffGarnet: IMagicWeapon = _
+  var daggerGarnet: IPhysicalWeapon=_
+
 
   //steiner armas
   var swordSteiner: IPhysicalWeapon=_
   var daggerSteiner: IPhysicalWeapon=_
   var bowSteiner: IPhysicalWeapon=_
+  var wandSteiner: IMagicWeapon=_
 
   //serah armas
   var moguri: IPhysicalWeapon = _
   var swordSerah: IPhysicalWeapon=_
   var wandSerah: IMagicWeapon=_
+  var daggerSerah: IPhysicalWeapon=_
 
   //personajes
   var vivi: IPlayableCharacter = _
@@ -46,41 +55,68 @@ class EquipWeaponTest extends FunSuite {
 
   var equiparArma: IAction=_
 
+
+  var panel:IPanel=_
+
+  var elixir1: IPotion=_
+  var elixir2: IPotion=_
+  var elixir3: IPotion=_
+  var elixir4: IPotion=_
+  var elixir5: IPotion=_
+
+
   override def beforeEach(context: BeforeEach): Unit = {
+
+
 
     //zidane armas
     ultimaWeapon = new Sword("sword", "UltimaWeapon", 100, 40, zidane)
     orichalcon = new Dagger("dagger", "orichalcon", 200, 20, zidane)
+    bowZidane= new Bow("bowZidane", "bowZidane", 30, 20, zidane)
 
     //vivi armas
     wandVivi = new Wand("wandVivi", "wandVivi", 15, 20, 50, vivi)
     daggerVivi= new Dagger("daggerVivi", "daggerVivi", 200, 20, vivi)
     staffVivi = new Staff("staffVivi", "staffVivi", 10, 20, 30, vivi)
+    swordVivi= new Sword("swordVivi", "swordVivi", 100, 40, vivi)
 
     //steiner armas
     daggerSteiner= new Dagger("daggerSteiner", "daggerSteiner", 200, 20, steiner)
     swordSteiner= new Sword("swordSteiner", "swordSteiner", 100, 40, steiner)
     bowSteiner= new Bow("bowSteiner", "bowSteiner", 30, 20, steiner)
+    wandSteiner= new Wand("wandSteiner", "wandSteiner", 15, 20, 50, steiner)
 
     //garnet armas
     staffGarnet = new Staff("staffGarnet", "staffGarnet", 10, 20, 30, garnet)
     wandGarnet = new Wand("wandGarnet", "wandGarnet", 15, 20, 50, garnet)
     bowGarnet= new Bow("bowGarnet", "bowGarnet", 30, 20, garnet)
+    daggerGarnet=new Dagger("daggerGarnet", "daggerGarnet", 200, 20, garnet)
 
     //serah armas
     swordSerah= new Sword("swordSerah", "swordSerah", 100, 40, serah)
     wandSerah= new Wand("wandSerah", "wandSerah", 15, 20, 50, serah)
     moguri= new Bow("bow", "moguri", 30, 20, serah)
+    daggerSerah= new Dagger("daggerSerah", "daggerSerah", 200, 20, serah)
+
+    //
+    elixir1= new HealingPotion("elixir", "elixir1")
+    elixir2= new HealingPotion("elixir", "elixir2")
+    elixir3= new HealingPotion("elixir", "elixir3")
+    elixir4= new HealingPotion("elixir", "elixir4")
+    elixir5= new HealingPotion("elixir", "elixir5")
 
     //personajes
-    zidane= new Thief("thief", "zidane", 200, 30, 50, None, mutable.Set(orichalcon, ultimaWeapon), mutable.Set())
-    vivi= new BlackMage("blackMage", "vivi", 200, 10, 20, 500, None, mutable.Set(wandVivi, staffVivi, daggerVivi), mutable.Set())
-    garnet = new WhiteMage("whiteMage", "garnet", 150, 10, 20, 500, None, mutable.Set(staffGarnet, bowGarnet, wandGarnet),mutable.Set())
-    steiner = new Knight("knight", "steiner", 400, 70, 50, None, mutable.Set(swordSteiner,daggerSteiner,bowSteiner), mutable.Set())
-    serah = new Archer("archer", "serah", 300, 30, 50, None, mutable.Set(moguri, wandSerah, swordSerah),mutable.Set())
+    zidane= new Thief("thief", "zidane", 200, 30, 50, None, mutable.Set(orichalcon, ultimaWeapon), mutable.Set(elixir1))
+    vivi= new BlackMage("blackMage", "vivi", 200, 10, 20, 500, None, mutable.Set(wandVivi, staffVivi, daggerVivi), mutable.Set(elixir2))
+    garnet = new WhiteMage("whiteMage", "garnet", 150, 10, 20, 500, None, mutable.Set(staffGarnet, bowGarnet, wandGarnet),mutable.Set(elixir3))
+    steiner = new Knight("knight", "steiner", 400, 70, 50, None, mutable.Set(swordSteiner,daggerSteiner,bowSteiner), mutable.Set(elixir4))
+    serah = new Archer("archer", "serah", 300, 30, 50, None, mutable.Set(moguri, wandSerah, swordSerah),mutable.Set(elixir5))
 
 
     equiparArma= new EquipWeapon("equipar", mutable.Set())
+
+    //panel
+    panel=new Panel("panel1", 1,1)
   }
 
   test("un ladron se puede equipar espada y daga"){
@@ -129,6 +165,39 @@ class EquipWeaponTest extends FunSuite {
     garnet.doAction(equiparArma, bowGarnet) //garnet se equipa arco
     assertEquals(garnet.getWeaponSlot.get, bowGarnet)
     assertNotEquals(garnet.getWeaponSlot.get, wandGarnet)
+  }
+
+  test("un personaje no puede equiparse un panel"){
+    intercept[TargetException](zidane.doAction(equiparArma, panel))
+    intercept[TargetException](steiner.doAction(equiparArma, panel))
+    intercept[TargetException](serah.doAction(equiparArma, panel))
+    intercept[TargetException](vivi.doAction(equiparArma, panel))
+    intercept[TargetException](garnet.doAction(equiparArma, panel))
+  }
+
+
+  test("los personajes solo pueden equiparse especificos tipos de armas"){
+    intercept[EquipWeaponException](zidane.doAction(equiparArma, bowZidane))
+    intercept[EquipWeaponException](steiner.doAction(equiparArma, wandSteiner))
+    intercept[EquipWeaponException](serah.doAction(equiparArma, daggerSerah))
+    intercept[EquipWeaponException](vivi.doAction(equiparArma, swordVivi))
+    intercept[EquipWeaponException](garnet.doAction(equiparArma, daggerGarnet))
+  }
+
+  test("los personajes no pueden equipar una pocion como arma"){
+    intercept[TargetException](zidane.doAction(equiparArma, elixir1))
+    intercept[TargetException](steiner.doAction(equiparArma, elixir2))
+    intercept[TargetException](serah.doAction(equiparArma, elixir3))
+    intercept[TargetException](vivi.doAction(equiparArma, elixir4))
+    intercept[TargetException](garnet.doAction(equiparArma, elixir5))
+  }
+
+  test("no se puede equipar a un personaje como si fuera una arma") {
+    intercept[TargetException](zidane.doAction(equiparArma, zidane))
+    intercept[TargetException](steiner.doAction(equiparArma, zidane))
+    intercept[TargetException](serah.doAction(equiparArma, zidane))
+    intercept[TargetException](vivi.doAction(equiparArma, zidane))
+    intercept[TargetException](garnet.doAction(equiparArma, zidane))
   }
 
 

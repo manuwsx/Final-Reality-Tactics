@@ -29,6 +29,23 @@ class WhiteMage(charId: String, name: String, hp: Int, defense: Int, weight: Int
   //un mago blanco puede atacar, moverse, equipar un arma, tomar una pocion, curar y purificar
   var actions: List[IAction] = List(new Attack("atacar"), new Move("moverse"), new Heal("cura"), new Purification("purificar"), new EquipWeapon("Equipar Arma",weaponInventory), new ConsumePotion("tomar pocion",potionInventory))
 
+  /** Indicates if the next spell deals boosted damage; true if it does, false if not */
+  private var boost: Boolean = false
+
+  /**
+   *
+   * @return boost value of the next spell
+   */
+  def getBoost: Boolean = boost
+
+  /**
+   * Sets the boost of the next spell to newBoost
+   *
+   * @param newBoost the new value to set
+   */
+  def setBoost(newBoost: Boolean): Unit = {
+    boost = newBoost
+  }
 
   override def doAction(action: IAction, target: Target): Unit = {
     val charAction: IAction = findActionById(action.id)
