@@ -11,6 +11,7 @@ import model.character.playable.IPlayableCharacter
 import model.character.playable.magic.{BlackMage, WhiteMage}
 import model.character.playable.physical.{Knight, Thief}
 import model.exceptions.{ActionException, AliveException, AttackException, EquipWeaponException, HealException, HpException, ManaException, MoveException, PotionException, PotionInventoryException, PurificationException, SpellException, TargetException, WeaponInventoryException}
+import model.items.potion.{HealingPotion, IPotion, MagicForcePotion, ManaPotion}
 import model.items.weapon.magic.{Staff, Wand}
 import model.items.weapon.physical.{Dagger, Sword}
 import model.items.weapon.IWeapon
@@ -31,13 +32,23 @@ object GameController extends IGameController{
   var character3: IPlayableCharacter=_
   var enemy1: INpc=_
 
+  //creamos algunas pociones
+  var elixir1: IPotion=_
+  var focuspot: IPotion=_
+  var ether: IPotion=_
+
+  //Creamos armas
   var daggerRelm: IWeapon= new Dagger("dagger1", "Relm dagger", 50, 10, character1)
   var swordSetzer: IWeapon= new Sword("sword1", "Setzer sword", 40, 50, character2)
   var wandTerra: IWeapon= new Wand("wand1", "Terra Wand", 30, 20,90, character3)
+  var oneShotStaff: IWeapon= new Staff("staff1", "One Shot Staff", 30, 20, 999, character3)
+  elixir1= new HealingPotion("elixir", "elixir1")
+  focuspot= new MagicForcePotion("focus Pot", "focusPot1" )
+  ether= new ManaPotion("ether", "mpot")
 
-  character1= new Thief("c1", "Relm", 100, 30, 20, Some(daggerRelm), mutable.Set(daggerRelm), mutable.Set())
+  character1= new Thief("c1", "Relm", 100, 30, 20, Some(daggerRelm), mutable.Set(daggerRelm), mutable.Set(elixir1))
   character2= new Knight("c2", "Setzer", 150, 10, 30, Some(swordSetzer), mutable.Set(swordSetzer),mutable.Set())
-  character3= new BlackMage("c3", "Terra", 200, 20, 20,200, Some(wandTerra), mutable.Set(wandTerra),mutable.Set())
+  character3= new BlackMage("c3", "Terra", 200, 20, 20, 100, Some(wandTerra), mutable.Set(wandTerra, oneShotStaff),mutable.Set(ether, focuspot))
   enemy1 = new Enemy("enemy1", "Nohrabbit", 300, 50, 10, 30)
 
 
@@ -45,6 +56,7 @@ object GameController extends IGameController{
   swordSetzer.setOwner(character2)
   wandTerra.setOwner(character3)
 
+  //creamos los paneles
   var panel1: IPanel= new Panel("p1",1,1)
   panel1.addUnit(character1)
   var panel2: IPanel=new Panel("p2", 2,1)
@@ -62,12 +74,15 @@ object GameController extends IGameController{
   panel4.addSidePanel(panel1)
   panel4.addSidePanel(panel3)
 
+  //creamos listas que contienen todos los targets y sources del juego
   var allSources: List[ICharacter] = List(character1, character2, character3, enemy1)
-  var allTargets: List[Target] = List(character1, character2, character3, enemy1, panel1, panel2, panel3, panel4, daggerRelm, swordSetzer, wandTerra)
+  var allTargets: List[Target] = List(character1, character2, character3, enemy1, panel1, panel2, panel3, panel4, daggerRelm, swordSetzer, wandTerra, focuspot, ether, elixir1, oneShotStaff)
 
+  //creamos players
   var player1: IPlayer= new Player("player1",unitList= mutable.Set(character1, character2, character3))
   var player2: IPlayer= new Player("player2", unitList = mutable.Set(enemy1))
 
+  //creamos turn scheduler
   var atb: ITurnScheduler= new TurnScheduler
   atb.addUnit(character1)
   atb.addUnit(character2)
@@ -137,23 +152,38 @@ object GameController extends IGameController{
     None
   }
 
-  override def reset(): Unit ={
-    character1 = new Thief("c1", "Relm", 100, 30, 20, Some(daggerRelm), mutable.Set(daggerRelm), mutable.Set())
-    character2 = new Knight("c2", "Setzer", 150, 10, 30, Some(swordSetzer), mutable.Set(swordSetzer), mutable.Set())
-    character3 = new BlackMage("c3", "Terra", 200, 20, 20, 200, Some(wandTerra), mutable.Set(wandTerra), mutable.Set())
-    enemy1 = new Enemy("enemy1", "Nohrabbit", 300, 50, 10, 30)
-    daggerRelm.setOwner(character1)
-    swordSetzer.setOwner(character2)
-    wandTerra.setOwner(character3)
+  //para resetear se debe apretar el boton reset de la esquina inferior izquierda y luego refrescar la pestaña en el navegador
+  override def reset(): Unit = {
 
-    panel1= new Panel("p1", 1, 1)
+    elixir1 = new HealingPotion("elixir", "elixir1")
+    focuspot = new MagicForcePotion("focus Pot", "focusPot1")
+    ether = new ManaPotion("ether", "mpot")
+
+    character1 = new Thief("c1", "Relm", 100, 30, 20, Some(daggerRelm), mutable.Set(daggerRelm), mutable.Set(elixir1))
+    character2 = new Knight("c2", "Setzer", 150, 10, 30, Some(swordSetzer), mutable.Set(swordSetzer), mutable.Set())
+    character3 = new BlackMage("c3", "Terra", 200, 20, 20, 100, Some(wandTerra), mutable.Set(wandTerra, oneShotStaff), mutable.Set(ether, focuspot))
+    enemy1 = new Enemy("enemy1", "Nohrabbit", 300, 50, 10, 30)
+
+
+    panel1 = new Panel("p1", 1, 1)
     panel1.addUnit(character1)
-    panel2= new Panel("p2", 2, 1)
+    panel2 = new Panel("p2", 2, 1)
     panel2.addUnit(character2)
-    panel3= new Panel("p3", 2, 2)
-    panel4= new Panel("p4", 1, 2)
+    panel3 = new Panel("p3", 2, 2)
+    panel4 = new Panel("p4", 1, 2)
     panel4.addUnit(character3)
     panel3.addUnit(enemy1)
+    panel1.addSidePanel(panel2)
+    panel1.addSidePanel(panel4)
+    panel2.addSidePanel(panel1)
+    panel2.addSidePanel(panel3)
+    panel3.addSidePanel(panel2)
+    panel3.addSidePanel(panel4)
+    panel4.addSidePanel(panel1)
+    panel4.addSidePanel(panel3)
+
+    allSources = List(character1, character2, character3, enemy1)
+    allTargets= List(character1, character2, character3, enemy1, panel1, panel2, panel3, panel4, daggerRelm, swordSetzer, wandTerra, focuspot, ether, elixir1, oneShotStaff)
 
     player1 = new Player("player1", unitList = mutable.Set(character1, character2, character3))
     player2 = new Player("player2", unitList = mutable.Set(enemy1))
@@ -163,16 +193,13 @@ object GameController extends IGameController{
     atb.addUnit(character2)
     atb.addUnit(character3)
     atb.addUnit(enemy1)
-    panel1.addSidePanel(panel2)
-    panel1.addSidePanel(panel4)
-    panel2.addSidePanel(panel1)
-    panel2.addSidePanel(panel3)
-    panel3.addSidePanel(panel2)
-    panel3.addSidePanel(panel4)
-    panel4.addSidePanel(panel1)
-    panel4.addSidePanel(panel3)
   }
 
+  /**
+   * Finds a source by its id
+   * @param sourceId The id of the source to find
+   * @return The source of the action
+   */
   private def findSourceByUnitId(sourceId: String): ICharacter={
     for (char <- allSources){
       if (char.id==sourceId){
@@ -182,6 +209,11 @@ object GameController extends IGameController{
     null
   }
 
+  /**
+   * Finds a target by its id
+   * @param targetId The id of the target to find
+   * @return The target of the action
+   */
   private def findTargetByTargetId(targetId: String): Target={
     for (target <- allTargets) {
       if (target.id == targetId) {
@@ -191,6 +223,11 @@ object GameController extends IGameController{
     null
   }
 
+  /**
+   * Finds an action by its id
+   * @param actionId The id of the action to find
+   * @return The action that will be executed
+   */
   private def findActionByActionId(actionId: String): IAction={
     val actions: List[IAction]=List(new Attack("attack"), new Move("move"), new Comet("comet"), new EquipWeapon("equip",mutable.Set()), new ConsumePotion("drink potion", mutable.Set()), new Thunder("thunder"), new Heal("heal"), new Purification("purify"))
     actions(actionId.toInt -1)
