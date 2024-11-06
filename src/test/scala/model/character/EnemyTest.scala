@@ -1,5 +1,7 @@
 package model.character
 
+import model.actions.IAction
+import model.actions.magic.Heal
 import model.character.npc.Enemy
 import munit.FunSuite
 import util.SprayJson.{JsArr, JsObj, given_Conversion_String_JsVal}
@@ -45,5 +47,11 @@ class EnemyTest extends FunSuite {
       "img" -> "ardyn.gif"
     ))
 
+  }
+
+  test("test getActions"){
+    val a: List[IAction]=enemigo.getActions
+    assertEquals(a.isEmpty , false)
+    assertEquals(a contains new Heal("cura"), false) //enemigo no tiene cura como accion disponible
   }
 }

@@ -1,5 +1,6 @@
 package model.character
 
+import model.actions.magic.{Heal, Thunder}
 import model.character.playable.IPlayableCharacter
 import model.character.playable.magic.{BlackMage, IMagicChar, WhiteMage}
 import model.character.playable.physical.{Archer, IPhysChar, Knight, Thief}
@@ -169,6 +170,18 @@ class CharacterTest extends FunSuite {
     ) )
   }
 
-  
+  test("getActions"){
+    assertEquals(zidane.getActions.isEmpty, false)
+    assertEquals(zidane.getActions contains new Heal("cura"), false)
+    assertEquals(steiner.getActions.isEmpty, false)
+    assertEquals(steiner.getActions contains new Heal("cura"), false)
+    assertEquals(serah.getActions.isEmpty, false)
+    assertEquals(serah.getActions contains new Heal("cura"), false)
+    assertEquals(vivi.getActions.isEmpty, false)
+    assertEquals(vivi.getActions contains new Heal("cura"), false)
+    assertEquals(garnet.getActions.isEmpty, false)
+    assertEquals(garnet.getActions contains new Thunder("trueno"), false)
+
+  }
 }
 

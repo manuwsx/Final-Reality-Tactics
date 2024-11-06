@@ -51,7 +51,7 @@ abstract class AbstractCharacter(protected val charId: String, protected val nam
   override def getWeight: Int = weight
 
   override def findActionById(id: String): IAction = {
-    for (a <- actions) {
+    for (a <- getActions) {
       if (a.id == id) {
         return a
       }
