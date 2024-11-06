@@ -35,13 +35,12 @@ class WhiteMage(charId: String, name: String, hp: Int, defense: Int, weight: Int
 
   /**
    *
-   * @return boost value of the next spell
+   * @return boost value of the next spell; true if the next spell is boosted, false if not
    */
   def getBoost: Boolean = boost
 
   /**
    * Sets the boost of the next spell to newBoost
-   *
    * @param newBoost the new value to set
    */
   def setBoost(newBoost: Boolean): Unit = {
@@ -56,5 +55,5 @@ class WhiteMage(charId: String, name: String, hp: Int, defense: Int, weight: Int
     charAction.executeByWhiteMage(this, target)
   }
 
-  
+  override def getActions: List[IAction] = actions
 }

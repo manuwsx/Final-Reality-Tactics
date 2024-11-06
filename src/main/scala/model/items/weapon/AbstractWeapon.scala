@@ -27,9 +27,9 @@ abstract class AbstractWeapon(private val weaponId: String, private val name: St
 
   override def getWeight: Int = weight
 
-  def getOwner: IPlayableCharacter = owner
+  override def getOwner: IPlayableCharacter = owner
 
-  def setOwner(character: IPlayableCharacter): Unit = {
+  override def setOwner(character: IPlayableCharacter): Unit = {
     owner = character
   }
 

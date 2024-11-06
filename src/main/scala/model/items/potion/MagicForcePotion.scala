@@ -14,6 +14,11 @@ import model.exceptions.PotionInventoryException
  */
 class MagicForcePotion(name: String, potId: String) extends AbstractPotion(name, potId){
 
+  /**
+   * Applies the effects of a magical character drinking a magic force potion
+   * @param source the mage that drinks the potion
+   * @param action the action executed
+   */
   private def consumeMagicForcePotionByMage(source: IMagicChar, action: ConsumePotion): Unit = {
     if (!(source.getPotionInventory contains (this))) { //si la pocion que se quiere tomar no esta en el inventario, error
       throw new PotionInventoryException

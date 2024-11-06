@@ -86,6 +86,10 @@ class Panel(private val panelId: String,private val x: Int, private val y: Int) 
 
   override def getSidePanels: mutable.Set[IPanel] = sidePanels
 
+  /**
+   * Applies the effects of a character moving to this panel
+   * @param source the character that moves
+   */
   private def moveToPanel(source: ICharacter): Unit={
     if (!unitInSidePanels(source)) { //si el source no esta en un panel adyacente, salta una excepcion de moverse
       throw new MoveException(this, source)

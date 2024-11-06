@@ -59,6 +59,10 @@ abstract class AbstractCharacter(protected val charId: String, protected val nam
       throw new ActionException
   }
 
+  /**
+   * Applies the effects of a character attacking another character
+   * @param source the source of the action
+   */
   private def attackExecuteByChar(source: ICharacter): Unit={
     if (!this.alive) { //si no esta vivo no se puede atacar
       throw new AliveException(this)

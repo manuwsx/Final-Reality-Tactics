@@ -15,6 +15,7 @@ import model.panel.IPanel
  */
 class Move(name:String) extends NormalAction(name) {
 
+  /** The id of the action*/
   override protected val actionId="2"
 
   override def executeByEnemy(source: Enemy, target: Target): Unit = {

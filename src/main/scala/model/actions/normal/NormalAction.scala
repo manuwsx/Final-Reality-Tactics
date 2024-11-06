@@ -8,7 +8,6 @@ import util.SprayJson.{JsArr, JsObj, given_Conversion_String_JsVal}
 /**
  * Represents an abstract Normal Action
  * @param name the name of the action
- * @param actionId the id of the action
  */
 abstract class NormalAction(name:String) extends AbstractAction(name) with INormalAction {
   

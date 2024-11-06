@@ -8,6 +8,12 @@ trait Source extends GameObject {
   /** The actions that the source can perform. */
   var actions: List[IAction]
 
+  /**
+   * 
+   * @return A list with the actions a source can perform.
+   */
+  def getActions: List[IAction]
+
   /** Finds an action by its id. */
   def findActionById(id: String): IAction
 

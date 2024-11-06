@@ -2,6 +2,9 @@ package model.character.playable.magic
 
 import model.character.playable.IPlayableCharacter
 
+/**
+ * Interface for a magical character
+ */
 trait IMagicChar extends IPlayableCharacter {
 
   /**
@@ -24,13 +27,12 @@ trait IMagicChar extends IPlayableCharacter {
 
   /**
    *
-   * @return boost value of the next spell
+   * @return boost value of the next spell; true if the next spell is boosted, false if not
    */
   def getBoost: Boolean 
 
   /**
    * Sets the boost of the next spell to newBoost
-   *
    * @param newBoost the new value to set
    */
   def setBoost(newBoost: Boolean): Unit

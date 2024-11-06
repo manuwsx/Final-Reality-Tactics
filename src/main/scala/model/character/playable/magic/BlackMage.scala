@@ -35,7 +35,7 @@ class BlackMage(charId: String, name: String, hp: Int, defense: Int, weight: Int
 
   /**
    *
-   * @return boost value of the next spell
+   * @return boost value of the next spell; true if the next spell is boosted, false if not
    */
   def getBoost: Boolean= boost
 
@@ -54,5 +54,7 @@ class BlackMage(charId: String, name: String, hp: Int, defense: Int, weight: Int
     val charAction: IAction = findActionById(action.id)
     charAction.executeByBlackMage(this, target)
   }
+
+  override def getActions: List[IAction] = actions
   
 }

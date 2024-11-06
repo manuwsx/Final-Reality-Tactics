@@ -32,4 +32,6 @@ class Archer(charId: String, name: String, hp: Int, defense: Int, weight: Int, w
     charAction.executeByArcher(this, target)
   }
 
+  override def getActions: List[IAction] = actions
+
 }

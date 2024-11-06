@@ -1,10 +1,16 @@
 package controller
 
-import api.{GameApi, IGameController}
+import api.{GameApi, IGameController, Target}
+import model.actions.IAction
+import model.actions.item.{ConsumePotion, EquipWeapon}
+import model.actions.magic.{Comet, Heal, Purification, Thunder}
+import model.actions.normal.{Attack, Move}
+import model.character.ICharacter
 import model.character.npc.{Enemy, INpc}
 import model.character.playable.IPlayableCharacter
 import model.character.playable.magic.{BlackMage, WhiteMage}
 import model.character.playable.physical.{Knight, Thief}
+import model.exceptions.{ActionException, AliveException, AttackException, EquipWeaponException, HealException, HpException, ManaException, MoveException, PotionException, PotionInventoryException, PurificationException, SpellException, TargetException, WeaponInventoryException}
 import model.items.weapon.magic.{Staff, Wand}
 import model.items.weapon.physical.{Dagger, Sword}
 import model.items.weapon.IWeapon
@@ -15,6 +21,7 @@ import spray.json.JsValue
 import util.Json.{*, given}
 
 import scala.collection.mutable
+import scala.collection.mutable.ArrayBuffer
 
 object GameController extends IGameController{
 
@@ -32,6 +39,8 @@ object GameController extends IGameController{
   character2= new Knight("c2", "Setzer", 150, 10, 30, Some(swordSetzer), mutable.Set(swordSetzer),mutable.Set())
   character3= new BlackMage("c3", "Terra", 200, 20, 20,20, Some(wandTerra), mutable.Set(wandTerra),mutable.Set())
   enemy1 = new Enemy("enemy1", "Nohrabbit", 300, 50, 10, 30)
+
+
   daggerRelm.setOwner(character1)
   swordSetzer.setOwner(character2)
   wandTerra.setOwner(character3)
@@ -45,15 +54,17 @@ object GameController extends IGameController{
   panel4.addUnit(character3)
   panel3.addUnit(enemy1)
 
-  val player1: IPlayer= new Player("player1",unitList= mutable.Set(character1, character2, character3))
-  val player2: IPlayer= new Player("player2", unitList = mutable.Set(enemy1))
+  var allSources: ArrayBuffer[ICharacter] = ArrayBuffer(character1, character2, character3, enemy1)
+  var allTargets: ArrayBuffer[Target] = ArrayBuffer(character1, character2, character3, enemy1, panel1, panel2, panel3, panel4, daggerRelm, swordSetzer, wandTerra)
 
-  val atb: ITurnScheduler= new TurnScheduler
+  var player1: IPlayer= new Player("player1",unitList= mutable.Set(character1, character2, character3))
+  var player2: IPlayer= new Player("player2", unitList = mutable.Set(enemy1))
+
+  var atb: ITurnScheduler= new TurnScheduler
   atb.addUnit(character1)
   atb.addUnit(character2)
   atb.addUnit(character3)
   atb.addUnit(enemy1)
-  atb.increaseAll(30.0)
 
 
   override def getPlayers: JsValue = JsArr(player1.toJson, player2.toJson)
@@ -61,21 +72,113 @@ object GameController extends IGameController{
   override def getGamePanels: JsValue = JsArr(panel1.toJson,panel2.toJson,panel3.toJson, panel4.toJson)
 
   override def getCurrentGameUnitId: String = {
-    atb.nextUnit.get.id
+    if (atb.nextUnit.isDefined) {
+      atb.nextUnit.get.id
+    }else{
+      decideNextGameUnitId
+    }
   }
 
-  override def decideNextGameUnitId: String = ???
+  override def decideNextGameUnitId: String = {
+    var a: Option[ICharacter] = atb.nextUnit //a es el posible siguiente personaje a actuar
+    while (a.isEmpty){ //si no hay ningun posible personaje a actuar aumentamos la barra de accion de todos los personajes hasta que uno pueda actuar
+      atb.increaseAll(10.0)
+      a=atb.nextUnit
+    }
+    a.get.id //luego sacamos el id del proximo personaje a actuar
+  }
 
-  override def doAction(actionId: String, sourceId: String, targetId: String): String = ???
+  override def doAction(actionId: String, sourceId: String, targetId: String): String = {
+    try{
+      val source: ICharacter= findSourceByUnitId(sourceId)
+      val target: Target= findTargetByTargetId(targetId)
+      val action: IAction= findActionByActionId(actionId)
+      source.doAction(action, target)
+      atb.resetActionBar(source)
+      "accion hecha"
+    }
+    catch{
+      case e: ActionException=> "no se puede ejecutar esa accion"
+      case e: AliveException => "no se puede ejecutar esa accion"
+      case e: AttackException => "no se puede ejecutar esa accion"
+      case e: EquipWeaponException => "no se puede ejecutar esa accion"
+      case e: HealException => "no se puede ejecutar esa accion"
+      case e: HpException => "no se puede ejecutar esa accion"
+      case e: ManaException => "no se puede ejecutar esa accion"
+      case e: MoveException => "no se puede ejecutar esa accion"
+      case e: PotionException => "no se puede ejecutar esa accion"
+      case e: PotionInventoryException => "no se puede ejecutar esa accion"
+      case e: PurificationException => "no se puede ejecutar esa accion"
+      case e: SpellException => "no se puede ejecutar esa accion"
+      case e: TargetException => "no se puede ejecutar esa accion"
+      case e: WeaponInventoryException => "no se puede ejecutar esa accion"
+    }
+  }
 
-  override def findActionsByGameUnitId(id: String): Option[JsValue] = ???
+  override def findActionsByGameUnitId(id: String): Option[JsValue] ={
+    for (char <- allSources){
+      if (id==char.id){
+        return Some(JsArr(char.getActions.map(_.toJson)))
+      }
+    }
+    None
+  }
 
-  override def reset(): Unit = ???
+  override def reset(): Unit ={
+    character1 = new Thief("c1", "Relm", 100, 30, 20, Some(daggerRelm), mutable.Set(daggerRelm), mutable.Set())
+    character2 = new Knight("c2", "Setzer", 150, 10, 30, Some(swordSetzer), mutable.Set(swordSetzer), mutable.Set())
+    character3 = new BlackMage("c3", "Terra", 200, 20, 20, 20, Some(wandTerra), mutable.Set(wandTerra), mutable.Set())
+    enemy1 = new Enemy("enemy1", "Nohrabbit", 300, 50, 10, 30)
+    daggerRelm.setOwner(character1)
+    swordSetzer.setOwner(character2)
+    wandTerra.setOwner(character3)
+
+    panel1= new Panel("p1", 1, 1)
+    panel1.addUnit(character1)
+    panel2= new Panel("p2", 2, 1)
+    panel2.addUnit(character2)
+    panel3= new Panel("p3", 2, 2)
+    panel4= new Panel("p4", 1, 2)
+    panel4.addUnit(character3)
+    panel3.addUnit(enemy1)
+
+    player1 = new Player("player1", unitList = mutable.Set(character1, character2, character3))
+    player2 = new Player("player2", unitList = mutable.Set(enemy1))
+
+    atb = new TurnScheduler
+    atb.addUnit(character1)
+    atb.addUnit(character2)
+    atb.addUnit(character3)
+    atb.addUnit(enemy1)
+  }
 
   def main(args: Array[String]): Unit = {
 
     GameApi.run(args)
 
+  }
+
+  private def findSourceByUnitId(sourceId: String): ICharacter={
+    for (char <- allSources){
+      if (char.id==sourceId){
+        return char
+      }
+    }
+    null
+  }
+
+  private def findTargetByTargetId(targetId: String): Target={
+    for (target <- allTargets) {
+      if (target.id == targetId) {
+        return target
+      }
+    }
+    null
+  }
+
+  private def findActionByActionId(actionId: String): IAction={
+    val actions: List[IAction]=List(new Attack("attack"), new Move("move"), new Comet("comet"), new EquipWeapon("equip",mutable.Set()), new ConsumePotion("drink potion", mutable.Set()), new Thunder("thunder"), new Heal("heal"), new Purification("purify"))
+    actions(actionId.toInt -1)
   }
 
 }

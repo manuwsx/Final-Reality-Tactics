@@ -33,4 +33,6 @@ class Thief(charId: String, name: String, hp: Int, defense: Int, weight: Int, we
     charAction.executeByThief(this, target)
   }
   
+  override def getActions: List[IAction] = actions
+  
 }

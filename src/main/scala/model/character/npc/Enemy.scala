@@ -97,4 +97,5 @@ class Enemy(charId: String, name: String, hp: Int,private val atk: Int, defense:
   //un enemigo no puede atacar a otro enemigo
   override def attackExecuteByEnemy(source: Enemy): Unit = throw new TargetException
 
+  override def getActions: List[IAction] = actions
 }

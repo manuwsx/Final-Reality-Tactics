@@ -20,7 +20,7 @@ import scala.collection.mutable
  * @param weight the weight of the Knight
  * @param weaponSlot The weapon the Knight has equipped
  * @param weaponInventory The weapons a character has
- * @param potionInventory The potions a character hast
+ * @param potionInventory The potions a character has
  */
 class Knight(charId: String, name: String, hp: Int, defense: Int, weight: Int, weaponSlot: Option[IWeapon], weaponInventory: mutable.Set[IWeapon], potionInventory: mutable.Set[IPotion] ) extends PhysPlayableChar (charId, name, hp, defense, weight, weaponSlot, weaponInventory, potionInventory){
 
@@ -31,5 +31,7 @@ class Knight(charId: String, name: String, hp: Int, defense: Int, weight: Int, w
     val charAction: IAction = findActionById(action.id)
     charAction.executeByKnight(this, target)
   }
-  
+
+  override def getActions: List[IAction] = actions  
 }
+

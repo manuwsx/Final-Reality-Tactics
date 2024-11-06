@@ -30,6 +30,11 @@ abstract class AbstractPotion(private val name: String, private val potId: Strin
     )
   }
 
+  /**
+   * Applies the effects of a playable character drinking a healing potion
+   * @param source the playable character that drinks the potion
+   * @param action the action that is executed
+   */
   protected def consumeHealingPotion(source: IPlayableCharacter, action: ConsumePotion): Unit={
     if (!(source.getPotionInventory contains (this))){ //si la pocion que se quiere tomar no esta en el inventario, error
       throw new PotionInventoryException
@@ -44,6 +49,11 @@ abstract class AbstractPotion(private val name: String, private val potId: Strin
     action.getPotions -= this //se consume la pocion y se saca de la lista de pociones de la accion del personaje
   }
 
+  /**
+   * Applies the effects of a playable character drinking a strength potion
+   * @param source the playable character that drinks the potion
+   * @param action the action that is executed
+   */
   protected def consumeStrengthPotion(source: IPlayableCharacter, action: ConsumePotion): Unit={
     if (!(source.getPotionInventory contains (this))) { //si la pocion que se quiere tomar no esta en el inventario, error
       throw new PotionInventoryException
@@ -54,6 +64,11 @@ abstract class AbstractPotion(private val name: String, private val potId: Strin
     action.getPotions -= this //se consume la pocion y se saca de la lista de pociones de la accion del personaje
   }
 
+  /**
+   * Applies the effects of a magical character drinking a mana potion
+   * @param source the playable character that drinks the potion
+   * @param action the action that is executed
+   */
   protected def consumeManaPotion(source: IMagicChar, action: ConsumePotion): Unit={
     if (!(source.getPotionInventory contains (this))) { //si la pocion que se quiere tomar no esta en el inventario, error
       throw new PotionInventoryException
