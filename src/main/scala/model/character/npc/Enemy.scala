@@ -25,6 +25,8 @@ class Enemy(charId: String, name: String, hp: Int,private val atk: Int, defense:
   //enemigo solo puede moverse y atacar
   var actions: List[IAction] = List(new Move("moverse"), new Attack("atacar"))
 
+  override def getMaxHp: Int = hp
+
 
   override def getAtk: Int= atk
 
@@ -33,10 +35,10 @@ class Enemy(charId: String, name: String, hp: Int,private val atk: Int, defense:
       "id" -> charId,
       "attributes" -> JsArr(
         JsObj("name" -> "name", "value" -> name),
-        JsObj("name" -> "hp", "value" -> hp.toString),
-        JsObj("name" -> "atk", "value" -> atk.toString),
-        JsObj("name" -> "def", "value" -> defense.toString),
-        JsObj("name" -> "weight", "value" -> weight.toString)
+        JsObj("name" -> "hp", "value" -> getHp.toString.concat("/").concat(getMaxHp.toString)),
+        JsObj("name" -> "atk", "value" -> this.getAtk.toString),
+        JsObj("name" -> "def", "value" -> this.getDefense.toString),
+        JsObj("name" -> "weight", "value" -> this.getWeight.toString)
       ),
       "img" -> (name+".gif")
     )

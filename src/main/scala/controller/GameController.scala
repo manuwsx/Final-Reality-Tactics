@@ -37,7 +37,7 @@ object GameController extends IGameController{
 
   character1= new Thief("c1", "Relm", 100, 30, 20, Some(daggerRelm), mutable.Set(daggerRelm), mutable.Set())
   character2= new Knight("c2", "Setzer", 150, 10, 30, Some(swordSetzer), mutable.Set(swordSetzer),mutable.Set())
-  character3= new BlackMage("c3", "Terra", 200, 20, 20,20, Some(wandTerra), mutable.Set(wandTerra),mutable.Set())
+  character3= new BlackMage("c3", "Terra", 200, 20, 20,200, Some(wandTerra), mutable.Set(wandTerra),mutable.Set())
   enemy1 = new Enemy("enemy1", "Nohrabbit", 300, 50, 10, 30)
 
 
@@ -53,9 +53,17 @@ object GameController extends IGameController{
   var panel4: IPanel= new Panel("p4", 1,2)
   panel4.addUnit(character3)
   panel3.addUnit(enemy1)
+  panel1.addSidePanel(panel2)
+  panel1.addSidePanel(panel4)
+  panel2.addSidePanel(panel1)
+  panel2.addSidePanel(panel3)
+  panel3.addSidePanel(panel2)
+  panel3.addSidePanel(panel4)
+  panel4.addSidePanel(panel1)
+  panel4.addSidePanel(panel3)
 
-  var allSources: ArrayBuffer[ICharacter] = ArrayBuffer(character1, character2, character3, enemy1)
-  var allTargets: ArrayBuffer[Target] = ArrayBuffer(character1, character2, character3, enemy1, panel1, panel2, panel3, panel4, daggerRelm, swordSetzer, wandTerra)
+  var allSources: List[ICharacter] = List(character1, character2, character3, enemy1)
+  var allTargets: List[Target] = List(character1, character2, character3, enemy1, panel1, panel2, panel3, panel4, daggerRelm, swordSetzer, wandTerra)
 
   var player1: IPlayer= new Player("player1",unitList= mutable.Set(character1, character2, character3))
   var player2: IPlayer= new Player("player2", unitList = mutable.Set(enemy1))
@@ -95,30 +103,35 @@ object GameController extends IGameController{
       val action: IAction= findActionByActionId(actionId)
       source.doAction(action, target)
       atb.resetActionBar(source)
-      "accion hecha"
+      "Accion hecha"
     }
     catch{
-      case e: ActionException=> "no se puede ejecutar esa accion"
-      case e: AliveException => "no se puede ejecutar esa accion"
-      case e: AttackException => "no se puede ejecutar esa accion"
-      case e: EquipWeaponException => "no se puede ejecutar esa accion"
-      case e: HealException => "no se puede ejecutar esa accion"
-      case e: HpException => "no se puede ejecutar esa accion"
-      case e: ManaException => "no se puede ejecutar esa accion"
-      case e: MoveException => "no se puede ejecutar esa accion"
-      case e: PotionException => "no se puede ejecutar esa accion"
-      case e: PotionInventoryException => "no se puede ejecutar esa accion"
-      case e: PurificationException => "no se puede ejecutar esa accion"
-      case e: SpellException => "no se puede ejecutar esa accion"
-      case e: TargetException => "no se puede ejecutar esa accion"
-      case e: WeaponInventoryException => "no se puede ejecutar esa accion"
+
+      case e: ActionException=> "El personaje no puede ejecutar esa accion"
+      case e: AliveException => "El objetivo ya esta muerto y no puede recibir la accion"
+      case e: AttackException => "El personaje no tiene arma equipada para atacar"
+      case e: EquipWeaponException => "El personaje no puede equiparse esa arma"
+      case e: HealException => "El personaje no puede curar a enemigo"
+      case e: HpException => {
+        val source: ICharacter= findSourceByUnitId(sourceId)
+        atb.removeUnit(source)
+        "El personaje ya esta muerto y no puede seguir actuando"}
+
+      case e: ManaException => "El personaje no tiene suficiente mp"
+      case e: MoveException => "El personaje no se puede mover a un panel no adyacente"
+      case e: PotionException => "El personaje no puede tomar esa pocion"
+      case e: PotionInventoryException => "El personaje no tiene esa pocion en su inventario"
+      case e: PurificationException => "El personaje no puede purificar aliados"
+      case e: SpellException => "El personaje no tiene una arma magica equipada para usar hechizos"
+      case e: TargetException => "El personaje no puede realizar la accion sobre ese objetivo"
+      case e: WeaponInventoryException => "El personaje no tiene esa arma en su inventario"
     }
   }
 
   override def findActionsByGameUnitId(id: String): Option[JsValue] ={
     for (char <- allSources){
       if (id==char.id){
-        return Some(JsArr(char.getActions.map(_.toJson)))
+        return Some(JsObj("actions"->JsArr(char.getActions.map(_.toJson))))
       }
     }
     None
@@ -127,7 +140,7 @@ object GameController extends IGameController{
   override def reset(): Unit ={
     character1 = new Thief("c1", "Relm", 100, 30, 20, Some(daggerRelm), mutable.Set(daggerRelm), mutable.Set())
     character2 = new Knight("c2", "Setzer", 150, 10, 30, Some(swordSetzer), mutable.Set(swordSetzer), mutable.Set())
-    character3 = new BlackMage("c3", "Terra", 200, 20, 20, 20, Some(wandTerra), mutable.Set(wandTerra), mutable.Set())
+    character3 = new BlackMage("c3", "Terra", 200, 20, 20, 200, Some(wandTerra), mutable.Set(wandTerra), mutable.Set())
     enemy1 = new Enemy("enemy1", "Nohrabbit", 300, 50, 10, 30)
     daggerRelm.setOwner(character1)
     swordSetzer.setOwner(character2)
@@ -150,12 +163,14 @@ object GameController extends IGameController{
     atb.addUnit(character2)
     atb.addUnit(character3)
     atb.addUnit(enemy1)
-  }
-
-  def main(args: Array[String]): Unit = {
-
-    GameApi.run(args)
-
+    panel1.addSidePanel(panel2)
+    panel1.addSidePanel(panel4)
+    panel2.addSidePanel(panel1)
+    panel2.addSidePanel(panel3)
+    panel3.addSidePanel(panel2)
+    panel3.addSidePanel(panel4)
+    panel4.addSidePanel(panel1)
+    panel4.addSidePanel(panel3)
   }
 
   private def findSourceByUnitId(sourceId: String): ICharacter={
@@ -179,6 +194,12 @@ object GameController extends IGameController{
   private def findActionByActionId(actionId: String): IAction={
     val actions: List[IAction]=List(new Attack("attack"), new Move("move"), new Comet("comet"), new EquipWeapon("equip",mutable.Set()), new ConsumePotion("drink potion", mutable.Set()), new Thunder("thunder"), new Heal("heal"), new Purification("purify"))
     actions(actionId.toInt -1)
+  }
+
+  def main(args: Array[String]): Unit = {
+
+    GameApi.run(args)
+
   }
 
 }

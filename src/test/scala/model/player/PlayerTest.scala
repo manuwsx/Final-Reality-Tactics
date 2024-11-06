@@ -49,7 +49,7 @@ class PlayerTest extends FunSuite{
         "id" -> "char1",
         "attributes" -> JsArr(
           JsObj("name" -> "name", "value" -> "relm"),
-          JsObj("name" -> "hp", "value" -> "100"),
+          JsObj("name" -> "hp", "value" -> "100/100"),
           JsObj("name" -> "atk", "value" -> "0"),
           JsObj("name" -> "def", "value" -> "30"),
 

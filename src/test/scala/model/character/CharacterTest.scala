@@ -136,7 +136,7 @@ class CharacterTest extends FunSuite {
       "id" -> "archer",
       "attributes" -> JsArr(
         JsObj("name" -> "name", "value" -> "serah"),
-        JsObj("name" -> "hp", "value" -> "300"),
+        JsObj("name" -> "hp", "value" -> "300/300"),
         JsObj("name" -> "atk", "value" -> "30"),
         JsObj("name" -> "def", "value" -> "30")
         
@@ -148,10 +148,10 @@ class CharacterTest extends FunSuite {
       "id" -> "whiteMage",
       "attributes" -> JsArr(
         JsObj("name" -> "name", "value" -> "garnet"),
-        JsObj("name" -> "hp", "value" -> "150" ),
+        JsObj("name" -> "hp", "value" -> "150/150" ),
         JsObj("name" -> "atk", "value" -> "10"),
         JsObj("name" -> "def", "value" -> "10"),
-        JsObj("name" -> "mp", "value" -> "500")
+        JsObj("name" -> "mp", "value" -> "500/500")
       ),
       "img" -> "garnet.gif"
     ) )
@@ -160,10 +160,10 @@ class CharacterTest extends FunSuite {
       "id" -> "aqua",
       "attributes" -> JsArr(
         JsObj("name" -> "name", "value" -> "aqua"),
-        JsObj("name" -> "hp", "value" -> "150" ),
+        JsObj("name" -> "hp", "value" -> "150/150" ),
         JsObj("name" -> "atk", "value" -> "0"),
         JsObj("name" -> "def", "value" -> "10"),
-        JsObj("name" -> "mp", "value" -> "500")
+        JsObj("name" -> "mp", "value" -> "500/500")
       ),
       "img" -> "aqua.gif"
     ) )

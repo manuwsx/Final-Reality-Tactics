@@ -46,10 +46,10 @@ abstract class MagicPlayableChar(charId: String, name: String, hp: Int, defense:
         "id" -> charId,
         "attributes" -> JsArr(
           JsObj("name" -> "name", "value" -> name),
-          JsObj("name" -> "hp", "value" -> hp.toString),
-          JsObj("name" -> "atk", "value" -> weaponSlot.get.getAtk.toString),
-          JsObj("name" -> "def", "value" -> defense.toString),
-          JsObj("name" -> "mp", "value" -> mp.toString)
+          JsObj("name" -> "hp", "value" -> getHp.toString.concat("/").concat(getMaxHp.toString)),
+          JsObj("name" -> "atk", "value" -> getWeaponSlot.get.getAtk.toString),
+          JsObj("name" -> "def", "value" -> getDefense.toString),
+          JsObj("name" -> "mp", "value" -> getMp.toString.concat("/").concat(getMaxMp.toString))
         ),
         "img" -> (name + ".gif")
       )
@@ -58,10 +58,10 @@ abstract class MagicPlayableChar(charId: String, name: String, hp: Int, defense:
         "id" -> charId,
         "attributes" -> JsArr(
           JsObj("name" -> "name", "value" -> name),
-          JsObj("name" -> "hp", "value" -> hp.toString),
+          JsObj("name" -> "hp", "value" -> getHp.toString.concat("/").concat(getMaxHp.toString)),
           JsObj("name" -> "atk", "value" -> "0"),
-          JsObj("name" -> "def", "value" -> defense.toString),
-          JsObj("name" -> "mp", "value" -> mp.toString)
+          JsObj("name" -> "def", "value" -> getDefense.toString),
+          JsObj("name" -> "mp", "value" -> getMp.toString.concat("/").concat(getMaxMp.toString))
         ),
         "img" -> (name + ".gif")
       )

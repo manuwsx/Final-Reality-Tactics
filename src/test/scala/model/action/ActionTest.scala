@@ -72,7 +72,7 @@ class ActionTest extends FunSuite {
   test("toJson de actions con utilizables"){
     assertEquals(equiparArma.toJson, JsObj(
       "id" -> "4",
-      "action" -> "category→EquipWeapon",
+      "action" -> "Item→EquipWeapon",
       "targets" -> JsArr(JsObj(
         "id" -> "dagger",
         "name" -> "orichalcon"
@@ -80,7 +80,7 @@ class ActionTest extends FunSuite {
     ) )
     assertEquals(tomarPocion.toJson, JsObj(
       "id" -> "5",
-      "action" -> "category→DrinkPotion",
+      "action" -> "Item→DrinkPotion",
       "targets" -> JsArr(JsObj(
         "id" -> "potion",
         "name" -> "elixir"

@@ -19,7 +19,7 @@ class EquipWeapon(name: String, private val weapons: mutable.Set[IWeapon]) exten
   
   override def toJson: JsObject = JsObj(
     "id" -> actionId,
-    "action" -> "category→EquipWeapon",
+    "action" -> "Item→EquipWeapon",
     "targets" -> JsArr(weapons.map(_.toJson))
   )
 

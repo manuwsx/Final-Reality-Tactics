@@ -12,4 +12,10 @@ trait INpc extends ICharacter{
    * @return The attack from the npc
    */
   def getAtk: Int
+
+  /**
+   * 
+   * @return the max hp of an enemy
+   */
+  def getMaxHp: Int
 }

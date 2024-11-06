@@ -19,7 +19,7 @@ class ConsumePotion(name: String, private val potions: mutable.Set[IPotion]) ext
 
   override def toJson: JsObject = JsObj(
     "id" -> actionId,
-    "action" -> "category→DrinkPotion",
+    "action" -> "Item→DrinkPotion",
     "targets" -> JsArr(potions.map(_.toJson))
   )
 
