@@ -46,7 +46,6 @@ class AttackTest extends FunSuite {
     ultimaWeapon = new Sword("sword", "UltimaWeapon", 100, 40, steiner)
     orichalcon = new Dagger("dagger", "orichalcon", 200, 20, zidane)
     moguri = new Bow("bow", "moguri", 30, 20, serah)
-
     vivi = new BlackMage("blackMage", "vivi", 200, 10, 20, 500, None, mutable.Set(wandVivi), mutable.Set())
     garnet = new WhiteMage("whiteMage", "garnet", 150, 10, 20, 500, None, mutable.Set(staffGarnet), mutable.Set())
     steiner = new Knight("knight", "steiner", 400, 70, 50, None, mutable.Set(ultimaWeapon), mutable.Set())

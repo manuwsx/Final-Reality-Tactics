@@ -118,7 +118,13 @@ object GameController extends IGameController{
       val action: IAction= findActionByActionId(actionId)
       source.doAction(action, target)
       atb.resetActionBar(source)
-      "Accion hecha"
+      if (player1.getStatus){
+        return "accion hecha y jugador 1 derrotado"
+      }
+      if (player2.getStatus){
+        return "accion hecha y jugador 2 derrotado"
+      }
+      "accion hecha"
     }
     catch{
 
