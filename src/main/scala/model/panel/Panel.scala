@@ -139,6 +139,9 @@ class Panel(private val panelId: String,private val x: Int, private val y: Int) 
       } else { //sino
         unit.setHp(unit.getHp - spellDamage) //nuevo hp es igual al antiguo menos el daño del hechizo
       }
+      if (!unit.alive) { //si se muere la unidad despues del cometa, que le notifique a sus observers
+        unit.notifyObservers()
+      }
     }
     source.setMp(source.getMp-50) //el source usa 50 de mp
     source.setBoost(false) //se le quita el boost de daño si tenia

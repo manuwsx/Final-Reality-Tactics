@@ -36,8 +36,12 @@ class Player(private val playerId: String, private var status: Boolean= false, p
 
   override def update(subject: ICharacter): Unit = {
     unitList -= subject
+    this.defeatCheck()
   }
-  
+
+  /**
+   * Checks if a player is defeated and changes it's status to defeated (true)
+   */
   private def defeatCheck(): Unit={
     if (unitList.isEmpty){
       this.setStatus(true)

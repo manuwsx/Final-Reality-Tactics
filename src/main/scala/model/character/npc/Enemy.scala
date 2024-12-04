@@ -72,6 +72,9 @@ class Enemy(charId: String, name: String, hp: Int,private val atk: Int, defense:
     }
     source.setMp(source.getMp-20) //se le quita 20 mp al source
     source.setBoost(false) //se le quita el boost si lo tenia
+    if (!this.alive) { //si el trueno mata al enemigo que notifique a sus observers
+      this.notifyObservers()
+    }
   }
 
   override def purificationExecuteByWhiteMage(source: WhiteMage): Unit = {
@@ -91,6 +94,10 @@ class Enemy(charId: String, name: String, hp: Int,private val atk: Int, defense:
       this.setHp(this.getHp- spellDamage) //nuevo hp es igual al antiguo menos el daño del hechizo
     }
     source.setMp(source.getMp-25) //el hechizo cuesta 25 de mana
+    source.setBoost(false) //se le quita el boost si lo tenia
+    if (!this.alive) { //si la purificacion mata al enemigo que notifique a sus observers
+      this.notifyObservers()
+    }
   }
 
   //un enemigo no puede ser curado

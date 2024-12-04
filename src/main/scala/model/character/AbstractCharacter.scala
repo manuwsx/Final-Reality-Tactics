@@ -37,7 +37,7 @@ abstract class AbstractCharacter(protected val charId: String, protected val nam
     if (newHp>=0){
       hp=newHp
     }else{
-      hp=hp
+      hp=0
     }
   }
 
@@ -71,6 +71,9 @@ abstract class AbstractCharacter(protected val charId: String, protected val nam
       throw new AliveException(this)
     }
     this.setHp(this.getHp - (source.getAtk - this.getDefense)) //nuevo hp es el antiguo - el daño (atk source - def target)
+    if (!this.alive) { //si se muere luego de ser atacado, que le notifique a sus observers
+      this.notifyObservers()
+    }
   }
 
   //double dispatch de ataques

@@ -68,7 +68,7 @@ class CharacterTest extends FunSuite {
     assertEquals(steiner.getHp, 150) //steiner tiene ahora 150 de hp
     assertEquals(vivi.getHp,200) //vivi tiene 200 de hp
     vivi.setHp(-220)
-    assertEquals(vivi.getHp, 200) //vivi sigue teniendo 200 de hp pq se le intenta settear a hp negativo
+    assertEquals(vivi.getHp, 0) //vivi ahora tiene 0 de hp porque le hicieron mas daño que la vida que tiene
     assertEquals(steiner.getName, "steiner")
     assertEquals(vivi.getName, "vivi") //vivi se llama vivi
     assertEquals(garnet.getDefense,10)
