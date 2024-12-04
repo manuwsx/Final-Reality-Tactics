@@ -20,18 +20,22 @@ class EquipWeaponTest extends FunSuite {
   var ultimaWeapon: IPhysicalWeapon = _
   var orichalcon: IPhysicalWeapon = _
   var bowZidane:IPhysicalWeapon=_
+  var staffZidane: IMagicWeapon = _
+  var wandZidane: IMagicWeapon = _
 
   //vivi armas
   var daggerVivi: IPhysicalWeapon=_
   var wandVivi: IMagicWeapon = _
   var staffVivi: IMagicWeapon = _
   var swordVivi:IPhysicalWeapon=_
+  var bowVivi: IPhysicalWeapon=_
 
   //garnet armas
   var bowGarnet: IPhysicalWeapon=_
   var wandGarnet: IMagicWeapon = _
   var staffGarnet: IMagicWeapon = _
   var daggerGarnet: IPhysicalWeapon=_
+  var swordGarnet: IPhysicalWeapon=_
 
 
   //steiner armas
@@ -39,12 +43,14 @@ class EquipWeaponTest extends FunSuite {
   var daggerSteiner: IPhysicalWeapon=_
   var bowSteiner: IPhysicalWeapon=_
   var wandSteiner: IMagicWeapon=_
+  var staffSteiner: IMagicWeapon=_
 
   //serah armas
   var moguri: IPhysicalWeapon = _
   var swordSerah: IPhysicalWeapon=_
   var wandSerah: IMagicWeapon=_
   var daggerSerah: IPhysicalWeapon=_
+  var staffSerah: IMagicWeapon = _
 
   //personajes
   var vivi: IPlayableCharacter = _
@@ -73,30 +79,37 @@ class EquipWeaponTest extends FunSuite {
     ultimaWeapon = new Sword("sword", "UltimaWeapon", 100, 40, zidane)
     orichalcon = new Dagger("dagger", "orichalcon", 200, 20, zidane)
     bowZidane= new Bow("bowZidane", "bowZidane", 30, 20, zidane)
+    staffZidane= new Staff("staffVivi", "staffVivi", 10, 20, 30, zidane)
+    wandZidane= new Wand("wandVivi", "wandVivi", 15, 20, 50, zidane)
 
     //vivi armas
     wandVivi = new Wand("wandVivi", "wandVivi", 15, 20, 50, vivi)
     daggerVivi= new Dagger("daggerVivi", "daggerVivi", 200, 20, vivi)
     staffVivi = new Staff("staffVivi", "staffVivi", 10, 20, 30, vivi)
     swordVivi= new Sword("swordVivi", "swordVivi", 100, 40, vivi)
+    bowVivi= new Bow("bowSteiner", "bowSteiner", 30, 20, vivi)
 
     //steiner armas
     daggerSteiner= new Dagger("daggerSteiner", "daggerSteiner", 200, 20, steiner)
     swordSteiner= new Sword("swordSteiner", "swordSteiner", 100, 40, steiner)
     bowSteiner= new Bow("bowSteiner", "bowSteiner", 30, 20, steiner)
     wandSteiner= new Wand("wandSteiner", "wandSteiner", 15, 20, 50, steiner)
+    staffSteiner= new Staff("staffVivi", "staffVivi", 10, 20, 30, steiner)
 
     //garnet armas
     staffGarnet = new Staff("staffGarnet", "staffGarnet", 10, 20, 30, garnet)
     wandGarnet = new Wand("wandGarnet", "wandGarnet", 15, 20, 50, garnet)
     bowGarnet= new Bow("bowGarnet", "bowGarnet", 30, 20, garnet)
     daggerGarnet=new Dagger("daggerGarnet", "daggerGarnet", 200, 20, garnet)
+    swordGarnet= new Sword("swordSerah", "swordSerah", 100, 40, garnet)
+
 
     //serah armas
     swordSerah= new Sword("swordSerah", "swordSerah", 100, 40, serah)
     wandSerah= new Wand("wandSerah", "wandSerah", 15, 20, 50, serah)
     moguri= new Bow("bow", "moguri", 30, 20, serah)
     daggerSerah= new Dagger("daggerSerah", "daggerSerah", 200, 20, serah)
+    staffSerah= new Staff("staffSerah", "staffSerah", 10, 20, 30, serah)
 
     //
     elixir1= new HealingPotion("elixir", "elixir1")
@@ -106,11 +119,11 @@ class EquipWeaponTest extends FunSuite {
     elixir5= new HealingPotion("elixir", "elixir5")
 
     //personajes
-    zidane= new Thief("thief", "zidane", 200, 30, 50, None, mutable.Set(orichalcon, ultimaWeapon), mutable.Set(elixir1))
-    vivi= new BlackMage("blackMage", "vivi", 200, 10, 20, 500, None, mutable.Set(wandVivi, staffVivi, daggerVivi), mutable.Set(elixir2))
-    garnet = new WhiteMage("whiteMage", "garnet", 150, 10, 20, 500, None, mutable.Set(staffGarnet, bowGarnet, wandGarnet),mutable.Set(elixir3))
-    steiner = new Knight("knight", "steiner", 400, 70, 50, None, mutable.Set(swordSteiner,daggerSteiner,bowSteiner), mutable.Set(elixir4))
-    serah = new Archer("archer", "serah", 300, 30, 50, None, mutable.Set(moguri, wandSerah, swordSerah),mutable.Set(elixir5))
+    zidane= new Thief("thief", "zidane", 200, 30, 50, None, mutable.Set(orichalcon, ultimaWeapon, bowZidane, staffZidane, wandZidane), mutable.Set(elixir1))
+    vivi= new BlackMage("blackMage", "vivi", 200, 10, 20, 500, None, mutable.Set(wandVivi, staffVivi, daggerVivi, bowVivi, swordVivi), mutable.Set(elixir2))
+    garnet = new WhiteMage("whiteMage", "garnet", 150, 10, 20, 500, None, mutable.Set(staffGarnet, bowGarnet, wandGarnet, swordGarnet, daggerGarnet),mutable.Set(elixir3))
+    steiner = new Knight("knight", "steiner", 400, 70, 50, None, mutable.Set(swordSteiner,daggerSteiner,bowSteiner, wandSteiner, staffSteiner), mutable.Set(elixir4))
+    serah = new Archer("archer", "serah", 300, 30, 50, None, mutable.Set(moguri, wandSerah, swordSerah, staffSerah, daggerSerah),mutable.Set(elixir5))
 
 
     equiparArma= new EquipWeapon("equipar", mutable.Set())
@@ -119,7 +132,7 @@ class EquipWeaponTest extends FunSuite {
     panel=new Panel("panel1", 1,1)
   }
 
-  test("un ladron se puede equipar espada y daga"){
+  test("un ladron se puede equipar espada y daga; y no arco, staff o wand"){
     zidane.doAction(equiparArma, orichalcon)
     intercept[WeaponInventoryException](zidane.doAction(equiparArma,daggerSerah)) //no se puede equipar una daga que no este en el inventario
     assertEquals(zidane.getWeaponSlot.get, orichalcon)
@@ -127,9 +140,12 @@ class EquipWeaponTest extends FunSuite {
     assertEquals(zidane.getWeaponSlot.get, ultimaWeapon)
     intercept[WeaponInventoryException](zidane.doAction(equiparArma,swordVivi)) //no se puede equipar una espada que no este en el inventario
     assertNotEquals(zidane.getWeaponSlot.get, orichalcon)
+    intercept[EquipWeaponException](zidane.doAction(equiparArma, bowZidane))
+    intercept[EquipWeaponException](zidane.doAction(equiparArma, staffZidane))
+    intercept[EquipWeaponException](zidane.doAction(equiparArma, wandZidane))
   }
 
-  test("un arquero se puede equipar arco, espada y wand"){
+  test("un arquero se puede equipar arco, espada y wand; y no se puede equipar daga ni staff"){
     serah.doAction(equiparArma, moguri) //serah se equipa arco moguri
     assertEquals(serah.getWeaponSlot.get, moguri)
     intercept[WeaponInventoryException](serah.doAction(equiparArma,bowZidane)) //no se puede equipar un arco que no este en el inventario
@@ -142,9 +158,11 @@ class EquipWeaponTest extends FunSuite {
     intercept[WeaponInventoryException](serah.doAction(equiparArma, wandGarnet))
     intercept[WeaponInventoryException](serah.doAction(equiparArma, bowZidane)) //no se puede equipar un arco que no este en el inventario
     intercept[WeaponInventoryException](serah.doAction(equiparArma, swordVivi)) //no se puede equipar un espada que no este en el inventario
+    intercept[EquipWeaponException](serah.doAction(equiparArma, daggerSerah))
+    intercept[EquipWeaponException](serah.doAction(equiparArma, staffSerah))
   }
 
-  test("un caballero se puede equipar espada, arco y daga"){
+  test("un caballero se puede equipar espada, arco y daga; y no staff o wand"){
     steiner.doAction(equiparArma, swordSteiner) //steiner se equipa espada
     assertEquals(steiner.getWeaponSlot.get, swordSteiner)
     steiner.doAction(equiparArma, bowSteiner) //steiner se equipa arco
@@ -155,9 +173,11 @@ class EquipWeaponTest extends FunSuite {
     intercept[WeaponInventoryException](steiner.doAction(equiparArma, swordVivi)) //no se puede equipar un espada que no este en el inventario
     intercept[WeaponInventoryException](steiner.doAction(equiparArma, daggerSerah)) //no se puede equipar una daga que no este en el inventario
     intercept[WeaponInventoryException](steiner.doAction(equiparArma, bowZidane)) //no se puede equipar un arco que no este en el inventario
+    intercept[EquipWeaponException](steiner.doAction(equiparArma, staffSteiner))
+    intercept[EquipWeaponException](steiner.doAction(equiparArma, wandSteiner))
   }
 
-  test("un mago negro se puede equipar wand, staff y daga"){
+  test("un mago negro se puede equipar wand, staff y daga; y no puede equiparse espada ni arco"){
     vivi.doAction(equiparArma, wandVivi) //vivi se equipa wand
     assertEquals(vivi.getWeaponSlot.get, wandVivi)
     vivi.doAction(equiparArma, staffVivi) //vivi se equipa staff
@@ -168,9 +188,11 @@ class EquipWeaponTest extends FunSuite {
     assertNotEquals(vivi.getWeaponSlot.get, wandVivi)
     intercept[WeaponInventoryException](vivi.doAction(equiparArma, wandGarnet)) //no se puede equipar una varita que no este en el inventario
     intercept[WeaponInventoryException](vivi.doAction(equiparArma, daggerGarnet)) //no se puede equipar una daga que no este en el inventario
+    intercept[EquipWeaponException](vivi.doAction(equiparArma, bowVivi))
+    intercept[EquipWeaponException](vivi.doAction(equiparArma, swordVivi))
   }
 
-  test("un mago blanco se puede equipar wand, staff y arco") {
+  test("un mago blanco se puede equipar wand, staff y arco; y no daga o espada") {
     garnet.doAction(equiparArma, wandGarnet) //garnet se equipa wand
     assertEquals(garnet.getWeaponSlot.get, wandGarnet)
     garnet.doAction(equiparArma, staffGarnet) //garnet se equipa staff
@@ -181,6 +203,8 @@ class EquipWeaponTest extends FunSuite {
     intercept[WeaponInventoryException](garnet.doAction(equiparArma, staffVivi))
     intercept[WeaponInventoryException](garnet.doAction(equiparArma, wandVivi))
     intercept[WeaponInventoryException](garnet.doAction(equiparArma, moguri))
+    intercept[EquipWeaponException](garnet.doAction(equiparArma, daggerGarnet))
+    intercept[EquipWeaponException](garnet.doAction(equiparArma, swordGarnet))
   }
 
   test("un personaje no puede equiparse un panel"){
