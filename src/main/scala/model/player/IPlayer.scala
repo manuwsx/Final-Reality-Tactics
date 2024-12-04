@@ -30,4 +30,10 @@ trait IPlayer extends GameObject{
    */
   def getUnitList: mutable.Set[ICharacter]
 
+  /**
+   * updates the program according to the changes to the subject
+   *
+   * @param subject the subject that this observer is watching
+   */
+  def update(subject: ICharacter): Unit
 }

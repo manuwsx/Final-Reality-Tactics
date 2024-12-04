@@ -4,12 +4,12 @@ import api.{GameObject, Source, Target}
 import model.character.npc.Enemy
 import model.character.playable.magic.{BlackMage, WhiteMage}
 import model.character.playable.physical.{Archer, Knight, Thief}
-import model.patterns.ISubject
+import model.player.IPlayer
 
 /**
  * Interface for a Character
  */
-trait ICharacter extends GameObject with Target with Source with ISubject{
+trait ICharacter extends GameObject with Target with Source{
 
   /**
    *
@@ -64,4 +64,16 @@ trait ICharacter extends GameObject with Target with Source with ISubject{
    * @return True if it is alive, false if not
    */
   def alive: Boolean
+
+  /**
+   * adds an observer to the list of subscribers of this observable object
+   *
+   * @param observer the observer to add
+   */
+  def attach(observer: IPlayer): Unit
+
+  /**
+   * notifies the observers of a change
+   */
+  def notifyObservers(): Unit
 }

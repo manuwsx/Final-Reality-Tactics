@@ -7,7 +7,9 @@ import model.character.npc.Enemy
 import model.character.playable.magic.{BlackMage, WhiteMage}
 import model.character.playable.physical.{Archer, Knight, Thief}
 import model.exceptions.{ActionException, AliveException, TargetException}
-import model.patterns.{AbstractSubject, ISubject}
+import model.player.IPlayer
+
+import scala.collection.mutable.ListBuffer
 
 /**
  * Represents an Abstract Character
@@ -18,7 +20,7 @@ import model.patterns.{AbstractSubject, ISubject}
  * @param defense the defense of the character
  * @param weight the weight of the character
  */
-abstract class AbstractCharacter(protected val charId: String, protected val name: String, protected var hp: Int, protected var defense: Int, protected val weight: Int) extends AbstractSubject with ICharacter {
+abstract class AbstractCharacter(protected val charId: String, protected val name: String, protected var hp: Int, protected var defense: Int, protected val weight: Int) extends  ICharacter {
   
   
   override def id: String = charId
@@ -115,6 +117,15 @@ abstract class AbstractCharacter(protected val charId: String, protected val nam
 
   //excepcion al intentar a usar a un personaje como target de comet
   override def cometExecuteByBlackMage(source: BlackMage): Unit = throw new TargetException
-  
-  
+
+  /**
+   * List with the observers that look at this object
+   */
+  private val observers: ListBuffer[IPlayer]= ListBuffer()
+
+  override def attach(observer: IPlayer): Unit = observers += observer
+
+  override def notifyObservers(): Unit = {
+    observers.foreach(o => o.update(this))
+  }
 }
