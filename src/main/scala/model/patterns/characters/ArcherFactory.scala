@@ -40,8 +40,11 @@ class ArcherFactory extends ICharacterFactory {
   
 
   override def createObject(name: String): ICharacter = {
-    new Archer("archer".concat(number.toString), name, 300, 30, 30, None, mutable.Set(bowFact.createObject("bow"),swordFact.createObject("sword"),
+    val a=new Archer("archer".concat(number.toString), name, 300, 30, 30, None, mutable.Set(bowFact.createObject("bow"),swordFact.createObject("sword"),
       wandFact.createObject("wand")), mutable.Set(healPotFact.createObject("elixir")))
+      
+    number=number+1
+    a
   }
 
 }

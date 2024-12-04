@@ -49,8 +49,11 @@ class WhiteMageFactory extends ICharacterFactory {
 
 
   override def createObject(name: String): ICharacter = {
-    new WhiteMage("blackMage".concat(number.toString), name, 350, 40, 30,150, None, mutable.Set(wandFact.createObject("wand"),
+    val a= new WhiteMage("blackMage".concat(number.toString), name, 350, 40, 30,150, None, mutable.Set(wandFact.createObject("wand"),
       bowFact.createObject("bow"),staffFact.createObject("staff")), mutable.Set(healPotFact.createObject("elixir"), manaPotFact.createObject("ether"), magicForcePotFact.createObject("focusPot")))
+
+    number = number + 1
+    a
   }
   
 }

@@ -34,7 +34,10 @@ class ThiefFactory extends ICharacterFactory {
 
 
   override def createObject(name: String): ICharacter = {
-    new Thief("archer".concat(number.toString), name, 200, 40, 20, None, mutable.Set(swordFact.createObject("sword"),
+    val a= new Thief("archer".concat(number.toString), name, 200, 40, 20, None, mutable.Set(swordFact.createObject("sword"),
       daggerFact.createObject("dagger")), mutable.Set(healPotFact.createObject("elixir")))
+
+    number = number + 1
+    a
   }
 }

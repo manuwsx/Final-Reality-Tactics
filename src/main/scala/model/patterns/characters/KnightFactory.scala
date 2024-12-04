@@ -40,8 +40,11 @@ class KnightFactory extends ICharacterFactory {
 
 
   override def createObject(name: String): ICharacter = {
-    new Knight("archer".concat(number.toString), name, 400, 50, 50, None, mutable.Set(bowFact.createObject("bow"), swordFact.createObject("sword"),
+    val a=new Knight("archer".concat(number.toString), name, 400, 50, 50, None, mutable.Set(bowFact.createObject("bow"), swordFact.createObject("sword"),
       daggerFact.createObject("dagger")), mutable.Set(healPotFact.createObject("elixir")))
+
+    number = number + 1
+    a
   }
 
 }

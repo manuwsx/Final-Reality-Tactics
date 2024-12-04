@@ -1,9 +1,10 @@
 package model.patterns
 
+import model.character.npc.Enemy
 import model.character.playable.magic.{BlackMage, WhiteMage}
 import model.character.playable.physical.{Archer, Knight, Thief}
 import model.items.potion.StrengthPotion
-import model.patterns.characters.{ArcherFactory, BlackMageFactory, KnightFactory, ThiefFactory, WhiteMageFactory}
+import model.patterns.characters.{ArcherFactory, BlackMageFactory, EnemyFactory, KnightFactory, ThiefFactory, WhiteMageFactory}
 import model.patterns.potions.StrengthPotionFactory
 import munit.FunSuite
 
@@ -54,6 +55,12 @@ class FactoryTest extends FunSuite{
     val sf= new StrengthPotionFactory
     val io= sf.createObject("endurecer")
     assert(io.isInstanceOf[StrengthPotion])
+  }
+
+  test("enemy factory test ") {
+    val ef = new EnemyFactory
+    val hola = ef.createObject("xemnas")
+    assert(hola.isInstanceOf[Enemy])
   }
 
 }
