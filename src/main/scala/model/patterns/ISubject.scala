@@ -1,6 +1,4 @@
-package model.patterns.observer
-
-import model.patterns.observer.IObserver
+package model.patterns
 
 /**
  * Interface for an observable object
@@ -15,7 +13,6 @@ trait ISubject {
 
   /**
    * notifies the observers of a change
-   * @param response the change that happened
    */
-  def notifyObservers(response: Any): Unit
+  def notifyObservers(): Unit
 }

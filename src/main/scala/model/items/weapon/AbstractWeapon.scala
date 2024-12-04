@@ -8,6 +8,8 @@ import model.character.playable.physical.{Archer, Knight, Thief}
 import model.exceptions.{EquipWeaponException, TargetException}
 import model.items.AbstractItem
 import model.items.weapon.IWeapon
+import model.items.weapon.magic.{Staff, Wand}
+import model.items.weapon.physical.{Bow, Dagger, Sword}
 import spray.json.JsObject
 import util.SprayJson.{JsObj, given_Conversion_String_JsVal}
 
@@ -55,5 +57,12 @@ abstract class AbstractWeapon(private val weaponId: String, private val name: St
   override def consumePotionExecuteByThief(source: Thief, action: ConsumePotion): Unit = throw new TargetException
   override def consumePotionExecuteByBlackMage(source: BlackMage, action: ConsumePotion): Unit = throw new TargetException
   override def consumePotionExecuteByWhiteMage(source: WhiteMage, action: ConsumePotion): Unit = throw new TargetException
-  
+
+  override def isMagicWeapon: Boolean = this match {
+    case b:Bow => return false
+    case s:Sword => return false
+    case d:Dagger => return false
+    case st: Staff => return true
+    case w: Wand => return true
+  }
 }

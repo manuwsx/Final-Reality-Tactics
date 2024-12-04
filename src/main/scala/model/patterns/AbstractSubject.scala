@@ -1,6 +1,5 @@
-package model.patterns.observer
-import model.patterns.observer.{IObserver, ISubject}
-
+package model.patterns
+import model.patterns.ISubject
 import scala.collection.mutable.ListBuffer
 
 
@@ -10,7 +9,7 @@ abstract class AbstractSubject extends ISubject {
 
   override def attach(observer: IObserver): Unit = observers += observer
 
-  override def notifyObservers(response: Any): Unit = {
-    observers.foreach(o => o.update(this,response))
+  override def notifyObservers(): Unit = {
+    observers.foreach(o => o.update)
   }
 }

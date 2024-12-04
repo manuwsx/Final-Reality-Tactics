@@ -2,13 +2,14 @@ package model.character
 
 import api.{GameObject, Source, Target}
 import model.character.npc.Enemy
-import model.character.playable.magic.{BlackMage,WhiteMage}
+import model.character.playable.magic.{BlackMage, WhiteMage}
 import model.character.playable.physical.{Archer, Knight, Thief}
+import model.patterns.ISubject
 
 /**
  * Interface for a Character
  */
-trait ICharacter extends GameObject with Target with Source{
+trait ICharacter extends GameObject with Target with Source with ISubject{
 
   /**
    *

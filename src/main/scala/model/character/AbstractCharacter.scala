@@ -7,6 +7,7 @@ import model.character.npc.Enemy
 import model.character.playable.magic.{BlackMage, WhiteMage}
 import model.character.playable.physical.{Archer, Knight, Thief}
 import model.exceptions.{ActionException, AliveException, TargetException}
+import model.patterns.{AbstractSubject, ISubject}
 
 /**
  * Represents an Abstract Character
@@ -17,7 +18,7 @@ import model.exceptions.{ActionException, AliveException, TargetException}
  * @param defense the defense of the character
  * @param weight the weight of the character
  */
-abstract class AbstractCharacter(protected val charId: String, protected val name: String, protected var hp: Int, protected var defense: Int, protected val weight: Int) extends ICharacter {
+abstract class AbstractCharacter(protected val charId: String, protected val name: String, protected var hp: Int, protected var defense: Int, protected val weight: Int) extends AbstractSubject with ICharacter {
   
   
   override def id: String = charId
